@@ -1,0 +1,1 @@
+Tutorial and discussion here: https://github.com/zone117x/Jackett/issues/66#issuecomment-121091847
