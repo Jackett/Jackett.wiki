@@ -1,0 +1,1 @@
+Some sites cannot be logged into automatically and require you to login manually then give the cookies to Jackett to work.  This page describes how you do that.
