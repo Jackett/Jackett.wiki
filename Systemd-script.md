@@ -8,7 +8,7 @@ User=[user]
 Restart=always
 RestartSec=5
 Type=simple
-ExecStart=/usr/bin/mono --debug /opt/Jackett/Jackett.exe
+ExecStart=/usr/bin/mono --debug /opt/Jackett/Jackett.console.exe
 TimeoutStopSec=20
 
 [Install]
