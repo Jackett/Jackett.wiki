@@ -1,4 +1,3 @@
-# How to request a new tracker
 If you want to request a new tracker, here is the steps to follow :
 ## 1. Create an issue
 
