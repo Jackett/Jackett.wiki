@@ -8,7 +8,7 @@ Please create a new issue [here](https://github.com/Jackett/Jackett/issues/new) 
 ## 2. Invite an user
 
 If subscriptions are closed on your tracker, we will need an invite to be able to work.
-So please, get an invite and be ready to invite the staff member who will implement it (@flightlevel, ...)
+So please, get an invite and be ready to invite the staff member who will implement it 
 
 ## 3. Prepare the category mapping
 
