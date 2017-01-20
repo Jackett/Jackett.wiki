@@ -25,7 +25,7 @@ After saving the file you've to reload systemd using `systemctl daemon-reload`
 
 Now you should be able to start/stop/restart the service using `systemctl start/stop/restart jackett`
 
-To check the status use `systemctl statuss jackett`
+To check the status use `systemctl status jackett`
 
 To enable automatic startup on system boot run `systemctl enable jackett`
 
