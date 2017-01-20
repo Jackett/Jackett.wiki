@@ -6,7 +6,7 @@ Description=Jackett Daemon
 After=network.target
 
 [Service]
-WorkingDirectory=/home/jackett/Jackett/
+WorkingDirectory=/opt/jackett/Jackett/
 User=jackett
 ExecStart=/usr/bin/mono --debug JackettConsole.exe --NoRestart
 Restart=always
