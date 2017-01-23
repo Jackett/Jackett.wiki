@@ -3,8 +3,6 @@ If you want to request a new tracker, here is the steps to follow :
 
 Please create a new issue [here](https://github.com/Jackett/Jackett/issues/new) and prefix it with **[REQ]**
 
-> **Warning:** Public trackers are no longer supported ! ([#19](https://github.com/Jackett/Jackett/issues/19) [#119](https://github.com/Jackett/Jackett/issues/119) [#98](https://github.com/Jackett/Jackett/issues/98))
-
 ## 2. Invite an user
 
 If subscriptions are closed on your tracker, we will need an invite to be able to work.
