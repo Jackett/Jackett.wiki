@@ -1,6 +1,6 @@
 To automatically start Jackett as a systemd service you have to create create the following service file (e.g. /etc/systemd/system/jackett.service):
 
-```
+```ini
 [Unit]
 Description=Jackett Daemon
 After=network.target
