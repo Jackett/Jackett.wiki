@@ -19,7 +19,7 @@ WantedBy=multi-user.target
 ```
 Adjust the WorkingDirectory and User options in the Service section according to your install location and system user which is supposed to run Jackett.
 
-Jackett is started with the --NoRestart option (supported since v0.7.898) to prevent Jackett from restarting itself during updates. During Updates Jackett will kill the old process and systemd will restart Jackett (Restart=always).
+Jackett is started with the --NoRestart option (supported since v0.7.898) to prevent Jackett from restarting itself during updates. During updates Jackett will kill the old process and systemd will restart Jackett (Restart=always).
 
 After saving the file you've to reload systemd using `systemctl daemon-reload`
 
