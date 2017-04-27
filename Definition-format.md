@@ -6,8 +6,8 @@ Here you'll find details on the yaml indexer definition format. It's very incomp
 Each definition must start with a header like this:
 ```yaml
 ---
-  site: thepiratebay # Internal name of the indexer (all lower case, typically the display name without any special 
-                     # characters, same as filename)
+  site: thepiratebay # Internal name of the indexer (all lower case, typically the
+                     # display name without any special characters, same as filename)
   name: The Pirate Bay # Display name (The full name of the tracker)
   language: en-us # Langauge code of the main language used on the tracker
                   # See http://www.lingoes.net/en/translator/langcode.htm for possible options
