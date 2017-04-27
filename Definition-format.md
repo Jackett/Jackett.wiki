@@ -6,7 +6,8 @@ Here you'll find details on the yaml indexer definition format. It's very incomp
 Each definition must start with a header like this:
 ```yaml
 ---
-  site: thepiratebay # Internal name of the indexer (all lower case, typically the display name without any special characters, same as filename)
+  site: thepiratebay # Internal name of the indexer (all lower case, typically the display name without any special 
+                     # characters, same as filename)
   name: The Pirate Bay # Display name (The full name of the tracker)
   language: en-us # Langauge code of the main language used on the tracker
                   # See http://www.lingoes.net/en/translator/langcode.htm for possible options
@@ -19,7 +20,11 @@ Each definition must start with a header like this:
     - https://thepiratebay.org/
     - https://thepiratesbay.pw/
     - https://tproxy.pro/
+  certificates: # If the tracker uses untrusted HTTPS certifiates (self signed, expired, ...) you can specify a list of
+                # hashes which should be accepted as valid anyway. This shouldn't be needed in most cases.
+    - D40789207A75EA36B02E255BF7162C8DF9637751
 ```
+
 
 ## Caps ##
 
@@ -61,11 +66,38 @@ Some examples:
       label: Add download links via itorrents.org
 ```
 
+If it's a public tracker and no config is needed set `settings: []` to disable all options.
+
 ## Login ## 
+
+If the tracker requires a login you've to include a login block. First you've to pick one of the following login methods:
+- post: The input values are transmitted as a HTTP POST request. This will work for many trackers which require only static login information (username, password, ...).
+- get: Same as post but HTTP get is used
+- form: The input values are transmitted as a HTTP POST request. But instead of sending them directly the specified path is retrieved first and the corresponding HTML form is extracted. This allows login to most trackers which require dynamic login information (e.g. CAPTCHAS or CSRF tokens).
+- cookie: the cookies provided via the `cookie` setting will be used.
+
+After sending the actual login request the resulting HTML document is checked for error messages (`error` section). If one of the specified selectors matches the login is considered as failed and the matching text is returned as error message.
+
+After checking for error messages a login test is performed (`test` section). The specified path will be requested. If a redirect is returned the login is considered as failed. Optionally it's possible to specify an selector which must match for a successful login. Typically the `path` is set to the same path as the torrent search path. Most trackers will redirect users to the login page if a login is required. If a tracker will just show the login form (no redirect) you'll have to specify a selector too.
+
+Example for a simple POST login:
+```yaml
+    method: post # use simple post login
+    path: takelogin.php # target of the POST request
+    inputs: # list of POST parameters
+      username: "{{ .Config.username }}" # use configured username from the settings
+      password: "{{ .Config.password }}" # use configured username from the settings
+      keeplogged: 1 # fixed parameter
+    error: # optional error message handling
+      - selector: #errormessage > span.warning
+    test:
+      path: browse.php # use simple redirect based login detection
+```
+
 ```yaml 
   login:
-    path: login.php
     method: form
+    path: login.php
     form: form[action="takelogin.php"]
     inputs:
       username: "{{ .Config.username }}"
