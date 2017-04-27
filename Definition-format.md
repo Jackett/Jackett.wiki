@@ -80,7 +80,7 @@ If it's a public tracker and no config is needed set `settings: []` to disable a
 If the tracker requires a login you've to include a login block. First you've to pick one of the following login methods:
 - post: The input values are transmitted as a HTTP POST request. This will work for many trackers which require only static login information (username, password, ...).
 - get: Same as post but HTTP get is used
-- form: The input values are transmitted as a HTTP POST request. But instead of sending them directly the specified path is retrieved first and the corresponding HTML form is extracted. This allows login to most trackers which require dynamic login information (e.g. CAPTCHAS or CSRF tokens).
+- form: The input values are transmitted as a HTTP POST request. But instead of sending them directly the specified path is retrieved first and the corresponding HTML form is extracted. This allows login to most trackers which require dynamic login information (e.g. CAPTCHAS or CSRF tokens). For google ReCaptchas no special configuration is required, they're detected automatically. In case the the tracker is using "simplecaptcha" (Messages like "click on the Bug" and "Click on the "X") it's automatically solved.
 - cookie: the cookies provided via the `cookie` setting will be used.
 
 After sending the actual login request the resulting HTML document is checked for error messages (`error` section). If one of the specified selectors matches the login is considered as failed and the matching text is returned as error message.
@@ -101,21 +101,55 @@ Example for a simple POST login:
       path: browse.php # use simple redirect based login detection
 ```
 
+Example for a very complex form based login (Real world form logins won't need most of the options):
 ```yaml 
   login:
-    method: form
-    path: login.php
-    form: form[action="takelogin.php"]
-    inputs:
-      username: "{{ .Config.username }}"
-      password: "{{ .Config.password }}"
-      use_ssl: "1"
-      perm_ssl: "1"
-    error:
+    method: form # Use form based login
+    path: login.php # Location of the document containing the form
+    submitpath: takelogin.php # location of the following POST request (Only needed of it's not the same as the action specified in the form element)
+    form: form[action="takelogin.php"] # Selector for the HTML form element (default: form)
+    captcha:
+      type: image # image based captcha
+      image: img[alt="Security code"] # selector for the img HTML element with the catcha image
+      input: code # name of the target form element (captcha value)
+    inputs: 
+      username: "{{ .Config.username }}" # use configured username from the settings
+      password: "{{ .Config.password }}" # use configured username from the settings
+      keeplogged: 1 # fixed parameter
+    selectors: false # Only needed in case of dynamic input element names (very rare)
+                     # If it's set to true the keys/names from the 'input' section will be handled as CSS selectors
+    selectorinputs: # Only needed in very limited cases.
+                    # Can be used to include values based on a result of a selector (e.g. if a CSRF token
+                    # is hidden in JavaScript). 
+      securitytoken: # name of the argument
+        selector: "script:contains(\"stKey: \")" # selector for the value
+        filters: # further filters for the value
+          - name: regexp
+            args: "stKey: \"(.+?)\","
+    getselectorinputs: # additional arguemnts for the URL (transmitted query string, not in the POST body)
+      c:
+        selector: "script:contains(\"login.php\")"
+        filters:
+          - name: regexp
+            args: "login.php\\?c=(.*?)&rhash="
+      rhash:
+        text: "123"
+    error: # multiple selectors for errors
       - selector: tbody:has(td.colhead > span:contains("Error"))
       - selector: tbody:has(td.colhead > span:contains("failed"))
+      # example of a complex error message handler (e.g. to deal with javascript based error messages)
+      - selector: body[onLoad^="makeAlert('"] # if this selector matches => login failed
+        message: # Optional selector to change the error message which will be displayed.
+          selector: body[onLoad^="makeAlert('"]
+          attribute: onLoad
+          filters:
+            - name: replace
+              args: ["makeAlert('Error' , '", ""]
+            - name: replace
+              args: ["');", ""]
     test:
       path: /browse.php
+      selector: a#logout # check this selector (must match)
 ```
 ```yaml 
   search:
@@ -172,4 +206,10 @@ Example for a simple POST login:
       uploadvolumefactor:
         case:
           "*": "1"
+```
+
+```yaml
+download:
+    selector: "#download > div:nth-child(2) > div:nth-child(1) > a"
+    attribute: href
 ```
