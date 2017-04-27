@@ -10,7 +10,8 @@ Each definition must start with a header like this:
                      # display name without any special characters, same as filename)
   name: The Pirate Bay # Display name (The full name of the tracker)
   language: en-us # Langauge code of the main language used on the tracker
-                  # See http://www.lingoes.net/en/translator/langcode.htm for possible options
+                  # See http://www.lingoes.net/en/translator/langcode.htm for possible
+                  # options
   type: public # Indexer type, possible options:
                #   public: no registration required
                #   semi-private: registration required, but always open
@@ -20,8 +21,10 @@ Each definition must start with a header like this:
     - https://thepiratebay.org/
     - https://thepiratesbay.pw/
     - https://tproxy.pro/
-  certificates: # If the tracker uses untrusted HTTPS certifiates (self signed, expired, ...) you can specify a list of
-                # hashes which should be accepted as valid anyway. This shouldn't be needed in most cases.
+  certificates: # If the tracker uses untrusted HTTPS certifiates (self signed, expired,
+                # ...) you can specify a list of
+                # hashes which should be accepted as valid anyway.
+                # This shouldn't be needed in most cases.
     - D40789207A75EA36B02E255BF7162C8DF9637751
 ```
 
@@ -32,15 +35,19 @@ Next you've to specify the capabilities of the indexer.
 
 ```yaml
   caps: # Capabilities of the indexer
-    categorymappings: # Mapping between the tracker categories and the Newznab categories
+    categorymappings: # Mapping between the tracker categories and the
+                      # Newznab categories
       - {id: 101, cat: Audio, desc: "Music"}
       - {id: 201, cat: Movies, desc: "Movies"}
       - {id: 299, cat: Movies/Other, desc: "Video Other"}
       - {id: 302, cat: PC/Mac, desc: "Mac"}
    
-    modes: # Specify which torznab search modes and attributes are supported by the indexers.
-           # Implementation note: Jackett doesn't care very much about this but you still should specify the correct modes.
-           # Especially don't include imdbid if the tracker doesn't support searching by imdbid.
+    modes: # Specify which torznab search modes and attributes are supported by the
+           # indexers.
+           # Implementation note: Jackett doesn't care very much about this but you
+           # still should specify the correct modes.
+           # Especially don't include imdbid if the tracker doesn't support
+           # searching by imdbid.
       search: [q, imdbid]
       tv-search: [q, season, ep, imdbid]
       movie-search: [q, imdbid]
