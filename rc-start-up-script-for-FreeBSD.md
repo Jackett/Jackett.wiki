@@ -1,8 +1,9 @@
 Create a user if you haven't already done so:
 ```
-echo 'jackett::::::jackett:/nonexistent:/usr/sbin/nologin:' | adduser -f -
+echo 'jackett:::::::' | adduser -f -
 ```
-Create and edit the folling file: /usr/local/etc/rc.d/jackett
+Create and edit the folling file: **/usr/local/etc/rc.d/jackett**
+This assumes you have Jackett installed in '/usr/local/share/Jackett/'
 
 ```
 #!/bin/sh
