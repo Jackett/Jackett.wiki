@@ -223,8 +223,27 @@ Example for a very complex form based login (Real world form logins won't need m
           "*": "1"
 ```
 
+## Download ## 
+
+The download block is needed in hte following cases:
+* The torrent download link can't be extracted from the search results (E.g. if it's only available from the details page of the torrent)
+* The download request must be done via HTTP POST instead of GET
+* You've to access another page first before downloading the file (e.g. you've to click on the "Thank you" button first).
+
+Note: Some trackers just omit the download link from the search results but it still can be easily generated from the available information (e.g. use the details link and replace "details.php" with "download.php"). In this case the download block isn't needed.
+
 ```yaml
 download:
-    selector: "#download > div:nth-child(2) > div:nth-child(1) > a"
-    attribute: href
+  method: post # use HTTP POST instead of GET to download the torrent file
+  before: # HTTP request which needs to be done before downloading the file
+    path: "thanks.php" # request target
+    method: "post" # send via HTTP POST
+    inputs: # list of HTTP arguments which will be included
+      infohash: "{{ .DownloadUri.Query.id }}" # extract the "id" parameter from the search
+                                              # result download URL query string
+                                              # TODO: document other available variables in
+                                              # this context from AddTemplateVariablesFromUri()
+      thanks: "1"
+  selector: a[href^="download.php?id="] # If an selector is specified the search result download URL will be retrieved and parsed as HTML. The selector is then applied to get the actual download URL.
+                                        # It must be an a element with href attribute.
 ```
