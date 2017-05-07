@@ -116,27 +116,31 @@ Example for a very complex form based login (Real world form logins won't need m
   login:
     method: form # Use form based login
     path: login.php # Location of the document containing the form
-    submitpath: takelogin.php # location of the following POST request (Only needed of it's not the same as the action specified in the form element)
+    submitpath: takelogin.php # location of the following POST request.
+                              # Only needed of it's not the same as the
+                              # action specified in the form element.
     form: form[action="takelogin.php"] # Selector for the HTML form element (default: form)
     captcha:
       type: image # image based captcha
-      image: img[alt="Security code"] # selector for the img HTML element with the catcha image
+      image: img[alt="Security code"] # selector for the captcha img HTML element
       input: code # name of the target form element (captcha value)
     inputs: 
       username: "{{ .Config.username }}" # use configured username from the settings
       password: "{{ .Config.password }}" # use configured username from the settings
       keeplogged: 1 # fixed parameter
     selectors: false # Only needed in case of dynamic input element names (very rare)
-                     # If it's set to true the keys/names from the 'input' section will be handled as CSS selectors
+                     # If it's set to true the keys/names from the 'input' section will be
+                     # interpreted as CSS selectors
     selectorinputs: # Only needed in very limited cases.
-                    # Can be used to include values based on a result of a selector (e.g. if a CSRF token
-                    # is hidden in JavaScript). 
+                    # Can be used to include values based on a result of a selector.
+                    # e.g. if a CSRF token is hidden in JavaScript). 
       securitytoken: # name of the argument
         selector: "script:contains(\"stKey: \")" # selector for the value
         filters: # further filters for the value
           - name: regexp
             args: "stKey: \"(.+?)\","
-    getselectorinputs: # additional arguemnts for the URL (transmitted query string, not in the POST body)
+    getselectorinputs: # additional arguments for the URL
+                       # Send as part of the query string, not in the POST body
       c:
         selector: "script:contains(\"login.php\")"
         filters:
@@ -147,7 +151,8 @@ Example for a very complex form based login (Real world form logins won't need m
     error: # multiple selectors for errors
       - selector: tbody:has(td.colhead > span:contains("Error"))
       - selector: tbody:has(td.colhead > span:contains("failed"))
-      # example of a complex error message handler (e.g. to deal with javascript based error messages)
+      # example of a complex error message handler
+      # e.g. to deal with javascript based error messages
       - selector: body[onLoad^="makeAlert('"] # if this selector matches => login failed
         message: # Optional selector to change the error message which will be displayed.
           selector: body[onLoad^="makeAlert('"]
