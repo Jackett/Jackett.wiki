@@ -370,8 +370,8 @@ Example of the download block explaining all options:
       path: "thanks.php" # request target
       method: "post" # send via HTTP POST
       inputs: # list of HTTP arguments which will be included
-        infohash: "{{ .DownloadUri.Query.id }}" # extract the "id" parameter from the search
-                                                # result download URL query string
+        infohash: "{{ .DownloadUri.Query.id }}" # extract the "id" parameter from the
+                                                # search result download URL query string
                                                 # TODO: document other available variables
                                                 # in this context from
                                                 # AddTemplateVariablesFromUri()
