@@ -179,27 +179,41 @@ Example of a complex search block explaining all available options:
 ```yaml 
   search:
     paths: # list of paths which should be searched
-           # For the most trackers just a single path is needed. But some trackers use different pages for e.g. porn or scene and non scene releases.
+           # For the most trackers just a single path is needed. But some trackers use
+           # different pages for e.g. porn or scene and non scene releases.
       - path: torrents.php
         method: post # optional HTTP method (get or post)
                      # default: post
         categorymappings: ["!", 901, 902] # optional list of tracker categories
-                                          # If specified the path will be only used if at least on category from the list is included in the search categories list.
-                                          # A "!" as first entry negates the matching logic (include the path in any other than the specified categories is in the search categories list)
+                                          # If specified the path will be only used if at
+                                          # least on category from the list is included in
+                                          # the search categories list.
+                                          # A "!" as first entry negates the matching
+                                          # logic (include the path in any other than
+                                          # the specified categories is in the search
+                                          # categories list)
         inputs: # optional list of (extra) arguments which should be added for this path
           scene: "0" 
-        inheritinputs: true # optional boolean option to disable input inheritance from the search level inputs list.
-                            # If set to true the "inputs" from the search level list will be used as the base for the path specific inputs
+        inheritinputs: true # optional boolean option to disable input inheritance from
+                            # the search level inputs list.
+                            # If set to true the "inputs" from the search level list will 
+                            # be used as the base for the path specific inputs
                             # Default: true
       - path: torrents.php
-        categorymappings: ["!", 901, 902] # don't use this path if we're only searching for porn
+        categorymappings: ["!", 901, 902] # don't use this path if we're only searching 
+                                          # for porn
         inputs:
           scene: "1"
       - path: xxx.php
         categorymappings: [901, 902] # only use it if we're searching for porn
     inputs: # list of HTTP arguments which are used by all paths
-      $raw: "{{range .Categories}}category[]={{.}}&{{end}}" # Generate the category[] arguments
-                                                            # The $raw input is special, the result will be included in the HTTP arguments list without further escaping (only variables are escaped).
+      $raw: "{{range .Categories}}category[]={{.}}&{{end}}" # Generate the category[]
+                                                            # arguments list
+                                                            # The $raw input is special,
+                                                            # the result will be included
+                                                            # in the HTTP arguments list
+                                                            # without further escaping
+                                                            # (only variables are escaped).
       search: "{{if .Query.IMDBID}}{{ .Query.IMDBID }}{{else}}{{ .Keywords }}{{end}}" # If an IMDB ID has been specified use it. Otherwise use the search keywords.
       imdb_search: "{{ if .Query.IMDBID }}yes{{else}}{{end}}"
       searchin: "title"
