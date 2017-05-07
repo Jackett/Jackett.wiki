@@ -51,6 +51,8 @@ Next you've to specify the capabilities of the indexer.
       - {id: 201, cat: Movies, desc: "Movies"}
       - {id: 299, cat: Movies/Other, desc: "Video Other"}
       - {id: 302, cat: PC/Mac, desc: "Mac"}
+      - {id: 901, cat: XXX, desc: "Porn SD"}
+      - {id: 902, cat: XXX, desc: "Porn HD"}
    
     modes: # Specify which torznab search modes and attributes are supported by the
            # indexers.
@@ -166,61 +168,154 @@ Example for a very complex form based login (Real world form logins won't need m
       path: /browse.php
       selector: a#logout # check this selector (must match)
 ```
+
+## Search ##
+
+Example:
 ```yaml 
   search:
-    path: /browse.php
-    inputs:
-      $raw: "{{range .Categories}}c{{.}}=1&{{end}}"
-      search: "{{ .Query.Keywords }}"
+    paths: # list of paths which should be searched
+           # For the most trackers just a single path is needed. But some trackers use different pages for e.g. porn or scene and non scene releases.
+      - path: torrents.php
+        categorymappings: ["!", 901, 902] # optional list of tracker categories
+                                          # If specified the path will be only used if at least on category from the list is included in the search categories list.
+                                          # A "!" as first entry negates the matching logic (include the path in any other than the specified categories is in the search categories list)
+        inputs: # optional list of (extra) arguments which should be added for this path
+          scene: "0" 
+        inheritinputs: true # optional boolean option to disable input inheritance from the search level inputs list.
+                            # If set to true the "inputs" from the search level list will be used as the base for the path specific inputs
+                            # Default: true
+      - path: torrents.php
+        categorymappings: ["!", 901, 902] # don't use this path if we're only searching for porn
+        inputs:
+          scene: "1"
+      - path: xxx.php
+        categorymappings: [901, 902] # only use it if we're searching for porn
+    inputs: # list of HTTP arguments which are used by all paths
+      $raw: "{{range .Categories}}category[]={{.}}&{{end}}" # Generate the category[] arguments
+                                                            # The $raw input is special, the result will be included in the HTTP arguments list without further escaping (only variables are escaped).
+      search: "{{if .Query.IMDBID}}{{ .Query.IMDBID }}{{else}}{{ .Keywords }}{{end}}" # If an IMDB ID has been specified use it. Otherwise use the search keywords.
+      imdb_search: "{{ if .Query.IMDBID }}yes{{else}}{{end}}"
       searchin: "title"
       incldead: "1"
+    keywordsfilters: # optional list of filters which will be applied to the search string.
+                     # The result is available in the .Keywords variable
+      - name: re_replace # remove words <= 3 characters and surrounding special characters
+        args: ["(?:^|\\s)[_\\+\\/\\.\\-\\(\\)]*[\\S]{0,3}[_\\+\\/\\.\\-\\(\\)]*(?:\\s|$)", " "]
+          keywordsfilters:
+      - name: re_replace # replace special characters with "*" (wildcard)
+        args: ["[^a-zA-Z0-9]+", "*"]
+    error: # optional list of selectors to check for errors on the search result page (same syntax as in the login block)
+      - selector: div.error
     rows:
-      selector: table > tbody > tr.tt
-    fields:
-      title:
+      selector: table#sortabletable > tbody > tr:has(a[href*="/details.php?id="])
+      filters: # optional list of row filter
+        - name: andmatch # The andmatch filter will make sure that only torrents which contain all words from the search string are returned. This is helpful if the tracker returns a lot of unrelated search results.
+          args: 66 # optional argument, the maximum length of the search string which should be compared. Specify this if the trackers cuts of the torrent name after a certain amount of characters.
+        - name: strdump # dump the HTML of each row to the log (for debugging purposes)
+      dateheaders: # optional selector for rows containing dates.
+                   # Use this if the torrent result rows don't contain a publish date but a previous row contains the date.
+                   # The indexer will go back and parse the first sibling element matching the selector as date for that torrent.
+        selector: ":has(td.colhead[title]:contains(\"Torrents from\") > b)"
+        filters:
+          - name: dateparse
+            args: "Mon 02 Jan"
+      after: 1 # optional row merging
+               # Use this if the tracker uses multiple row elements for each torrent (e.g. hidden tooltip or collapsed rows)
+               # The specified number of elements from the rows selector result will be merged into the previous element.
+               # In this example (1) two rows will be merged together.
+    fields: # list of attributes which are extracted for each row
+      title: # the title of the torrent
         selector: a[href^="details.php?id="]
-      category:
+      category: # tracker category id (id field from from caps/categorymappings)
         selector: a[href^="browse.php?cat="]
         attribute: href
         filters:
-          - name: querystring
+          - name: querystring # extract the "cat" parameter from the query string
             args: cat
-      details:
+      details: # link to the details of the torrent
         selector: a[href^="details.php?id="]
-        attribute: href    
-      download:
+        attribute: href
+      comments: # link to the comments of the torrent
+        selector: a[href^="details.php?id="]
+        attribute: href
+      download: # download link for the torrent file
+                # See the download block documentation for special handling
         selector: a[href^="download.php?torrent="]
         attribute: href
-      banner|optional:
+      magnet: # magnet link
+        selector: a[href^="magnet:"]
+        attribute: href
+      banner: # link to a banner image (cover, etc.)
+        optional: true # don't fail if the selector doesn't match
         selector: a[href^="details.php?id="]
         attribute: onmouseover
         filters:
           - name: regexp
             args: src=\\'(.+?)\\'
-          - name: replace
+          - name: replace # replace dummy image with empty string
             args: ["./pic/noposter.jpg", ""]
-      size:
+      imdb: # id for imdb.com
+            # if e.g. a link is returned the number is extracted automatically
+        optional: true # don't fail if the selector doesn't match
+        selector: a[href^="http://www.imdb.com/title/"]
+        attribute: href
+      rageid: # id for tvrage.com
+              # if e.g. a link is returned the number is extracted automatically
+        optional: true # don't fail if the selector doesn't match
+        selector: a[href^="http://www.tvrage.com"]
+        attribute: href
+      tvdbid: # id for thetvdb.com
+              # if e.g. a link is returned the number is extracted automatically
+        optional: true # don't fail if the selector doesn't match
+        selector: a[href^="http://thetvdb.com"]
+        attribute: href
+      size: # size of the torrent (units are handled automatically)
         selector: td:nth-child(7)
-      files:
+      files: # number of files
         selector: td:nth-child(4)
-      grabs:
+      grabs: # number of downloads
         selector: td:nth-child(8)
         filters:
           - name: regexp
-            args: ([\d\.]+)
-      seeders:
+            args: ([\d,]+) # get the first number from the result
+      seeders: # number of seeders
         selector: td:nth-child(9)
-      leechers:
+      leechers: # number of leechers
         selector: td:nth-child(10)
-      date:
-        selector: td:nth-child(6)
-      downloadvolumefactor:
+      date: # publish date
+        selector: td:nth-child(4) > span[title]
+        attribute: title
+        filters:
+          - name: append # append the timezone used by the tracker
+            args: " +08:00"
+          - name: dateparse 
+            args: "2006-01-02 15:04:05 -07:00"
+      downloadvolumefactor: # Factor for the download volume.
+                            # In most cases it should be set to 1
+                            # If a torrent is set to freeleech set it to 0
+                            # If only 50% is counted set it to 0.5
         case:
-          "a.info > b:contains(\"Free\")": "0"
+          img.pro_free: "0"
+          img.pro_neutral: "0"
+          img.pro_50pctdown: "0.5"
           "*": "1"
-      uploadvolumefactor:
+      uploadvolumefactor: # factor for the upload volume
+                          # in most cases it should be set to 1
+                          # if a torrent is set to neutral leech (upload is not counted) set it to 0
+                          # if it's set to double upload set it to 2
         case:
+          img.pro_neutral: "0"
+          img.pro_2up: "2"
           "*": "1"
+      minimumratio: # minimum ratio the torrent client must seed
+        text: "1.0"
+      minimumseedtime: # minimum number of seconds the client must seed
+        text: "86400" # 1 day
+      description: # description (any other available/relevant information)
+        selector: td:nth-child(2)
+        remove: a, img # remove a and img elements
+                       # Any removed elements will be removed for good, they won't be available to following fileds.
 ```
 
 ## Download ## 
@@ -252,3 +347,9 @@ download:
                                         # actual download URL.
                                         # It must be an a element with href attribute.
 ```
+# Template engine #
+## Control structures ##
+```yaml
+```
+## Variables ##
+# Filters #
