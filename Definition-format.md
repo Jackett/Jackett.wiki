@@ -241,9 +241,14 @@ download:
     inputs: # list of HTTP arguments which will be included
       infohash: "{{ .DownloadUri.Query.id }}" # extract the "id" parameter from the search
                                               # result download URL query string
-                                              # TODO: document other available variables in
-                                              # this context from AddTemplateVariablesFromUri()
+                                              # TODO: document other available variables
+                                              # in this context from
+                                              # AddTemplateVariablesFromUri()
       thanks: "1"
-  selector: a[href^="download.php?id="] # If an selector is specified the search result download URL will be retrieved and parsed as HTML. The selector is then applied to get the actual download URL.
+  selector: a[href^="download.php?id="] # If an selector is specified the search result
+                                        # download URL will be retrieved and parsed as
+                                        # HTML.
+                                        # The selector is then applied to get the
+                                        # actual download URL.
                                         # It must be an a element with href attribute.
 ```
