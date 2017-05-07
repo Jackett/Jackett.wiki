@@ -171,12 +171,18 @@ Example for a very complex form based login (Real world form logins won't need m
 
 ## Search ##
 
-Example:
+The search block contains all the information on how to search and how to extract the necessary information from the various trackers.
+
+It's possible to do some optional pre-processing of the search keywords first using the `keywordsfilters` list (e.g. to remove short search words or replace special characters with wildcards. After that the search URLs will be constructed based on the provided `paths` and `inputs`. All resulting paths will be requested. Each result is checked for error messages based on the `error` selector list. After that the rows are extracted based on the selector, etc. provided in the `rows` block. Finally each row is parsed based on the `fields` list.
+
+Example of a complex search block explaining all available options:
 ```yaml 
   search:
     paths: # list of paths which should be searched
            # For the most trackers just a single path is needed. But some trackers use different pages for e.g. porn or scene and non scene releases.
       - path: torrents.php
+        method: post # optional HTTP method (get or post)
+                     # default: post
         categorymappings: ["!", 901, 902] # optional list of tracker categories
                                           # If specified the path will be only used if at least on category from the list is included in the search categories list.
                                           # A "!" as first entry negates the matching logic (include the path in any other than the specified categories is in the search categories list)
@@ -299,7 +305,7 @@ Example:
           img.pro_free: "0"
           img.pro_neutral: "0"
           img.pro_50pctdown: "0.5"
-          "*": "1"
+          "*": "1" # default to 1
       uploadvolumefactor: # factor for the upload volume
                           # in most cases it should be set to 1
                           # if a torrent is set to neutral leech (upload is not counted) set it to 0
@@ -307,7 +313,7 @@ Example:
         case:
           img.pro_neutral: "0"
           img.pro_2up: "2"
-          "*": "1"
+          "*": "1" # default to 1
       minimumratio: # minimum ratio the torrent client must seed
         text: "1.0"
       minimumseedtime: # minimum number of seconds the client must seed
@@ -315,8 +321,11 @@ Example:
       description: # description (any other available/relevant information)
         selector: td:nth-child(2)
         remove: a, img # remove a and img elements
-                       # Any removed elements will be removed for good, they won't be available to following fileds.
 ```
+
+Each field starts with the HTML row as value.
+If the `text` keyword is specified the keys value is used. This can be used for fixed values (e.g. minimumratio and minimumseedtime).
+If no fixed text value is specified the presence of the selector keyword is checked. It it's specified it's applied to the row. This allows you to extract more specific details like the title or download link using CSS selectors. After that the selector specified in the `remove` keyword is applied. That way it's possible to remove unwanted elements (See the `description` example above). Any removed elements will be removed for good, they won't be available to following fields. Due to that you should put fields using the remove keyword at the end of the list. Now it's possible to set the value based on the existence of elements using the `case` keyword. If the corresponding selector matches the field value is set to the specified case value. Processing ends after the first case selector matches. This is commonly used for `downloadvolumefactor` and `uploadvolumefactor`. Finally the resulting value will be processed by the template engine and filter engine (see below).
 
 ## Download ## 
 
