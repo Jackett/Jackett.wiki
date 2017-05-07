@@ -225,8 +225,8 @@ Example for a very complex form based login (Real world form logins won't need m
 
 ## Download ## 
 
-The download block is needed in hte following cases:
-* The torrent download link can't be extracted from the search results (E.g. if it's only available from the details page of the torrent)
+The download block is needed in the following cases:
+* The torrent download link can't be extracted from the search results (e.g. if it's only available from the details page of the torrent)
 * The download request must be done via HTTP POST instead of GET
 * You've to access another page first before downloading the file (e.g. you've to click on the "Thank you" button first).
 
