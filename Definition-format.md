@@ -232,16 +232,17 @@ Example of a complex search block explaining all available options:
     rows:
       selector: table#sortabletable > tbody > tr:has(a[href*="/details.php?id="])
       filters: # optional list of row filter
-        - name: andmatch # The andmatch filter will make sure that only torrents which contain
-                         # all words from the search string are returned. This is helpful if
-                         # the tracker returns a lot of unrelated search results.
-          args: 66 # optional argument, the maximum length of the search string which should
-                   # be compared. Specify this if the trackers cuts of the torrent name after
-                   # a certain amount of characters.
+        - name: andmatch # The andmatch filter will make sure that only torrents which
+                         # contain all words from the search string are returned.
+                         # This is helpful if the tracker returns a lot of unrelated
+                         # search results.
+          args: 66 # optional argument, the maximum length of the search string which 
+                   # should be compared. Specify this if the trackers cuts of the
+                   # torrent name after a certain amount of characters.
         - name: strdump # dump the HTML of each row to the log (for debugging purposes)
       dateheaders: # optional selector for rows containing dates.
-                   # Use this if the torrent result rows don't contain a publish date but a
-                   # previous row contains the date.
+                   # Use this if the torrent result rows don't contain a publish date but
+                   # a previous row contains the date.
                    # The indexer will go back and parse the first sibling element matching
                    # the selector as date for that torrent.
         selector: ":has(td.colhead[title]:contains(\"Torrents from\") > b)"
