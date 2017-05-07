@@ -214,7 +214,8 @@ Example of a complex search block explaining all available options:
                                                             # in the HTTP arguments list
                                                             # without further escaping
                                                             # (only variables are escaped).
-      search: "{{if .Query.IMDBID}}{{ .Query.IMDBID }}{{else}}{{ .Keywords }}{{end}}" # If an IMDB ID has been specified use it. Otherwise use the search keywords.
+      search: "{{if .Query.IMDBID}}{{ .Query.IMDBID }}{{else}}{{ .Keywords }}{{end}}" # If
+                 # an IMDB ID has been specified use it. Otherwise use the search keywords.
       imdb_search: "{{ if .Query.IMDBID }}yes{{else}}{{end}}"
       searchin: "title"
       incldead: "1"
@@ -225,24 +226,33 @@ Example of a complex search block explaining all available options:
           keywordsfilters:
       - name: re_replace # replace special characters with "*" (wildcard)
         args: ["[^a-zA-Z0-9]+", "*"]
-    error: # optional list of selectors to check for errors on the search result page (same syntax as in the login block)
+    error: # optional list of selectors to check for errors on the search result page
+           # (same syntax as in the login block)
       - selector: div.error
     rows:
       selector: table#sortabletable > tbody > tr:has(a[href*="/details.php?id="])
       filters: # optional list of row filter
-        - name: andmatch # The andmatch filter will make sure that only torrents which contain all words from the search string are returned. This is helpful if the tracker returns a lot of unrelated search results.
-          args: 66 # optional argument, the maximum length of the search string which should be compared. Specify this if the trackers cuts of the torrent name after a certain amount of characters.
+        - name: andmatch # The andmatch filter will make sure that only torrents which contain
+                         # all words from the search string are returned. This is helpful if
+                         # the tracker returns a lot of unrelated search results.
+          args: 66 # optional argument, the maximum length of the search string which should
+                   # be compared. Specify this if the trackers cuts of the torrent name after
+                   # a certain amount of characters.
         - name: strdump # dump the HTML of each row to the log (for debugging purposes)
       dateheaders: # optional selector for rows containing dates.
-                   # Use this if the torrent result rows don't contain a publish date but a previous row contains the date.
-                   # The indexer will go back and parse the first sibling element matching the selector as date for that torrent.
+                   # Use this if the torrent result rows don't contain a publish date but a
+                   # previous row contains the date.
+                   # The indexer will go back and parse the first sibling element matching
+                   # the selector as date for that torrent.
         selector: ":has(td.colhead[title]:contains(\"Torrents from\") > b)"
         filters:
           - name: dateparse
             args: "Mon 02 Jan"
       after: 1 # optional row merging
-               # Use this if the tracker uses multiple row elements for each torrent (e.g. hidden tooltip or collapsed rows)
-               # The specified number of elements from the rows selector result will be merged into the previous element.
+               # Use this if the tracker uses multiple row elements for each torrent
+               # (e.g. hidden tooltip or collapsed rows)
+               # The specified number of elements from the rows selector result will be
+               # merged into the previous element.
                # In this example (1) two rows will be merged together.
     fields: # list of attributes which are extracted for each row
       title: # the title of the torrent
@@ -322,7 +332,8 @@ Example of a complex search block explaining all available options:
           "*": "1" # default to 1
       uploadvolumefactor: # factor for the upload volume
                           # in most cases it should be set to 1
-                          # if a torrent is set to neutral leech (upload is not counted) set it to 0
+                          # if a torrent is set to neutral leech (upload is not counted)
+                          # set it to 0
                           # if it's set to double upload set it to 2
         case:
           img.pro_neutral: "0"
