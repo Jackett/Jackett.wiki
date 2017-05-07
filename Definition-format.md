@@ -362,25 +362,26 @@ The download block is needed in the following cases:
 
 Note: Some trackers just omit the download link from the search results but it still can be easily generated from the available information (e.g. use the details link and replace "details.php" with "download.php"). In this case the download block isn't needed.
 
+Example of the download block explaining all options:
 ```yaml
-download:
-  method: post # use HTTP POST instead of GET to download the torrent file
-  before: # HTTP request which needs to be done before downloading the file
-    path: "thanks.php" # request target
-    method: "post" # send via HTTP POST
-    inputs: # list of HTTP arguments which will be included
-      infohash: "{{ .DownloadUri.Query.id }}" # extract the "id" parameter from the search
-                                              # result download URL query string
-                                              # TODO: document other available variables
-                                              # in this context from
-                                              # AddTemplateVariablesFromUri()
-      thanks: "1"
-  selector: a[href^="download.php?id="] # If an selector is specified the search result
-                                        # download URL will be retrieved and parsed as
-                                        # HTML.
-                                        # The selector is then applied to get the
-                                        # actual download URL.
-                                        # It must be an a element with href attribute.
+  download:
+    method: post # use HTTP POST instead of GET to download the torrent file
+    before: # HTTP request which needs to be done before downloading the file
+      path: "thanks.php" # request target
+      method: "post" # send via HTTP POST
+      inputs: # list of HTTP arguments which will be included
+        infohash: "{{ .DownloadUri.Query.id }}" # extract the "id" parameter from the search
+                                                # result download URL query string
+                                                # TODO: document other available variables
+                                                # in this context from
+                                                # AddTemplateVariablesFromUri()
+        thanks: "1"
+    selector: a[href^="download.php?id="] # If an selector is specified the search result
+                                          # download URL will be retrieved and parsed as
+                                          # HTML.
+                                          # The selector is then applied to get the
+                                          # actual download URL.
+                                          # It must be an a element with href attribute.
 ```
 # Template engine #
 ## Control structures ##
