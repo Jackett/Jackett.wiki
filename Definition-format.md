@@ -389,3 +389,7 @@ Example of the download block explaining all options:
 ```
 ## Variables ##
 # Filters #
+
+# Proposed changes #
+* Add support for a more powerful and cross platform template engine (JavaScript?)
+* Add support for multi row parsing as described in https://github.com/cardigann/cardigann/pull/336#issuecomment-277645749
