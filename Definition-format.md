@@ -219,6 +219,8 @@ Example of a complex search block explaining all available options:
       imdb_search: "{{ if .Query.IMDBID }}yes{{else}}{{end}}"
       searchin: "title"
       incldead: "1"
+    headers: # extra headers which should be included in search requests
+      x-requested-with: ["XMLHttpRequest"]
     keywordsfilters: # optional list of filters which will be applied to the search string.
                      # The result is available in the .Keywords variable
       - name: re_replace # remove words <= 3 characters and surrounding special characters
