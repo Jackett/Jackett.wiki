@@ -1,8 +1,8 @@
 Create a user if you haven't already done so:
 ```
-echo 'jackett::::::jackett:/nonexistent:/usr/sbin/nologin:' | adduser -f -
+echo 'jackett:::::::' | adduser -f -
 ```
-Create and edit the folling file: **/usr/local/etc/rc.d/jackett**
+Create and edit the following file: **/usr/local/etc/rc.d/jackett**
 
 This assumes you have Jackett installed in '/usr/local/share/Jackett/'
 
@@ -27,7 +27,7 @@ rcvar=jackett_enable
 load_rc_config $name
 
 : ${jackett_enable="NO"}
-: ${jackett_user:="root"}
+: ${jackett_user:="jackett"}
 : ${jackett_data_dir:="/var/db/jackett"}
 
 procname="/usr/local/bin/mono"
