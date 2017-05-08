@@ -1,6 +1,6 @@
 Create a user if you haven't already done so:
 ```
-echo 'jackett:816:816::::jackett:/nonexistent:/usr/sbin/nologin:' | adduser -f -
+echo 'jackett::::::jackett:/nonexistent:/usr/sbin/nologin:' | adduser -f -
 ```
 Create and edit the following file: **/usr/local/etc/rc.d/jackett**
 
