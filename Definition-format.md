@@ -1,5 +1,15 @@
 Here you'll find details on the yaml indexer definition format. It's very incomplete at this time (work in progress).
 
+# General
+
+Using definitions files it's possible to support for most trackers without having to write native C# code.
+All you need is a little knowledge about HTML and CSS selectors.
+In order to add support for a new tracker just create a corresponding definition file in on of the corresponding folders (See Jackett log outout during startup for the exact folder locations).
+
+The best way to get started is probably to look at existing definitions files (https://github.com/Jackett/Jackett/tree/master/src/Jackett/Definitions). If you know a tracker which is similar to the one you want to add and is already supported just use it's definition as a base for your new definition file.
+
+In general using cardigann definitions is the preferred way of adding new indexers. there's just one exception: Gazelle based trackers can be easily added by inheriting the GazelleTracker C# class.
+
 # Format #
 
 ## Header ##
