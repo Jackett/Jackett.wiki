@@ -400,7 +400,154 @@ Example of the download block explaining all options:
 ```yaml
 ```
 ## Variables ##
+
 # Filters #
+## querystring ##
+Extract values from URL arguments.
+
+Example:
+```yaml
+# extract the category ID from a category link
+selector: a[href^="browse.php?cat="]
+attribute: href
+filters:
+  # input: browse.php?cat=123
+  - name: querystring
+    args: cat
+  # result: 123
+```
+
+## prepend ##
+TODO: description
+
+Example:
+```yaml
+```
+
+
+## append ##
+TODO: description
+
+Example:
+```yaml
+```
+
+## tolower ##
+TODO: description
+
+Example:
+```yaml
+```
+
+## toupper ##
+TODO: description
+
+Example:
+```yaml
+```
+
+
+## replace ##
+TODO: description
+
+Example:
+```yaml
+```
+
+## split ##
+TODO: description
+
+Example:
+```yaml
+```
+
+
+## trim ##
+TODO: description
+
+Example:
+```yaml
+```
+
+
+## regexp ##
+TODO: description
+
+Example:
+```yaml
+```
+
+## re_replace ##
+TODO: description
+
+Example:
+```yaml
+```
+
+
+## dateparse ##
+TODO: description
+
+Example:
+```yaml
+```
+
+## timeparse ##
+Alias for `dateparse`
+
+## timeago ##
+TODO: description
+
+Example:
+```yaml
+```
+
+## reltime ##
+Alias for `timeago`
+
+## fuzzytime ##
+TODO: description
+
+Example:
+```yaml
+```
+
+
+## urldecode ##
+TODO: description
+
+Example:
+```yaml
+```
+
+## urlencode ##
+TODO: description
+
+Example:
+```yaml
+```
+
+## validfilename ##
+TODO: description
+
+Example:
+```yaml
+```
+
+## hexdump ##
+TODO: description
+
+Example:
+```yaml
+```
+
+## strdump ##
+TODO: description
+
+Example:
+```yaml
+```
+
 
 # Proposed changes #
 * Add support for a more powerful and cross platform template engine (JavaScript?)
