@@ -27,10 +27,13 @@ Each definition must start with a header like this:
                #   semi-private: registration required, but always open
                #   private: registration required (invite/application needed)
   encoding: UTF-8 # Website encoding used by the tracker
-  links: # List of known domains (the first one is the default, should end with /)
+  links: # List of known domains (the first one is the default, must end with /)
     - https://thepiratebay.org/
     - https://thepiratesbay.pw/
     - https://tproxy.pro/
+  legacylinks: # List of old domains which no longer work. If one of these URLs is
+               # configured it will be automatically replaced with the default one.
+    - https://thepiratebay.sw/
   certificates: # If the tracker uses untrusted HTTPS certifiates (self signed, expired,
                 # ...) you can specify a list of
                 # hashes which should be accepted as valid anyway.
