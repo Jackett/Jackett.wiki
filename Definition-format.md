@@ -537,6 +537,17 @@ Example:
 ```yaml
 ```
 
+## diacritics ##
+TODO: description
+
+Example:
+```yaml
+    keywordsfilters:
+      - name: diacritics
+        args: replace
+```
+
+
 ## hexdump ##
 TODO: description
 
