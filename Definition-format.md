@@ -421,18 +421,34 @@ filters:
 ```
 
 ## prepend ##
-TODO: description
+Inserts a string by appending additional characters to the beginning of its current value.
 
 Example:
 ```yaml
+# prefix with the magnet URI header
+selector: span > a
+attribute: href
+filters:
+  # input: B21F2A6DB07A8F4F76E2C5E15D28235D356B8D41&dn=I.Am.A.Magnet&tr=udp://tracker.coppersurfer.tk:6969
+  - name: prepend
+    args: "magnet:?xt=urn:btih:"
+  # result: magnet:?xt=urn:btih:B21F2A6DB07A8F4F76E2C5E15D28235D356B8D41&dn=I.Am.A.Magnet&tr=udp://tracker.coppersurfer.tk:6969
 ```
 
 
 ## append ##
-TODO: description
+Extends a string by appending additional characters to the end of its current value.
 
 Example:
 ```yaml
+# add a tracker to complete the magnet URI
+selector: span > a
+attribute: href
+filters:
+  # input: magnet:?xt=urn:btih:B21F2A6DB07A8F4F76E2C5E15D28235D356B8D41&dn=I.Am.A.Magnet
+  - name: append
+    args: "&tr=udp://tracker.coppersurfer.tk:6969"
+  # result: magnet:?xt=urn:btih:B21F2A6DB07A8F4F76E2C5E15D28235D356B8D41&dn=I.Am.A.Magnet&tr=udp://tracker.coppersurfer.tk:6969
 ```
 
 ## tolower ##
