@@ -470,6 +470,7 @@ Example:
 If the *pattern* string is matched, then the *pattern* is replaced by a *replacement* string.    
 Example:
 ```yaml
+# fix the date field when it contains Y-day
 selector: td:nth-child(2)
 filters:
   # input: Y-day&nbsp;12:27
@@ -484,6 +485,7 @@ The first parameter in the argument is the *pattern* used to split the string, a
 
 Example:
 ```yaml
+# extract the category id
 selector:  td[class^="coll-1"] a[href^="sub/"]
 attribute: href
 filters:
