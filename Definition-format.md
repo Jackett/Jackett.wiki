@@ -421,23 +421,25 @@ filters:
 ```
 
 ## prepend ##
-Inserts a string by appending additional characters to the beginning of its current value.
+Inserts a *string* by appending additional characters to the beginning of its current value.    
+The single parameter in the argument is the *string* to be prefixed.    
 
 Example:
 ```yaml
-# prefix with the magnet URI header
+# prefix InfoHash with a magnet URI header
 selector: span > a
 attribute: href
 filters:
-  # input: B21F2A6DB07A8F4F76E2C5E15D28235D356B8D41&dn=I.Am.A.Magnet&tr=udp://tracker.coppersurfer.tk:6969
+  # input: B21F2A6DB07A8F4F76E2C5E15D28235D356B8D41
   - name: prepend
     args: "magnet:?xt=urn:btih:"
-  # result: magnet:?xt=urn:btih:B21F2A6DB07A8F4F76E2C5E15D28235D356B8D41&dn=I.Am.A.Magnet&tr=udp://tracker.coppersurfer.tk:6969
+  # result: magnet:?xt=urn:btih:B21F2A6DB07A8F4F76E2C5E15D28235D356B8D41
 ```
 
 
 ## append ##
-Extends a string by appending additional characters to the end of its current value.
+Extends a *string* by appending additional characters to the end.     
+The single parameter in the argument is the *string* to be appended.     
 
 Example:
 ```yaml
@@ -452,22 +454,38 @@ filters:
 ```
 
 ## tolower ##
-TODO: description
+Converts a *string* to lowercase letters.    
+Does not require any parameters.     
 
 Example:
 ```yaml
+# make the title lowercase
+selector: dt a
+filters:
+  # input: MY MOVIE TITLE 1080P
+  - name: tolower
+  # result: my movie title 1080p
 ```
 
 ## toupper ##
-TODO: description
+Converts a *string* to uppercase letters.    
+Does not require any parameters.     
 
 Example:
 ```yaml
+# make the title uppercase
+selector: dt a
+filters:
+  # input: my movie title 1080p
+  - name: toupper
+  # result: MY MOVIE TITLE 1080P
 ```
 
 
 ## replace ##
-If the *pattern* string is matched, then the *pattern* is replaced by a *replacement* string.    
+If the *pattern string* is matched, then the *pattern* is replaced by a *replacement string*.    
+The first parameter in the argument is the *pattern string*, and the second is the *replacement string*.    
+
 Example:
 ```yaml
 # fix the date field when it contains Y-day
@@ -480,8 +498,8 @@ filters:
 ```
 
 ## split ##
-Used to split a *string* into *substrings*, and return the selected substring.     
-The first parameter in the argument is the *pattern* used to split the string, and the second parameter is the wanted substring *number*, counting from zero as the first substring.
+Divides a *string* into *substrings*, and return the selected *substring*.     
+The first parameter in the argument is the *pattern* used to split the string, and the second parameter is the wanted substring *number*, counting from zero as the first substring.     
 
 Example:
 ```yaml
