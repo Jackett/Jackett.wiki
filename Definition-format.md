@@ -451,17 +451,30 @@ Example:
 
 
 ## replace ##
-TODO: description
-
+If the *pattern* string is matched, then the *pattern* is replaced by a *replacement* string.    
 Example:
 ```yaml
+selector: td:nth-child(2)
+filters:
+  # input: Y-day&nbsp;12:27
+  - name: replace
+    args: ["Y-day", "yesterday"]
+  # result: yesterday&nbsp;12:27
 ```
 
 ## split ##
-TODO: description
+Used to split a *string* into *substrings*, and return the selected substring.     
+The first parameter in the argument is the *pattern* used to split the string, and the second parameter is the wanted substring *number*, counting from zero as the first substring.
 
 Example:
 ```yaml
+selector:  td[class^="coll-1"] a[href^="sub/"]
+attribute: href
+filters:
+  # input: sub/45/0
+  - name: split
+    args: ["/", 1]
+  # result: 45
 ```
 
 
