@@ -597,49 +597,78 @@ Example:
 
 
 ## urldecode ##
-TODO: description
+Converts a *string* that has been encoded for transmission in a URL into a decoded *string*.
 
 Example:
 ```yaml
+selector: td:nth-child(2) a.tab
+attribute: href
+filters:
+  # input: https://zooqle.com/search?q=preacher+s01e10
+  - name: urldecode
+  # result: https://zooqle.com/search?q=preacher s01e10
 ```
 
 ## urlencode ##
-TODO: description
+Encodes a URL *string*.
 
 Example:
 ```yaml
+magfile:
+  text: "{{ .Result.title }}"
+  filters:
+    # input: https://zooqle.com/search?q=preacher s01e10
+    - name: urlencode
+    # result: https://zooqle.com/search?q=preacher+s01e10
 ```
 
+
 ## validfilename ##
-TODO: description
+Ensures that a *string* comprises only characters that are valid for use in filenames.
 
 Example:
 ```yaml
+  text: "{{ .Result.title }}"
+  filters:
+    # input: aFile?Name>With<Invalid*Symbols
+    - name: validfilename
+    # result: aFileNameWithInvalidSymbols
 ```
 
 ## diacritics ##
-TODO: description
+Replace diacritics characters with their base character.
 
 Example:
 ```yaml
     keywordsfilters:
+      # input: ŠĐĆŽšđčćž
       - name: diacritics
         args: replace
+      # result: SĐCZsđccz
 ```
 
 
 ## hexdump ##
-TODO: description
+Dump the HTML of each row to the log in HEX format (for debugging purposes).
 
 Example:
 ```yaml
+selector: img[src^="/templates/new/images/icons/menu_icon"]
+attribute: src
+filters:
+  - name: hexdump
 ```
 
+
 ## strdump ##
-TODO: description
+Dump the HTML of each row to the log (for debugging purposes).
 
 Example:
 ```yaml
+selector: img[src^="/templates/new/images/icons/menu_icon"]
+attribute: src
+filters:
+  - name: strdump
 ```
 
 
