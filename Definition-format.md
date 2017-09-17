@@ -420,6 +420,7 @@ filters:
   # result: 123
 ```
 
+
 ## prepend ##
 Inserts a *string* by appending additional characters to the beginning of its current value.    
 The single parameter in the argument is the *string* to be prefixed.    
@@ -453,6 +454,7 @@ filters:
   # result: magnet:?xt=urn:btih:B21F2A6DB07A8F4F76E2C5E15D28235D356B8D41&dn=I.Am.A.Magnet&tr=udp://tracker.coppersurfer.tk:6969
 ```
 
+
 ## tolower ##
 Converts a *string* to lowercase letters.    
 Does not require any parameters.     
@@ -466,6 +468,7 @@ filters:
   - name: tolower
   # result: my movie title 1080p
 ```
+
 
 ## toupper ##
 Converts a *string* to uppercase letters.    
@@ -497,9 +500,10 @@ filters:
   # result: yesterday&nbsp;12:27
 ```
 
+
 ## split ##
 Divides a *string* into *substrings*, and return the selected *substring*.     
-The first parameter in the argument is the *pattern* used to split the string, and the second parameter is the wanted substring *number*, counting from zero as the first substring.     
+The first parameter in the argument is the *pattern* used to split the *string*, and the second parameter is the wanted substring *number*, counting from zero as the first *substring*.     
 
 Example:
 ```yaml
@@ -515,10 +519,27 @@ filters:
 
 
 ## trim ##
-TODO: description
+Removes all leading and trailing occurrences of a set of specified *characters*.    
+Used without an argument removes all leading and trailing *white-space characters*.    
+If a set of *characters* are supplied in an argument then those will be removed from all leading and trailing occurrences.    
 
 Example:
 ```yaml
+selector: td:nth-child(2) a
+attribute: title
+filters:
+  # input: &nbsp;This Is My Title&nbsp;
+  - name: trim
+  # result: This Is My Title
+```
+```yaml
+selector: td:nth-child(2) a
+attribute: title
+filters:
+  # input: xxxThis Is My Titlexxx
+  - name: trim
+    args: ["x"]
+  # result: This Is My Title
 ```
 
 
@@ -529,11 +550,20 @@ Example:
 ```yaml
 ```
 
+
 ## re_replace ##
-TODO: description
+Similar to [[replace|https://github.com/Jackett/Jackett/wiki/Definition-format#replace]], but the parameters in the argument are *regex*.
 
 Example:
 ```yaml
+# normalize to SXXEYY format
+selector: td:nth-child(2) a.tab
+attribute: href
+filters:
+  # input: 12x45
+  - name: re_replace
+    args: ["(\\d{2})x(\\d{2})", "S$1E$2"]
+  # result: S12E45
 ```
 
 
@@ -543,6 +573,7 @@ TODO: description
 Example:
 ```yaml
 ```
+
 
 ## timeparse ##
 Alias for `dateparse`
