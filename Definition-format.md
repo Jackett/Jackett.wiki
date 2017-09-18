@@ -568,15 +568,71 @@ filters:
 
 
 ## dateparse ##
-TODO: description
+Converts a date/time *string* into a DateTime object ("ddd, dd MMM yyyy HH:mm:ss z") using a GoLang layout.    
+Requires two parameters in its argument, the first is the *string* to be processed into the DateTime, and the second is the *layout* to use for the conversion.    
+The GoLang layout converts as follows:
+```
+// year
+Replace("2006", "yyyy")
+Replace("06", "yy")
+
+// month
+Replace("January", "MMMM")
+Replace("Jan", "MMM")
+Replace("01", "MM")
+Replace("1", "M")
+
+// day
+Replace("Monday", "dddd")
+Replace("Mon", "ddd")
+Replace("02", "dd")
+Replace("2", "d")
+
+// hours/minutes/seconds
+Replace("05", "ss")
+Replace("15", "HH")
+Replace("03", "hh")
+Replace("3", "h")
+Replace("04", "mm")
+Replace("4", "m")
+Replace("5", "s")
+
+// fractional seconds
+Replace(".0000", "ffff")
+Replace(".000", "fff")
+Replace(".00", "ff")
+Replace(".0", "f")
+Replace(".9999", "FFFF")
+Replace(".999", "FFF")
+Replace(".99", "FF")
+Replace(".9", "F")
+
+// AM/PM
+Replace("PM", "tt")
+Replace("pm", "tt") 
+
+// timezones
+Replace("Z07:00", "'Z'zzz")
+Replace("Z07", "'Z'zz")
+Replace("Z07:00", "'Z'zzz")
+Replace("Z07", "'Z'zz")
+Replace("-07:00", "zzz")
+Replace("-07", "zz")
+```
 
 Example:
 ```yaml
+selector: td.torrent_table_dateAdded
+filters:
+  # input: 2017-09-18 19:17:24 UTC
+  - name: dateparse
+    args: "2006-01-02 15:04:05 -07:00"
+  # result: Mon, 18 Sep 2017 19:17:24 GMT
 ```
 
 
 ## timeparse ##
-Alias for `dateparse`
+Alias for [[dateparse|https://github.com/Jackett/Jackett/wiki/Definition-format#dateparse]]
 
 ## timeago ##
 TODO: description
