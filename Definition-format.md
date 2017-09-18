@@ -494,10 +494,10 @@ Example:
 # fix the date field when it contains Y-day
 selector: td:nth-child(2)
 filters:
-  # input: Y-day&nbsp;12:27
+  # input: Y-day 12:27
   - name: replace
     args: ["Y-day", "yesterday"]
-  # result: yesterday&nbsp;12:27
+  # result: yesterday 12:27
 ```
 
 
@@ -525,6 +525,7 @@ If a set of *characters* are supplied in an argument then those will be removed 
 
 Example:
 ```yaml
+# fetch the title
 selector: td:nth-child(2) a
 attribute: title
 filters:
@@ -533,6 +534,7 @@ filters:
   # result: This Is My Title
 ```
 ```yaml
+# extract the title
 selector: td:nth-child(2) a
 attribute: title
 filters:
@@ -544,10 +546,17 @@ filters:
 
 
 ## regexp ##
-TODO: description
+Perform pattern-matching and "search-and-replace" functions on a *string* using a [[Regular Expression|https://docs.microsoft.com/en-us/dotnet/standard/base-types/regular-expression-language-quick-reference]].
 
 Example:
 ```yaml
+# extract the uploaded date and time
+selector: td:nth-child(2) font.detDesc
+filters:
+  # input: Uploaded 09-14 02:31, Size 282.88 MiB, ULed by
+  - name: regexp
+    args: "Uploaded (.+?),"
+  # result: 09-14 02:31
 ```
 
 
@@ -622,6 +631,7 @@ Replace("-07", "zz")
 
 Example:
 ```yaml
+# get the DateTime
 selector: td.torrent_table_dateAdded
 filters:
   # input: 2017-09-18 19:17:24 UTC
@@ -657,6 +667,7 @@ Converts a *string* that has been encoded for transmission in a URL into a decod
 
 Example:
 ```yaml
+# decode the url
 selector: td:nth-child(2) a.tab
 attribute: href
 filters:
@@ -670,6 +681,7 @@ Encodes a URL *string*.
 
 Example:
 ```yaml
+# encode the url
 magfile:
   text: "{{ .Result.title }}"
   filters:
@@ -684,11 +696,12 @@ Ensures that a *string* comprises only characters that are valid for use in file
 
 Example:
 ```yaml
-  text: "{{ .Result.title }}"
-  filters:
-    # input: aFile?Name>With<Invalid*Symbols
-    - name: validfilename
-    # result: aFileNameWithInvalidSymbols
+# get the filename
+text: "{{ .Result.title }}"
+filters:
+  # input: aFile?Name>With<Invalid*Symbols
+  - name: validfilename
+  # result: aFileNameWithInvalidSymbols
 ```
 
 ## diacritics ##
@@ -696,11 +709,12 @@ Replace diacritics characters with their base character.
 
 Example:
 ```yaml
-    keywordsfilters:
-      # input: ŠĐĆŽšđčćž
-      - name: diacritics
-        args: replace
-      # result: SĐCZsđccz
+# replace any diacritics
+keywordsfilters:
+  # input: ŠĐĆŽšđčćž
+  - name: diacritics
+    args: replace
+  # result: SĐCZsđccz
 ```
 
 
