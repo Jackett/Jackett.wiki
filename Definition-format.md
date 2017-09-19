@@ -754,7 +754,8 @@ keywordsfilters:
 
 
 ## hexdump ##
-Dump the HTML of each row to the log in HEX format (for debugging purposes).
+Dump the HTML of each row to the log in HEX format (for debugging purposes).    
+You will need to have *Enhanced Logging* enabled to view the results.    
 
 Example:
 ```yaml
@@ -768,7 +769,8 @@ filters:
 
 
 ## strdump ##
-Dump the HTML of each row to the log (for debugging purposes).
+Dump the HTML of each row to the log (for debugging purposes).    
+You will need to have *Enhanced Logging* enabled to view the results.    
 
 Example:
 ```yaml
