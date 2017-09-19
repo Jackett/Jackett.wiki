@@ -561,7 +561,7 @@ filters:
 
 
 ## re_replace ##
-Similar to [[replace|https://github.com/Jackett/Jackett/wiki/Definition-format#replace]], but the parameters in the argument are *regex*.
+Similar to [[replace|https://github.com/Jackett/Jackett/wiki/Definition-format#replace]], but the parameters in the argument are [[Regular Expressions|https://docs.microsoft.com/en-us/dotnet/standard/base-types/regular-expression-language-quick-reference]].
 
 Example:
 ```yaml
@@ -645,20 +645,55 @@ filters:
 Alias for [[dateparse|https://github.com/Jackett/Jackett/wiki/Definition-format#dateparse]]
 
 ## timeago ##
-TODO: description
+Converts a time-ago *string* into a DateTime object ("ddd, dd MMM yyyy HH:mm:ss z").    
+Does not require an argument.    
+Timeago can handle a time-ago *string* such as:
+```
+now
+2 hours and 1 day
+4 years ago
+1 week
+5 months
+9hr,12m,39s
+8 days 3 hours 12 minutes 10 seconds
+```
 
 Example:
 ```yaml
+# get the DateTime (assuming the current time is Mon, 18 Sep 2017 19:17:24 GMT)
+selector: td.torrent_table_dateAdded
+filters:
+  # input: 2 hours and 1 day
+  - name: timeago
+  # result: Sun, 17 Sep 2017 17:17:24 GMT
 ```
 
 ## reltime ##
-Alias for `timeago`
+Alias for [[timeago|https://github.com/Jackett/Jackett/wiki/Definition-format#dateparse]]
 
 ## fuzzytime ##
-TODO: description
+Converts a fuzzy-time *string* into a DateTime object ("ddd, dd MMM yyyy HH:mm:ss z").    
+By default fuzzytime renders a USA_Date. But if you supply an argument containing "UK" then it will return a UK_Date.    
+Fuzzytime can handle a fuzzy-time *string* such as:
+```
+now
+4 years ago (or any other timeago values)
+Today
+Yesterday
+Tomorrow
+1505788002 (a UNIX time-stamp Tue Sep 19 02:26:42 2017 UTC)
+01-31 (dates without a year value)
+1 Jan 
+```
 
 Example:
 ```yaml
+# get the DateTime (assuming the current time is Mon, 18 Sep 2017 19:17:24 GMT)
+selector: td.torrent_table_dateAdded
+filters:
+  # input: yesterday
+  - name: fuzzytime
+  # result: Sun, 17 Sep 2017 19:17:24 GMT
 ```
 
 
