@@ -758,10 +758,12 @@ Dump the HTML of each row to the log in HEX format (for debugging purposes).
 
 Example:
 ```yaml
-selector: img[src^="/templates/new/images/icons/menu_icon"]
-attribute: src
+date:
+selector: div[class="resultdivbotton"] div[class="resulttime"] div[class="resultdivbottontime"]
 filters:
+  # input: Tue, 19 Sep 2017 21:21:52 +12
   - name: hexdump
+  # result in the log: mm-dd hh:mm:ss Debug CardigannIndexer (trackername): strdump: T(54)u(75)e(65),(2C) (20)1(31)9(39) (20)S(53)e(65)p(70) (20)2(32)0(30)1(31)7(37) (20)2(32)1(31):(3A)2(32)1(31):(3A)5(35)2(32) (20)+(2B)1(31)2(32) 
 ```
 
 
