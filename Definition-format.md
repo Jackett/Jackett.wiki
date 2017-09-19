@@ -770,10 +770,11 @@ Dump the HTML of each row to the log (for debugging purposes).
 
 Example:
 ```yaml
-selector: img[src^="/templates/new/images/icons/menu_icon"]
-attribute: src
+selector: div[class="resultdivbotton"] div[id^="hideinfohash"]
 filters:
+  # input: dbbde2fc0c299c1d1aa43280b57dafc3fbf0bd39
   - name: strdump
+  # result in the log: mm-dd hh:mm:ss Debug CardigannIndexer (trackername): strdump: dbbde2fc0c299c1d1aa43280b57dafc3fbf0bd39
 ```
 
 
