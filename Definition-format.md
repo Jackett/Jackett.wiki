@@ -96,6 +96,18 @@ Some examples:
     - name: itorrents-links
       type: checkbox # Checkbox
       label: Add download links via itorrents.org
+    - name: info
+      type: info
+      label: ITorrents Note
+      default: Without the itorrents option only magnet links will be provided.
+    - name: category-id
+      type: select
+      label: Category
+      default: "0_0"
+      options:
+        0_0: "All categories"
+        1_0: "Movies"
+        1_1: "Movies/HD"
 ```
 
 If it's a public tracker and no config is needed set `settings: []` to disable all options.
