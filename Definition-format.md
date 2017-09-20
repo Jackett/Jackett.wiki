@@ -250,7 +250,6 @@ Example of a complex search block explaining all available options:
                      # The result is available in the .Keywords variable
       - name: re_replace # remove words <= 3 characters and surrounding special characters
         args: ["(?:^|\\s)[_\\+\\/\\.\\-\\(\\)]*[\\S]{0,3}[_\\+\\/\\.\\-\\(\\)]*(?:\\s|$)", " "]
-          keywordsfilters:
       - name: re_replace # replace special characters with "*" (wildcard)
         args: ["[^a-zA-Z0-9]+", "*"]
     error: # optional list of selectors to check for errors on the search result page
