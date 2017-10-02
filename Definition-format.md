@@ -19,6 +19,7 @@ Each definition must start with a header like this:
   site: thepiratebay # Internal name of the indexer (all lower case, typically the
                      # display name without any special characters, same as filename)
   name: The Pirate Bay # Display name (The full name of the tracker)
+  description: "Pirate Bay (TPB) is the galaxy’s most resilient Public BitTorrent site"
   language: en-us # Langauge code of the main language used on the tracker
                   # See http://www.lingoes.net/en/translator/langcode.htm for possible
                   # options
