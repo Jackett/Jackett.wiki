@@ -256,6 +256,13 @@ Example of a complex search block explaining all available options:
     error: # optional list of selectors to check for errors on the search result page
            # (same syntax as in the login block)
       - selector: div.error
+    preprocessingfilters: # optional list of filters to apply to the search result before doing further HTML parsing
+      - name: jsonjoinarray
+        args: ["$.result", ""]
+      - name: prepend
+        args: "<table>"
+      - name: append
+        args: "</table>"
     rows:
       selector: table#sortabletable > tbody > tr:has(a[href*="/details.php?id="])
       filters: # optional list of row filter
@@ -764,6 +771,18 @@ keywordsfilters:
   # result: SĐCZsđccz
 ```
 
+## jsonjoinarray##
+Parse the input string as JSON, apply a JSONPath expression and join the resulting array using the specified separator.
+
+args: [JSONPathExpression, separator]
+
+Example:
+```yaml
+    # extract HTML code from a JSON response
+    preprocessingfilters:
+      - name: jsonjoinarray
+        args: ["$.result", ""]
+```
 
 ## hexdump ##
 Dump the HTML of each row to the log in HEX format (for debugging purposes).    
