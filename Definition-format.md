@@ -771,7 +771,7 @@ keywordsfilters:
   # result: SĐCZsđccz
 ```
 
-## jsonjoinarray##
+## jsonjoinarray ##
 Parse the input string as JSON, apply a JSONPath expression and join the resulting array using the specified separator.
 
 args: [JSONPathExpression, separator]
