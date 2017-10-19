@@ -77,6 +77,7 @@ Next you've to specify the capabilities of the indexer.
       search: [q, imdbid]
       tv-search: [q, season, ep, imdbid]
       movie-search: [q, imdbid]
+      music-search: [q, album, artist, label, year]
 ```
 
 ## Settings ##
