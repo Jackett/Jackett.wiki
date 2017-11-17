@@ -522,8 +522,8 @@ filters:
 
 
 ## split ##
-Divides a *string* into *substrings*, and return the selected *substring*.     
-The first parameter in the argument is the *pattern* used to split the *string*, and the second parameter is the wanted substring *number*, counting from zero as the first *substring*.     
+Divides a *string* into an array of *substrings*, and return the selected *substring*.     
+The first parameter in the argument is the single character *pattern* used to split the *string*, and the second parameter is the array element *number* of the wanted *substring*, counting from zero for the first element.     
 
 Example:
 ```yaml
