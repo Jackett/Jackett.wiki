@@ -463,7 +463,58 @@ The basic variable substitution operation.
 
 Syntax: `{{ .Variable }}`
 
-## Variables ##
+# Variables #
+TODO: more explaination
+## Config variables (always available)
+Generated based on the settings section
+```
+.Config.$Name # e.g. .Config.username
+```
+
+## Variables available during search queries
+```
+.Query.Type
+.Query.Q
+.Query.Series # not supported (Cardigann compatibility)
+.Query.Ep
+.Query.Season
+.Query.Movie # not supported (Cardigann compatibility)
+.Query.Year
+.Query.Limit
+.Query.Offset
+.Query.Extended
+.Query.Categories
+.Query.APIKey
+.Query.TVDBID # not supported (Cardigann compatibility)
+.Query.TVRageID
+.Query.IMDBID
+.Query.IMDBIDShort
+.Query.TVMazeID # not supported (Cardigann compatibility)
+.Query.TraktID # not supported (Cardigann compatibility)
+.Query.Album
+.Query.Artist
+.Query.Label
+.Query.Track
+.Query.Episode
+.Categories # list of tracker category IDs
+.Query.Keywords # original keywords
+.Keywords # keywords after applying the keywordsfilters
+```
+
+All field results are available to the following fields via the `.Result.$FieldName` variables too (e.g. `.Result.title`).
+
+## Variables available in the download block
+Based on the download search field result the following variables are available:
+```
+.DownloadUri.AbsoluteUri
+.DownloadUri.AbsolutePath
+.DownloadUri.Scheme
+.DownloadUri.Host
+.DownloadUri.Port
+.DownloadUri.PathAndQuery
+.DownloadUri.Query
+```
+For each query string argument of the URI a corresponding `.DownloadUri.Query.$Key` variable is generated.
 
 # Filters #
 ## querystring ##
