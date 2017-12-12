@@ -417,6 +417,10 @@ Example of the download block explaining all options:
                                           # The selector is then applied to get the
                                           # actual download URL.
                                           # It must be an a element with href attribute.
+    filters: # a list of filters which should be applied to the result of the selector
+      - name: querystring
+        args: url
+      - name: urldecode
 ```
 # Template engine #
 ## Control structures ##
