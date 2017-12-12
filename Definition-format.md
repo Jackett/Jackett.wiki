@@ -423,9 +423,46 @@ Example of the download block explaining all options:
       - name: urldecode
 ```
 # Template engine #
-## Control structures ##
-```yaml
+The template engine is very basic, and supports the following statements.
+
+## re_replace
+A simple regex replace operation.
+
+Syntax: `{{ re_replace .Variable "regex-term" "replace-term"}}`
+
+Example:
 ```
+# Replace any non alphanumeric character in the keywords with the wildcard character
+{{ re_replace .Keywords "[^a-zA-Z0-9]+" "*" }}
+```
+
+## if ... else ... end
+A basic if/else condition. Only boolean true (non empty)/false (empty) operations on variables are supported.
+
+Syntax: `{{ if .Variable }}on true result{{ else }}on false result{{ end }}`
+
+Example:
+```
+# use a different target page based on empty/non empty keywords
+{{ if .Keywords }}search.php{{else}}latest.php{{end}}"
+```
+
+## range
+A simple loop over a list variable building a concatenated string.  
+
+Syntax: `{{ range .Variable }}{{.}}{{end}}`
+
+Example:
+```
+# build a query string argument list for the selected categories
+{{range .Categories}}&cat{{.}}=1{{end}}
+```
+
+## Variable substitution
+The basic variable substitution operation.  
+
+Syntax: `{{ .Variable }}`
+
 ## Variables ##
 
 # Filters #
