@@ -35,7 +35,7 @@ Each definition must start with a header like this:
   legacylinks: # List of old domains which no longer work. If one of these URLs is
                # configured it will be automatically replaced with the default one.
     - https://thepiratebay.sw/
-  certificates: # If the tracker uses untrusted HTTPS certifiates (self signed, expired,
+  certificates: # If the tracker uses untrusted HTTPS certificates (self signed, expired,
                 # ...) you can specify a list of
                 # hashes which should be accepted as valid anyway.
                 # This shouldn't be needed in most cases.
@@ -132,7 +132,7 @@ Example for a simple POST login:
     path: takelogin.php # target of the POST request
     inputs: # list of POST parameters
       username: "{{ .Config.username }}" # use configured username from the settings
-      password: "{{ .Config.password }}" # use configured username from the settings
+      password: "{{ .Config.password }}" # use configured password from the settings
       keeplogged: 1 # fixed parameter
     error: # optional error message handling
       - selector: #errormessage > span.warning
