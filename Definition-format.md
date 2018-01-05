@@ -37,7 +37,7 @@ Each definition must start with a header like this:
     - https://thepiratebay.sw/
   certificates: # If the tracker uses untrusted HTTPS certificates (self signed, expired,
                 # ...) you can specify a list of
-                # hashes which should be accepted as valid anyway.
+                # thumbprint hashes which should be accepted as valid anyway.
                 # This shouldn't be needed in most cases.
     - D40789207A75EA36B02E255BF7162C8DF9637751
 ```
