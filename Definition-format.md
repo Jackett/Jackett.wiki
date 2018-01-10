@@ -150,8 +150,8 @@ Example for a very complex form based login (Real world form logins won't need m
                               # action specified in the form element.
     form: form[action="takelogin.php"] # Selector for the HTML form element (default: form)
     captcha:
-      type: image # image based captcha
-      image: img[alt="Security code"] # selector for the captcha img HTML element
+      type: image # image based captcha (can be image or text)
+      selector: img[alt="Security code"] # selector for the captcha HTML element
       input: code # name of the target form element (captcha value)
     inputs: 
       username: "{{ .Config.username }}" # use configured username from the settings
