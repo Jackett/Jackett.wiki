@@ -65,12 +65,12 @@ Next you've to specify the capabilities of the indexer.
                       #            Optional.
                       #            Specify if this category should be used as default (if the search query doesn't
                       #            contain any categories).
-      - {id: 101, cat: Audio, desc: "Music"}
-      - {id: 201, cat: Movies, desc: "Movies"}
-      - {id: 299, cat: Movies/Other, desc: "Video Other"}
-      - {id: 302, cat: PC/Mac, desc: "Mac"}
-      - {id: 901, cat: XXX, desc: "Porn SD"}
-      - {id: 902, cat: XXX, desc: "Porn HD"}
+      - {id: 101, cat: Audio, desc: "Music", default: false}
+      - {id: 201, cat: Movies, desc: "Movies", default: false}
+      - {id: 299, cat: Movies/Other, desc: "Video Other", default: false}
+      - {id: 302, cat: PC/Mac, desc: "Mac", default: false}
+      - {id: 901, cat: XXX, desc: "Porn SD", default: false}
+      - {id: 902, cat: XXX, desc: "Porn HD", default: false}
    
     modes: # Specify which torznab search modes and attributes are supported by the
            # indexers.
