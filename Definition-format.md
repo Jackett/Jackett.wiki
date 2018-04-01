@@ -52,15 +52,19 @@ Next you've to specify the capabilities of the indexer.
     categorymappings: # Mapping between the tracker categories and the
                       # Newznab categories.
                       # Not supported by Cardigann.
-                      # - id:   The tracker specific category ID.
-                      #         Can be a string too.
-                      # - cat:  The corresponding newznab predefined category.
-                      #         See this list for valid options:
-                      #         https://github.com/nZEDb/nZEDb/blob/dev/docs/newznab_api_specification.txt#L608-L695
-                      # - desc: The tracker category name.
-                      #         Optional.
-                      #         If provided it will be used for a 1:1 mapping between
-                      #         tracker and newznab categories.
+                      # - id:      The tracker specific category ID.
+                      #            Can be a string too.
+                      # - cat:     The corresponding newznab predefined category.
+                      #            See this list for valid options:
+                      #            https://github.com/nZEDb/nZEDb/blob/dev/docs/newznab_api_specification.txt#L608-L695
+                      # - desc:    The tracker category name.
+                      #            Optional.
+                      #            If provided it will be used for a 1:1 mapping between
+                      #            tracker and newznab categories.
+                      # - default: default flag, can be true or false (default is false)
+                      #            Optional.
+                      #            Specify if this category should be used as default (if the search query doesn't
+                      #            contain any categories).
       - {id: 101, cat: Audio, desc: "Music"}
       - {id: 201, cat: Movies, desc: "Movies"}
       - {id: 299, cat: Movies/Other, desc: "Video Other"}
