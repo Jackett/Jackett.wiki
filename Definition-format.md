@@ -451,15 +451,30 @@ Example:
 "{{ if .Keywords }}search.php{{else}}latest.php{{end}}"
 ```
 
+## join
+A simple loop over a list variable building a concatenated string with items joined by a delimiter.  
+
+Syntax: `{{ join .Variable "<delimiter>"}}{{end}}`
+
+Example:
+```
+# build a query string by concatenating all the categories with a comma
+# input: [101,201,301]
+"{{join .Categories \",\"}}{{end}}"
+# output: "101,201,301"
+```
+
 ## range
 A simple loop over a list variable building a concatenated string.  
 
-Syntax: `{{ range .Variable }}{{.}}{{end}}`
+Syntax: `{{ range .Variable }}<prefix>{{.}}<suffix>{{end}}`
 
 Example:
 ```
 # build a query string argument list for the selected categories
+# input: [101,201,301]
 "{{range .Categories}}&cat{{.}}=1{{end}}"
+# output: "&cat101=1&cat201=1&cat301=1"
 ```
 
 ## Variable substitution
