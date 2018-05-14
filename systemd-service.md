@@ -13,6 +13,7 @@ Restart=always
 RestartSec=2
 Type=simple
 TimeoutStopSec=5
+SyslogIdentifier=jackett
 
 [Install]
 WantedBy=multi-user.target
