@@ -9,8 +9,8 @@ But the key point here is to copy **all** of the cookie data, don't focus on jus
 ***
 
 ## Chrome
-![Chrome cookies](http://i.imgur.com/cpm31SO.png)
+![Chrome cookies](http://i.imgur.com/cpm31SO.png) [Full Size Image](https://i.imgur.com/cpm31SO.png)
 
 ## Firefox
 
-![Firefox cookies](http://i.imgur.com/lI4pNfP.png)
+![Firefox cookies](http://i.imgur.com/lI4pNfP.png) [Full Size Image](http://i.imgur.com/lI4pNfP.png)
