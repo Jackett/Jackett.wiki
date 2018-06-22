@@ -214,7 +214,7 @@ Example of a complex search block explaining all available options:
            # different pages for e.g. porn or scene and non scene releases.
       - path: torrents.php
         method: post # optional HTTP method (get or post)
-                     # default: post
+                     # default: get
         categorymappings: ["!", 901, 902] # optional list of tracker categories
                                           # If specified the path will be only used if at
                                           # least on category from the list is included in
