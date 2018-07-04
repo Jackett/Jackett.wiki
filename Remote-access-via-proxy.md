@@ -1,3 +1,5 @@
+# This no longer works!
+
 To be able to solve ReCaptchas easily from your browser you must access Jackett via 127.0.0.1 (with remote access you've to provide the cookies manually). A workaround to access Jackett remotely and still being able to solve ReCaptchas directly you can use a proxy server on the same machine as Jackett.
 
 ### SSH Proxy
