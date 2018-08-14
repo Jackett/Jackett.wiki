@@ -24,6 +24,7 @@ To configure Nginx as a reverse proxy to forward requests to your Jackett app, m
 Configuration files for Apache are located within the `/etc/httpd/conf.d/` directory.
 
         <Location /jackett>
+            ProxyPreserveHost On
             Allow from 0.0.0.0 
             ProxyPass "http://127.0.0.1:9117/jackett"
             ProxyPassReverse "http://127.0.0.1:9117/jackett" 
