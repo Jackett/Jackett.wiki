@@ -59,6 +59,6 @@ WantedBy=multi-user.target
 ```
 Like the very first script you have to edit:
 `User`
-Group
+`Group`
 PATH of `ExecStart` and `WorkingDirectory`
 Then if you want to use more or less memory you have to edit the `MemoryMax` value
