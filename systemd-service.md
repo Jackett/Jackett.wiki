@@ -31,3 +31,34 @@ To check the status use `systemctl status jackett`
 To enable automatic startup on system boot run `systemctl enable jackett`
 
 If there's a problem you can attach to the Jackett output using `journalctl -fa -n 100 -u jackett`
+
+EDIT 30/10/2018:
+I found some extra line to make the mono process less aggressive on low powered system, so this is the script that I',m using for my system:
+```ini
+[Unit]
+Description=Jackett Daemon
+After=network.target
+
+[Service]
+Environment=MONO_THREADS_PER_CPU="250",MONO_GC_PARAMS="nursery-size=256m"
+MemoryMax=300M <-- THIS HAS TO BE CHANGED WITH YOUR VALUE
+WorkingDirectory=/opt/Jackett/ <-- THIS HAS TO BE CHANGED WITH YOUR VALUE
+User=muletto <-- THIS HAS TO BE CHANGED WITH YOUR VALUE
+Group=muletto <-- THIS HAS TO BE CHANGED WITH YOUR VALUE
+UMask=0002
+Restart=always
+RestartSec=2
+Type=simple
+ExecStart=/usr/bin/mono --optimize=all /opt/Jackett/JackettConsole.exe --NoRestart <-- THIS HAS TO BE CHANGED WITH YOUR VALUE
+KillMode=process
+TimeoutStopSec=20
+SyslogIdentifier=jackett
+
+[Install]
+WantedBy=multi-user.target
+```
+Like the very first script you have to edit:
+`User`
+Group
+PATH of `ExecStart` and `WorkingDirectory`
+Then if you want to use more or less memory you have to edit the `MemoryMax` value
