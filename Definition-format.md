@@ -29,7 +29,8 @@ Each definition must start with a header like this:
                #   private: registration required (invite/application needed)
   encoding: UTF-8 # Website encoding used by the tracker
   followredirect: false # optional, can be true or false (default is false)
-                        # Enable/Disable automatic update of the URL in case of a redirect to a different domain
+                        # Enable/Disable automatic update of the URL in case of a
+                        # redirect to a different domain
   links: # List of known domains (the first one is the default, must end with /)
     - https://thepiratebay.org/
     - https://thepiratesbay.pw/
