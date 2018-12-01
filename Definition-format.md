@@ -218,6 +218,9 @@ Example of a complex search block explaining all available options:
       - path: torrents.php
         method: post # optional HTTP method (get or post)
                      # default: get
+        followredirect: false # optional, can be true or false (default is false)
+                              # Enable/Disable following of search redirects
+                              # If you enable this make sure you specify a selector in the login/test section
         categorymappings: ["!", 901, 902] # optional list of tracker categories
                                           # If specified the path will be only used if at
                                           # least on category from the list is included in
