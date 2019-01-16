@@ -41,15 +41,15 @@ After=network.target
 
 [Service]
 Environment=MONO_THREADS_PER_CPU="250",MONO_GC_PARAMS="nursery-size=256m"
-MemoryMax=300M <-- THIS HAS TO BE CHANGED WITH YOUR VALUE
-WorkingDirectory=/opt/Jackett/ <-- THIS HAS TO BE CHANGED WITH YOUR VALUE
-User=muletto <-- THIS HAS TO BE CHANGED WITH YOUR VALUE
-Group=muletto <-- THIS HAS TO BE CHANGED WITH YOUR VALUE
+MemoryMax=300M #<-- THIS HAS TO BE CHANGED WITH YOUR VALUE
+WorkingDirectory=/opt/Jackett/ #<-- THIS HAS TO BE CHANGED WITH YOUR VALUE
+User=muletto #<-- THIS HAS TO BE CHANGED WITH YOUR VALUE
+Group=muletto #<-- THIS HAS TO BE CHANGED WITH YOUR VALUE
 UMask=0002
 Restart=always
 RestartSec=2
 Type=simple
-ExecStart=/usr/bin/mono --optimize=all /opt/Jackett/JackettConsole.exe --NoRestart <-- THIS HAS TO BE CHANGED WITH YOUR VALUE
+ExecStart=/usr/bin/mono --optimize=all /opt/Jackett/JackettConsole.exe --NoRestart #<-- THIS HAS TO BE CHANGED WITH YOUR VALUE
 KillMode=process
 TimeoutStopSec=20
 SyslogIdentifier=jackett
