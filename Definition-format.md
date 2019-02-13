@@ -199,7 +199,7 @@ Example for a very complex form based login (Real world form logins won't need m
             - name: replace
               args: ["');", ""]
     test:
-      path: /browse.php
+      path: browse.php
       selector: a#logout # check this selector (must match)
 ```
 
@@ -412,7 +412,7 @@ Example of the download block explaining all options:
   download:
     method: post # use HTTP POST instead of GET to download the torrent file
     before: # HTTP request which needs to be done before downloading the file
-      path: "thanks.php" # request target
+      path: thanks.php # request target
       method: "post" # send via HTTP POST
       inputs: # list of HTTP arguments which will be included
         infohash: "{{ .DownloadUri.Query.id }}" # extract the "id" parameter from the
