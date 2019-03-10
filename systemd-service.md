@@ -24,7 +24,7 @@ SyslogIdentifier=jackett
 [Install]
 WantedBy=multi-user.target
 ```
-Adjust the WorkingDirectory and User options in the Service section according to your install location and system user which is supposed to run Jackett.
+Adjust the WorkingDirectory and User options in the Service section according to your install location and system user which is supposed to run Jackett. If you wish to run Jackett more isolated from the rest of the system, uncomment the sandboxing options and change the path to be the same as the WorkingDirectory path.
 
 Jackett is started with the --NoRestart option (supported since v0.7.898) to prevent Jackett from restarting itself during updates. During updates Jackett will kill the old process and systemd will restart Jackett (Restart=always).
 
