@@ -15,6 +15,12 @@ Type=simple
 TimeoutStopSec=5
 SyslogIdentifier=jackett
 
+# These lines optionally isolate (sandbox) Jackett from the rest of the system.
+#ReadWritePaths=/opt/jackett/Jackett
+#ProtectSystem=strict
+#PrivateDevices=true
+#ProtectHome=true
+
 [Install]
 WantedBy=multi-user.target
 ```
