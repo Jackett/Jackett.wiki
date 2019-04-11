@@ -33,7 +33,7 @@ Configuration files for Apache are located within the `/etc/httpd/conf.d/` direc
 ***
 
 **IIS:** 
-The below rule assume you have a "virtual directoy" named "jackett" under your default website in IIS.  That virtual directory should target a physical directory that resides at `c:\inetpub\wwwroot\jackett`.  Within this directory you would place the below rules in a web.config file. There should be no other files in this directory. **_(This is NOT your Jackett install directory)_**
+The below rule assume you have a "virtual directory" named "jackett" under your default website in IIS.  That virtual directory should target a physical directory that resides at `c:\inetpub\wwwroot\jackett`.  Within this directory you would place the below rules in a web.config file. There should be no other files in this directory. **_(This is NOT your Jackett install directory)_**
 
 
 ```
