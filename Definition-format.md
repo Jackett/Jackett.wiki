@@ -334,7 +334,7 @@ Example of a complex search block explaining all available options:
       imdb: # id for imdb.com
             # if e.g. a link is returned the number is extracted automatically
         optional: true # don't fail if the selector doesn't match
-        selector: a[href^="http://www.imdb.com/title/"]
+        selector: a[href*="www.imdb.com/title/"]
         attribute: href
       rageid: # id for tvrage.com
               # if e.g. a link is returned the number is extracted automatically
