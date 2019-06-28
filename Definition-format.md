@@ -15,33 +15,48 @@ In general using cardigann definitions is the preferred way of adding new indexe
 ## Header ##
 Each definition must start with a header like this:
 ```yaml
----
-  site: thepiratebay # Internal name of the indexer (all lower case, typically the
-                     # display name without any special characters, same as filename)
-  name: The Pirate Bay # Display name (The full name of the tracker)
+  # Internal name of the indexer
+  # (all lower case, typically the display name without any special characters, same as filename)
+  site: thepiratebay
+  
+  # Display name (The full name of the tracker)
+  name: The Pirate Bay
+
   description: "Pirate Bay (TPB) is the galaxy’s most resilient Public BitTorrent site"
-  language: en-us # Langauge code of the main language used on the tracker
-                  # See http://www.lingoes.net/en/translator/langcode.htm for possible
-                  # options
-  type: public # Indexer type, possible options:
-               #   public: no registration required
-               #   semi-private: registration required, but always open
-               #   private: registration required (invite/application needed)
-  encoding: UTF-8 # Website encoding used by the tracker
-  followredirect: false # optional, can be true or false (default is false)
-                        # Enable/Disable automatic update of the URL in case of a
-                        # redirect to a different domain
-  links: # List of known domains (the first one is the default, must end with /)
+
+  # Language code of the main language used on the tracker
+  # See http://www.lingoes.net/en/translator/langcode.htm
+  language: en-us 
+
+  # Indexer type:
+  # public (no registration required)
+  # semi-private (registration required, but always open)
+  # private (registration required. Invite/application needed)
+  type: public 
+
+  # Website encoding used by the tracker
+  encoding: UTF-8
+
+  # [OPTIONAL] Can be true or false (default is false)
+  # Enable/Disable automatic update of the URL in case of a redirect to a different domain
+  followredirect: false
+
+  # List of known domains
+  # (the first one is the default, must end with /)
+  links: 
     - https://thepiratebay.org/
     - https://thepiratesbay.pw/
     - https://tproxy.pro/
-  legacylinks: # List of old domains which no longer work. If one of these URLs is
-               # configured it will be automatically replaced with the default one.
+
+  # List of old domains which no longer work
+  # If one of these URLs is configured it will be automatically replaced with the default one
+  legacylinks: 
     - https://thepiratebay.sw/
-  certificates: # If the tracker uses untrusted HTTPS certificates (self signed, expired,
-                # ...) you can specify a list of
-                # thumbprint hashes which should be accepted as valid anyway.
-                # This shouldn't be needed in most cases.
+
+  # If the tracker uses untrusted HTTPS certificates (self signed, expired, etc)
+  # you can specify a list of thumbprint hashes which should be accepted as valid anyway.
+  # This shouldn't be needed in most cases.
+  certificates:
     - D40789207A75EA36B02E255BF7162C8DF9637751
 ```
 
