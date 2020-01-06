@@ -472,6 +472,20 @@ Example:
 "{{ if .Keywords }}search.php{{else}}latest.php{{end}}"
 ```
 
+## if or/and ... else ... end
+It's not a normal "or" or "and" it's limited to 2-3 arguments and returns the value of one of the arguments, doesn't return a boolean. And the syntax is very strict because of the replace.
+
+The implementation is based on: https://golang.org/pkg/text/template/#hdr-Functions
+
+Example:
+```
+  search:
+    paths:
+      - path: "{{ if or (.Query.Album) (.Query.Artist) (.Keywords) }}search{{else}}music{{end}}"
+    inputs:
+      q: "{{ if or (.Query.Album) (.Query.Artist) }}{{ or (.Query.Album) (.Query.Artist) }}{{else}}{{ .Keywords }}{{end}}"
+```
+
 ## join
 A simple loop over a list variable building a concatenated string with items joined by a delimiter.  
 
