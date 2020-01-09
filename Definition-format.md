@@ -849,7 +849,8 @@ Yesterday
 Tomorrow
 1505788002 (a UNIX time-stamp Tue Sep 19 02:26:42 2017 UTC)
 01-31 (dates without a year value)
-1 Jan 
+1 Jan
+Wednesday at 15:30
 ```
 
 Example:
@@ -857,7 +858,7 @@ Example:
 # get the DateTime (assuming the current time is Mon, 18 Sep 2017 19:17:24 GMT)
 selector: td.torrent_table_dateAdded
 filters:
-  # input: yesterday
+  # input: Yesterday
   - name: fuzzytime
   # result: Sun, 17 Sep 2017 19:17:24 GMT
 ```
