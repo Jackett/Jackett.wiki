@@ -568,7 +568,12 @@ Based on the download search field result the following variables are available:
 .DownloadUri.PathAndQuery
 .DownloadUri.Query
 ```
-For each query string argument of the URI a corresponding `.DownloadUri.Query.$Key` variable is generated.
+For each query string argument of the URI a corresponding `.DownloadUri.Query.$Key` variable is generated.     
+for example, a URI like `https://amigos-share.club/torrents-details.php?id=37346&hit=yes`    
+would generate the following two variables:     
+`.DownloadUri.Query.id` with the value `37346` and       
+`.DownloadUri.Query.hit` with the value `yes`.      
+
 
 # Filters #
 ## querystring ##
