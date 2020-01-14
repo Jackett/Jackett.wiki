@@ -106,9 +106,12 @@ Optionally you can specify which config options should be available for the inde
 Some examples:
 ```yaml
   settings:
-    - name: username # internal variable
-      type: text # input type
-      label: Username # Display name
+    # internal variable name
+    - name: username
+    # input type
+      type: text
+    # Display name
+      label: Username
     - name: password
       type: password
       label: Password
@@ -116,7 +119,7 @@ Some examples:
       type: text
       label: Pin
     - name: itorrents-links
-      type: checkbox # Checkbox
+      type: checkbox
       label: Add download links via itorrents.org
     - name: info
       type: info
@@ -148,27 +151,37 @@ After checking for error messages a login test is performed (`test` section). Th
 
 Example for a simple POST login:
 ```yaml
-    method: post # use simple post login
-    path: takelogin.php # target of the POST request
-    inputs: # list of POST parameters
-      username: "{{ .Config.username }}" # use configured username from the settings
-      password: "{{ .Config.password }}" # use configured password from the settings
-      keeplogged: 1 # fixed parameter
-    error: # optional error message handling
+    # use simple post login
+    method: post
+    # target of the POST request
+    path: takelogin.php
+    # list of POST parameters
+    inputs:
+      # using configured username and password from the prior settings block
+      username: "{{ .Config.username }}"
+      password: "{{ .Config.password }}"
+      # example of a fixed parameter
+      keeplogged: 1
+    # [OPTIONAL] error message handling
+    error:
       - selector: #errormessage > span.warning
+    # using a simple redirect based login detection
     test:
-      path: browse.php # use simple redirect based login detection
+      path: browse.php
 ```
 
 Example for a very complex form based login (Real world form logins won't need most of the options):
 ```yaml 
   login:
-    method: form # Use form based login
-    path: login.php # Location of the document containing the form
-    submitpath: takelogin.php # location of the following POST request.
-                              # Only needed of it's not the same as the
-                              # action specified in the form element.
-    form: form[action="takelogin.php"] # Selector for the HTML form element (default: form)
+    # Using a form based login
+    method: form
+    # Location of the document containing the form
+    path: login.php
+    # location of the following POST request.
+    # Only needed of it's not the same as the action specified in the form element.
+    submitpath: takelogin.php
+    # Selector for the HTML form element (default: form)
+    form: form[action="takelogin.php"]
     captcha:
       type: image # image based captcha (can be image or text)
       selector: img[alt="Security code"] # selector for the captcha HTML element
