@@ -15,45 +15,46 @@ In general using cardigann definitions is the preferred way of adding new indexe
 ## Header ##
 Each definition must start with a header like this:
 ```yaml
-  # Internal name of the indexer
+  # [REQUIRED] Internal name of the indexer
   # (all lower case, typically the display name without any special characters, same as filename)
   site: thepiratebay
   
-  # Display name (The full name of the tracker)
+  # [REQUIRED]  Display name (The full name of the tracker)
   name: The Pirate Bay
 
+  # [REQUIRED] displayed in the tooltip on the add-indexer page and in the config panel
   description: "Pirate Bay (TPB) is the galaxy’s most resilient Public BitTorrent site"
 
-  # Language code of the main language used on the tracker
+  # [REQUIRED] Language code of the main language used on the tracker
   # See http://www.lingoes.net/en/translator/langcode.htm
   language: en-us 
 
-  # Indexer type:
+  # [REQUIRED] Indexer type:
   # public (no registration required)
   # semi-private (registration required, but always open)
   # private (registration required. Invite/application needed)
   type: public 
 
-  # Website encoding used by the tracker
+  # [REQUIRED] Website encoding used by the tracker
   encoding: UTF-8
 
   # [OPTIONAL] Can be true or false (default is false)
   # Enable/Disable automatic update of the URL in case of a redirect to a different domain
   followredirect: false
 
-  # List of known domains
+  # [REQUIRED] List of known domains
   # (the first one is the default, must end with /)
   links: 
     - https://thepiratebay.org/
     - https://thepiratesbay.pw/
     - https://tproxy.pro/
 
-  # List of old domains which no longer work
+  # [OPTIONAL] List of old domains which no longer work
   # If one of these URLs is configured it will be automatically replaced with the default one
   legacylinks: 
     - https://thepiratebay.sw/
 
-  # If the tracker uses untrusted HTTPS certificates (self signed, expired, etc)
+  # [OPTIONAL] If the tracker uses untrusted HTTPS certificates (self signed, expired, etc)
   # you can specify a list of thumbprint hashes which should be accepted as valid anyway.
   # This shouldn't be needed in most cases.
   certificates:
@@ -66,23 +67,23 @@ Each definition must start with a header like this:
 Next you've to specify the capabilities of the indexer.
 
 ```yaml
-  caps: # Capabilities of the indexer
-    categorymappings: # Mapping between the tracker categories and the
-                      # Newznab categories.
-                      # Not supported by Cardigann.
-                      # - id:      The tracker specific category ID.
-                      #            Can be a string too.
-                      # - cat:     The corresponding newznab predefined category.
-                      #            See this list for valid options:
-                      #            https://github.com/nZEDb/nZEDb/blob/dev/docs/newznab_api_specification.txt#L608-L695
-                      # - desc:    The tracker category name.
-                      #            Optional.
-                      #            If provided it will be used for a 1:1 mapping between
-                      #            tracker and newznab categories.
-                      # - default: default flag, can be true or false (default is false)
-                      #            Optional.
-                      #            Specify if this category should be used as default (if the search query doesn't
-                      #            contain any categories).
+  # Capabilities of the indexer
+  # Mapping between the tracker categories and the
+  # Newznab categories.
+  # Not supported by Cardigann.
+  # - id:      [REQUIRED] The tracker specific category ID.
+  #            Can be a string too.
+  # - cat:     [REQUIRED] The corresponding newznab predefined category.
+  #            See this list for valid options:
+  #            https://github.com/nZEDb/nZEDb/blob/dev/docs/newznab_api_specification.txt#L608-L695
+  # - desc:    [OPTIONAL] The tracker category name.
+  #            If provided it will be used for a 1:1 mapping between
+  #            tracker and newznab categories.
+  # - default: [OPTIONAL] default flag, can be true or false (default is false)
+  #            Specify if this category should be used as default (if the search query doesn't
+  #            contain any categories).
+  caps:
+    categorymappings:
       - {id: 101, cat: Audio, desc: "Music", default: false}
       - {id: 201, cat: Movies, desc: "Movies", default: false}
       - {id: 299, cat: Movies/Other, desc: "Video Other", default: false}
@@ -90,12 +91,11 @@ Next you've to specify the capabilities of the indexer.
       - {id: 901, cat: XXX, desc: "Porn SD", default: false}
       - {id: 902, cat: XXX, desc: "Porn HD", default: false}
    
-    modes: # Specify which torznab search modes and attributes are supported by the
-           # indexers.
-           # Implementation note: Jackett doesn't care very much about this but you
-           # still should specify the correct modes.
-           # Especially don't include imdbid if the tracker doesn't support
-           # searching by imdbid.
+    # Specify one or more torznab search modes and attributes that are supported by the indexer.
+    # Implementation note: Jackett doesn't care very much about this but you
+    # still should specify the correct modes.
+    # Especially don't include imdbid if the tracker doesn't support searching by imdbid.
+    modes:
       search: [q, imdbid]
       tv-search: [q, season, ep, imdbid]
       movie-search: [q, imdbid]
