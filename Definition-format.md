@@ -67,10 +67,8 @@ Each definition must start with a header like this:
 Next you've to specify the capabilities of the indexer.
 
 ```yaml
-  # Capabilities of the indexer
-  # Mapping between the tracker categories and the
-  # Newznab categories.
-  # Not supported by Cardigann.
+  # Capabilities of the indexer:
+  # Mapping between the tracker categories and the Newznab categories.
   # - id:      [REQUIRED] The tracker specific category ID.
   #            Can be a string too.
   # - cat:     [REQUIRED] The corresponding newznab predefined category.
