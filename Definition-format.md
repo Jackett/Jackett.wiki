@@ -245,7 +245,7 @@ Example of a complex search block explaining all available options:
                                           # the specified categories is in the search
                                           # categories list)
         inputs: # optional list of (extra) arguments which should be added for this path
-          scene: "0" 
+          scene: 0 
         inheritinputs: true # optional boolean option to disable input inheritance from
                             # the search level inputs list.
                             # If set to true the "inputs" from the search level list will 
@@ -255,22 +255,22 @@ Example of a complex search block explaining all available options:
         categorymappings: ["!", 901, 902] # don't use this path if we're only searching 
                                           # for porn
         inputs:
-          scene: "1"
+          scene: 1
       - path: xxx.php
         categorymappings: [901, 902] # only use it if we're searching for porn
     inputs: # list of HTTP arguments which are used by all paths
-      $raw: "{{range .Categories}}category[]={{.}}&{{end}}" # Generate the category[]
+      $raw: "{{ range .Categories }}category[]={{.}}&{{end}}" # Generate the category[]
                                                             # arguments list
                                                             # The $raw input is special,
                                                             # the result will be included
                                                             # in the HTTP arguments list
                                                             # without further escaping
                                                             # (only variables are escaped).
-      search: "{{if .Query.IMDBID}}{{ .Query.IMDBID }}{{else}}{{ .Keywords }}{{end}}" # If
+      search: "{{ if .Query.IMDBID }}{{ .Query.IMDBID }}{{else}}{{ .Keywords }}{{end}}" # If
                  # an IMDB ID has been specified use it. Otherwise use the search keywords.
       imdb_search: "{{ if .Query.IMDBID }}yes{{else}}{{end}}"
-      searchin: "title"
-      incldead: "1"
+      searchin: title
+      incldead: 1
     headers: # optional extra headers which should be included in search requests
       x-requested-with: ["XMLHttpRequest"]
     keywordsfilters: # optional list of filters which will be applied to the search string.
@@ -369,7 +369,7 @@ Example of a complex search block explaining all available options:
         selector: td:nth-child(8)
         filters:
           - name: regexp
-            args: ([\d,]+) # get the first number from the result
+            args: (\d+) # get the first number from the result
       seeders: # number of seeders
         selector: td:nth-child(9)
       leechers: # number of leechers
@@ -387,23 +387,23 @@ Example of a complex search block explaining all available options:
                             # If a torrent is set to freeleech set it to 0
                             # If only 50% is counted set it to 0.5
         case:
-          img.pro_free: "0"
-          img.pro_neutral: "0"
-          img.pro_50pctdown: "0.5"
-          "*": "1" # default to 1
+          img.pro_free: 0
+          img.pro_neutral: 0
+          img.pro_50pctdown: 0.5
+          "*": 1 # default to 1
       uploadvolumefactor: # factor for the upload volume
                           # in most cases it should be set to 1
                           # if a torrent is set to neutral leech (upload is not counted)
                           # set it to 0
                           # if it's set to double upload set it to 2
         case:
-          img.pro_neutral: "0"
-          img.pro_2up: "2"
-          "*": "1" # default to 1
+          img.pro_neutral: 0
+          img.pro_2up: 2
+          "*": 1 # default to 1
       minimumratio: # minimum ratio the torrent client must seed
-        text: "1.0"
+        text: 1.0
       minimumseedtime: # minimum number of seconds the client must seed
-        text: "86400" # 1 day
+        text: 86400 # 1 day
       description: # description (any other available/relevant information)
         selector: td:nth-child(2)
         remove: a, img # remove a and img elements
@@ -428,14 +428,14 @@ Example of the download block explaining all options:
     method: post # use HTTP POST instead of GET to download the torrent file
     before: # HTTP request which needs to be done before downloading the file
       path: thanks.php # request target
-      method: "post" # send via HTTP POST
+      method: post # send via HTTP POST
       inputs: # list of HTTP arguments which will be included
         infohash: "{{ .DownloadUri.Query.id }}" # extract the "id" parameter from the
                                                 # search result download URL query string
                                                 # TODO: document other available variables
                                                 # in this context from
                                                 # AddTemplateVariablesFromUri()
-        thanks: "1"
+        thanks: 1
     selector: a[href^="download.php?id="] # If an selector is specified the search result
                                           # download URL will be retrieved and parsed as
                                           # HTML.
