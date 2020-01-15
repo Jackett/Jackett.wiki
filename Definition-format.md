@@ -120,6 +120,7 @@ Some examples:
     - name: pin
       type: text
       label: Pin
+
     - name: itorrents-links
       type: checkbox
       label: Add download links via itorrents.org
