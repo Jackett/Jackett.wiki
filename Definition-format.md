@@ -183,40 +183,54 @@ Example for a very complex form based login (Real world form logins won't need m
     # Selector for the HTML form element (default: form)
     form: form[action="takelogin.php"]
     captcha:
-      type: image # image based captcha (can be image or text)
-      selector: img[alt="Security code"] # selector for the captcha HTML element
-      input: code # name of the target form element (captcha value)
+      # image based captcha (can be image or text)
+      type: image
+      # selector for the captcha HTML element
+      selector: img[alt="Security code"]
+      # name of the target form element (captcha value)
+      input: code
     inputs: 
-      username: "{{ .Config.username }}" # use configured username from the settings
-      password: "{{ .Config.password }}" # use configured username from the settings
-      keeplogged: 1 # fixed parameter
-    selectors: false # Only needed in case of dynamic input element names (very rare)
-                     # If it's set to true the keys/names from the 'input' section will be
-                     # interpreted as CSS selectors
-    selectorinputs: # Only needed in very limited cases.
-                    # Can be used to include values based on a result of a selector.
-                    # e.g. if a CSRF token is hidden in JavaScript). 
-      securitytoken: # name of the argument
-        selector: "script:contains(\"stKey: \")" # selector for the value
-        filters: # further filters for the value
+      # use configured username and password from the settings
+      username: "{{ .Config.username }}"
+      password: "{{ .Config.password }}"
+      # example of a fixed parameter
+      keeplogged: 1
+    # [OPTIONAL]Only needed in case of dynamic input element names (very rare)
+    # If it's set to true the keys/names from the 'input' section will be
+    # interpreted as CSS selectors
+    selectors: false
+    # [OPTIONAL] Only needed in very limited cases.
+    # Can be used to include values based on a result of a selector.
+    # e.g. if a CSRF token is hidden in JavaScript). 
+    selectorinputs:
+      # name of the required key-name,  for example: securitytoken
+      securitytoken:
+        # selector for the value
+        selector: "script:contains(\"stKey: \")"
+        # [OPTIONAL] further filters for the value
+        filters:
           - name: regexp
             args: "stKey: \"(.+?)\","
-    getselectorinputs: # additional arguments for the URL
-                       # Send as part of the query string, not in the POST body
+    # additional arguments for the URL
+    # Send as part of the query string, not in the POST body
+    getselectorinputs:
       c:
         selector: "script:contains(\"login.php\")"
         filters:
           - name: regexp
             args: "login.php\\?c=(.*?)&rhash="
       rhash:
-        text: "123"
-    error: # multiple selectors for errors
+        text: 123
+    # multiple selectors for errors
+    error:
       - selector: tbody:has(td.colhead > span:contains("Error"))
       - selector: tbody:has(td.colhead > span:contains("failed"))
       # example of a complex error message handler
       # e.g. to deal with javascript based error messages
-      - selector: body[onLoad^="makeAlert('"] # if this selector matches => login failed
-        message: # Optional selector to change the error message which will be displayed.
+      # if this selector matches => login failed
+      - selector: body[onLoad^="makeAlert('"]
+        # Optional selector to change the error message which will be displayed.
+        message:
           selector: body[onLoad^="makeAlert('"]
           attribute: onLoad
           filters:
@@ -226,7 +240,8 @@ Example for a very complex form based login (Real world form logins won't need m
               args: ["');", ""]
     test:
       path: browse.php
-      selector: a#logout # check this selector (must match)
+      # [OPTIONAL] check this selector (must match)
+      selector: a#logout
 ```
 
 ## Search ##
