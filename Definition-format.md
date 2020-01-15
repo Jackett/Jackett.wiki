@@ -112,19 +112,23 @@ Some examples:
       type: text
     # Display name
       label: Username
+
     - name: password
       type: password
       label: Password
+
     - name: pin
       type: text
       label: Pin
     - name: itorrents-links
       type: checkbox
       label: Add download links via itorrents.org
+
     - name: info
       type: info
       label: ITorrents Note
       default: Without the itorrents option only magnet links will be provided.
+
     - name: category-id
       type: select
       label: Category
