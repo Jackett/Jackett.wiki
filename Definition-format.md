@@ -146,8 +146,8 @@ If it's a public tracker and no config settings are needed then set `settings: [
 
 If the tracker requires a login you've to include a login block. First you've to pick one of the following login methods:
 - post: The input values are transmitted as a HTTP POST request. This will work for many trackers which require only static login information (username, password, ...).
-- get: Same as post but HTTP get is used
-- form: The input values are transmitted as a HTTP POST request. But instead of sending them directly the specified path is retrieved first and the corresponding HTML form is extracted. This allows login to most trackers which require dynamic login information (e.g. CAPTCHAS or CSRF tokens). For google ReCaptchas no special configuration is required, they're detected automatically. In case the the tracker is using "simplecaptcha" (Messages like "click on the Bug" and "Click on the "X") it's automatically solved.
+- get: Same as post but HTTP GET is used
+- form: The input values are transmitted as a HTTP POST request. But instead of sending them directly, the specified path is retrieved first and the corresponding HTML form is extracted. This allows login to most trackers which require dynamic login information (e.g. CAPTCHAS or CSRF tokens). For google ReCaptchas no special configuration is required, they're detected automatically. In case the the tracker is using "simplecaptcha" (Messages like "click on the Bug" and "Click on the "X") it's automatically solved.
 - cookie: the cookies provided via the `cookie` setting will be used.
 
 After sending the actual login request the resulting HTML document is checked for error messages (`error` section). If one of the specified selectors matches the login is considered as failed and the matching text is returned as error message.
@@ -258,15 +258,17 @@ It's possible to do some optional pre-processing of the search keywords first us
 Example of a complex search block explaining all available options:
 ```yaml 
   search:
-    paths: # list of paths which should be searched
-           # For the most trackers just a single path is needed. But some trackers use
-           # different pages for e.g. porn or scene and non scene releases.
+    # list of paths which should be searched
+    # For the most trackers just a single path is needed. But some trackers use
+    # different pages for e.g. porn or scene and non scene releases.
+    paths:
       - path: torrents.php
-        method: post # optional HTTP method (get or post)
-                     # default: get
-        followredirect: false # optional, can be true or false (default is false)
-                              # Enable/Disable following of search redirects
-                              # If you enable this make sure you specify a selector in the login/test section
+        # [OPTIONAL] HTTP method (get or post) (default is get)
+        method: post
+        # [OPTIONAL] Enable/Disable following of search redirects
+        # can be true or false (default is false)
+        # If you enable this make sure you specify a selector in the login/test section
+        followredirect: false
         categorymappings: ["!", 901, 902] # optional list of tracker categories
                                           # If specified the path will be only used if at
                                           # least on category from the list is included in
@@ -275,13 +277,15 @@ Example of a complex search block explaining all available options:
                                           # logic (include the path in any other than
                                           # the specified categories is in the search
                                           # categories list)
-        inputs: # optional list of (extra) arguments which should be added for this path
+        # [OPTIONAL] list of (extra) arguments which should be added for this path
+        inputs:
           scene: 0 
-        inheritinputs: true # optional boolean option to disable input inheritance from
-                            # the search level inputs list.
-                            # If set to true the "inputs" from the search level list will 
-                            # be used as the base for the path specific inputs
-                            # Default: true
+        # [OPTIONAL] boolean option to disable input inheritance from
+        # the search level inputs list.
+        # If set to true the "inputs" from the search level list will 
+        # be used as the base for the path specific inputs
+        # Default is true
+        inheritinputs: true
       - path: torrents.php
         categorymappings: ["!", 901, 902] # don't use this path if we're only searching 
                                           # for porn
@@ -289,7 +293,8 @@ Example of a complex search block explaining all available options:
           scene: 1
       - path: xxx.php
         categorymappings: [901, 902] # only use it if we're searching for porn
-    inputs: # list of HTTP arguments which are used by all paths
+    # list of HTTP arguments which are used by all paths
+    inputs: 
       $raw: "{{ range .Categories }}category[]={{.}}&{{end}}" # Generate the category[]
                                                             # arguments list
                                                             # The $raw input is special,
@@ -302,24 +307,29 @@ Example of a complex search block explaining all available options:
       imdb_search: "{{ if .Query.IMDBID }}yes{{else}}{{end}}"
       searchin: title
       incldead: 1
-    headers: # optional extra headers which should be included in search requests
+    # [OPTIONAL] extra headers which should be included in search requests
+    headers:
       x-requested-with: ["XMLHttpRequest"]
-    keywordsfilters: # optional list of filters which will be applied to the search string.
-                     # The result is available in the .Keywords variable
+    # [OPTIONAL] list of filters which will be applied to the search string.
+    # The result is available in the .Keywords variable
+    keywordsfilters:
       - name: re_replace # remove words <= 3 characters and surrounding special characters
         args: ["(?:^|\\s)[_\\+\\/\\.\\-\\(\\)]*[\\S]{0,3}[_\\+\\/\\.\\-\\(\\)]*(?:\\s|$)", " "]
       - name: re_replace # replace special characters with "*" (wildcard)
         args: ["[^a-zA-Z0-9]+", "*"]
-    error: # optional list of selectors to check for errors on the search result page
-           # (same syntax as in the login block)
+    # [OPTIONAL] list of selectors to check for errors on the search result page
+    # (same syntax as in the login block)
+    error:
       - selector: div.error
-    preprocessingfilters: # optional list of filters to apply to the search result before doing further HTML parsing
+    # [OPTIONAL] list of filters to apply to the search result before doing further HTML parsing
+    preprocessingfilters:
       - name: jsonjoinarray
         args: ["$.result", ""]
       - name: prepend
         args: "<table>"
       - name: append
         args: "</table>"
+
     rows:
       selector: table#sortabletable > tbody > tr:has(a[href*="/details.php?id="])
       filters: # optional list of row filter
@@ -346,6 +356,7 @@ Example of a complex search block explaining all available options:
                # The specified number of elements from the rows selector result will be
                # merged into the previous element.
                # In this example (1) two rows will be merged together.
+
     fields: # list of attributes which are extracted for each row
       title: # the title of the torrent
         selector: a[href^="details.php?id="]
