@@ -467,9 +467,9 @@ Note: Some trackers just omit the download link from the search results but it s
 Example of the download block explaining all options:
 ```yaml
   download:
-    # use HTTP POST instead of GET to download the torrent file
+    # [OPTIONAL] use HTTP POST instead of GET to download the torrent file
     method: post 
-    # HTTP request which needs to be done before downloading the file
+    # [OPTIONAL] HTTP request which needs to be done before downloading the file
     before:
       # request target
       path: thanks.php
@@ -478,10 +478,9 @@ Example of the download block explaining all options:
       # list of HTTP arguments which will be included
       inputs:
         # extract the "id" parameter from the search result download URL query string
-        # TODO: document other available variables in this context from AddTemplateVariablesFromUri()
         infohash: "{{ .DownloadUri.Query.id }}"
         thanks: 1
-    # If an selector is specified the search result download URL will be retrieved and parsed as HTML.
+    # [OPTIONAL] If an selector is specified the search result download URL will be retrieved and parsed as HTML.
     # The selector is then applied to get the actual download URL.
     selector: a[href^="download.php?id="]
     attribute: href
