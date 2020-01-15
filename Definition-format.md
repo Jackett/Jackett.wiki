@@ -135,7 +135,7 @@ Some examples:
         1_1: "Movies/HD"
 ```
 
-If it's a public tracker and no config is needed set `settings: []` to disable all options.
+If it's a public tracker and no config settings are needed then set `settings: []` to disable all options.
 
 ## Login ## 
 
