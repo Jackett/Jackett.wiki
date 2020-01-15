@@ -467,24 +467,26 @@ Note: Some trackers just omit the download link from the search results but it s
 Example of the download block explaining all options:
 ```yaml
   download:
-    method: post # use HTTP POST instead of GET to download the torrent file
-    before: # HTTP request which needs to be done before downloading the file
-      path: thanks.php # request target
-      method: post # send via HTTP POST
-      inputs: # list of HTTP arguments which will be included
-        infohash: "{{ .DownloadUri.Query.id }}" # extract the "id" parameter from the
-                                                # search result download URL query string
-                                                # TODO: document other available variables
-                                                # in this context from
-                                                # AddTemplateVariablesFromUri()
+    # use HTTP POST instead of GET to download the torrent file
+    method: post 
+    # HTTP request which needs to be done before downloading the file
+    before:
+      # request target
+      path: thanks.php
+      # send via HTTP POST
+      method: post
+      # list of HTTP arguments which will be included
+      inputs:
+        # extract the "id" parameter from the search result download URL query string
+        # TODO: document other available variables in this context from AddTemplateVariablesFromUri()
+        infohash: "{{ .DownloadUri.Query.id }}"
         thanks: 1
-    selector: a[href^="download.php?id="] # If an selector is specified the search result
-                                          # download URL will be retrieved and parsed as
-                                          # HTML.
-                                          # The selector is then applied to get the
-                                          # actual download URL.
+    # If an selector is specified the search result download URL will be retrieved and parsed as HTML.
+    # The selector is then applied to get the actual download URL.
+    selector: a[href^="download.php?id="]
     attribute: href
-    filters: # a list of filters which should be applied to the result of the selector
+    # [OPTIONAL] a list of filters which should be applied to the result of the selector
+    filters:
       - name: querystring
         args: url
       - name: urldecode
