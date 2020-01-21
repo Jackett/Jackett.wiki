@@ -170,7 +170,7 @@ Example for a simple POST login:
     # [OPTIONAL] error message handling
     error:
       - selector: #errormessage > span.warning
-    # [OPTIONAL]using a simple redirect based login detection
+    # [OPTIONAL] using a simple redirect based login detection
     test:
       path: browse.php
 ```
@@ -200,7 +200,7 @@ Example for a very complex form based login (Real world form logins won't need m
       password: "{{ .Config.password }}"
       # example of a fixed parameter
       keeplogged: 1
-    # [OPTIONAL]Only needed in case of dynamic input element names (very rare)
+    # [OPTIONAL] Only needed in case of dynamic input element names (very rare)
     # If it's set to true the keys/names from the 'input' section will be
     # interpreted as CSS selectors
     selectors: false
@@ -234,7 +234,7 @@ Example for a very complex form based login (Real world form logins won't need m
       # e.g. to deal with javascript based error messages
       # if this selector matches => login failed
       - selector: body[onLoad^="makeAlert('"]
-        # Optional selector to change the error message which will be displayed.
+        # [OPTIONAL] selector to change the error message which will be displayed.
         message:
           selector: body[onLoad^="makeAlert('"]
           attribute: onLoad
