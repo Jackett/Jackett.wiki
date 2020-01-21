@@ -170,7 +170,7 @@ Example for a simple POST login:
     # [OPTIONAL] error message handling
     error:
       - selector: #errormessage > span.warning
-    # using a simple redirect based login detection
+    # [OPTIONAL]using a simple redirect based login detection
     test:
       path: browse.php
 ```
