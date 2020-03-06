@@ -216,6 +216,7 @@ Example for a very complex form based login (Real world form logins won't need m
     # [OPTIONAL] Only needed in case of dynamic input element names (very rare)
     # If it's set to true the keys/names from the 'input' section will be
     # interpreted as CSS selectors
+    # example: https://github.com/Jackett/Jackett/blob/master/src/Jackett.Common/Definitions/spiritofrevolution.yml
     selectors: false
     # [OPTIONAL] Only needed in very limited cases.
     # Can be used to include values based on a result of a selector.
