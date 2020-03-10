@@ -573,7 +573,7 @@ TODO: more explaination
 ## Config variables (always available)
 Generated based on the settings section
 ```
-.Config.$Name # e.g. `.Config.username` , `.Config.sitelink`
+.Config.$Name # for example .Config.username , .Config.password , .Config.sitelink
 ```
 
 ## Variables available during search queries
