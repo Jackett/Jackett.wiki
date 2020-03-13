@@ -8,11 +8,11 @@ Here is a list of common error messages that Jackett can generate when Indexers 
 ***
 ## 401 Unauthorized, check your credentials
 Use your browser to logon to the Web site directly and check:
--  that your account credentials a correct
+- that your account credentials a correct (proven if you were able to login to the site)
 - that you have not been suspended
 - that you have a good ratio.    
 
-If you cannot find issues with your account at the Web site, then provide an enhanced log in the ticket you have raised to that the Jackett team can investigate.    
+If you cannot find issues with your account at the Web site, then provide an enhanced log in the ticket you have raised so that the Jackett team can investigate.    
 See  [[How to turn on Enhanced logging|https://github.com/Jackett/Jackett/wiki/TroubleShooting#how-to-turn-on-enhanced-logging]]
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting#index]]
@@ -38,7 +38,7 @@ Access the site with your browser and check that:
 - that there are no outstanding alerts, notices or unread PM
 - if you have changed your password recently, make sure to logout of the Site. Some sites do not save the password until logout.
 
-If you cannot find issues with your account at the Web site, then provide an enhanced log in the ticket you have raised to that the Jackett team can investigate.    
+If you cannot find issues with your account at the Web site, then provide an enhanced log in the ticket you have raised so that the Jackett team can investigate.    
 See  [[How to turn on Enhanced logging|https://github.com/Jackett/Jackett/wiki/TroubleShooting#how-to-turn-on-enhanced-logging]]
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting#index]]
