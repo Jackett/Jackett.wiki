@@ -3,7 +3,7 @@ Here is a list of common error messages that Jackett can generate when Indexers 
 # Index
 [[401 Unauthorized, check your credentials|https://github.com/Jackett/Jackett/wiki/TroubleShooting#401-unauthorized-check-your-credentials]]    
 [[Clearance failed after 30 attempt(s).|https://github.com/Jackett/Jackett/wiki/TroubleShooting#clearance-failed-after-30-attempts]]    
-[[Login failed: No form found on url.|https://github.com/Jackett/Jackett/wiki/TroubleShooting#elogin-failed-no-form-found-on-url]]    
+[[Login failed: No form found on url.|https://github.com/Jackett/Jackett/wiki/TroubleShooting#login-failed-no-form-found-on-url]]    
 [[Request to url failed (Error 522) - The tracker seems to be down.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#request-to-url-failed-error-522---the-tracker-seems-to-be-down]]     
 ***
 ## 401 Unauthorized, check your credentials
