@@ -3,6 +3,7 @@ Here is a list of common error messages that Jackett can generate when Indexers 
 # Index
 [[401 Unauthorized, check your credentials|https://github.com/Jackett/Jackett/wiki/TroubleShooting#401-unauthorized-check-your-credentials]]    
 [[Exception (indexer-name): Clearance failed after 30 attempt(s).|https://github.com/Jackett/Jackett/wiki/TroubleShooting#exception-indexer-name-clearance-failed-after-30-attempts]]    
+[[Exception (indexer-name): Login failed: No form found on url.|https://github.com/Jackett/Jackett/wiki/TroubleShooting#exception-indexer-name-login-failed-no-form-found-on-url]]    
 [[Exception (indexer-name): Request to url failed (Error 522) - The tracker seems to be down.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#exception-indexer-name-request-to-url-failed-error-522---the-tracker-seems-to-be-down]]     
 ***
 ## 401 Unauthorized, check your credentials
@@ -23,6 +24,18 @@ Until Cloudflare lift the blacklist, you will :
 - have to use your browser to access the site, or 
 - use a proxy/vpn to get a different IP address that is not blacklisted or
 - wait for the blacklist to be revoked
+
+[[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting#index]]
+***
+## Exception (indexer-name): Login failed: No form found on url.
+This is usually caused by the Web Site preventing access to the torrent browser page.    
+Access the site with your browser and check that:    
+- your credentials are correct (proven if you were able to login to the site)
+- that you have a good ratio
+- that there are no outstanding alerts, notices or unread PM
+- if you have changed your password recently, make sure to logout of the Site. Some sites do not save the password until logout.
+If you cannot find issues with your account at the Web site, then provide an enhanced log in the ticket you have raised to that the Jackett team can investigate.    
+See  [[How to turn on Enhanced logging|https://github.com/Jackett/Jackett/wiki/TroubleShooting#how-to-turn-on-enhanced-logging]]
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting#index]]
 ***
