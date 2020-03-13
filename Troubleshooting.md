@@ -100,8 +100,8 @@ This is commonly due to the Web Site having changed the layout HTML of their tor
 - Access the Web Site with your browser and go to the list of torrents
 - perform the same search as in Jackett
 - Right click, and select **save page as HTML**, (use txt extension)
-- Remove personal information from the HTML file (without breaking the code)
-- Drag/drop the html file into the body of the ticket so we can update the indexer.
+- Remove personal information (username, password, passkey, hashes etc) from the HTML file (without breaking the code)
+- Drag/drop the txt file into the body of the ticket so we can use it to update the indexer.
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting#index]]
 ***
