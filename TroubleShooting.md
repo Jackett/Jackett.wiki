@@ -7,6 +7,7 @@ Here is a list of common error messages that Jackett can generate when Indexers 
 ***
 ## 401 Unauthorized, check your credentials
 Use your browser to logon to the Web site directly and check that your account credentials a correct, and that you have not been suspended and that you have a good ratio.    
+
 If you cannot find issues with your account at the Web site, then provide an enhanced log in the ticket you have raised to that the Jackett team can investigate.    
 See  [[How to turn on Enhanced logging|https://github.com/Jackett/Jackett/wiki/TroubleShooting#how-to-turn-on-enhanced-logging]]
 
@@ -38,7 +39,7 @@ There is nothing that Jackett can do about it. Try again later.
 3. repeat the test
 4. find the *log.txt* file (linux `~/.config/Jackett/`, windows `%ProgramData%\Jackett`)
 5. edit it with a plain text editor, redacting any personal details, usernames, passwords, passkeys, hashes etc.
-6. save, then drag-drop it here for us to take a look at.
+6. save, then drag-drop the text file into the body of the ticket for us to take a look at.
 
 (Note: When you restart Jackett the enhanced-log switch will be turned off. This prevents performance hits during normal operations).     
 
