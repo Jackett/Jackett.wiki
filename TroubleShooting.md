@@ -7,7 +7,10 @@ Here is a list of common error messages that Jackett can generate when Indexers 
 [[Request to url failed (Error 522) - The tracker seems to be down.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#request-to-url-failed-error-522---the-tracker-seems-to-be-down]]     
 ***
 ## 401 Unauthorized, check your credentials
-Use your browser to logon to the Web site directly and check that your account credentials a correct, and that you have not been suspended and that you have a good ratio.    
+Use your browser to logon to the Web site directly and check:
+-  that your account credentials a correct
+- that you have not been suspended
+- that you have a good ratio.    
 
 If you cannot find issues with your account at the Web site, then provide an enhanced log in the ticket you have raised to that the Jackett team can investigate.    
 See  [[How to turn on Enhanced logging|https://github.com/Jackett/Jackett/wiki/TroubleShooting#how-to-turn-on-enhanced-logging]]
