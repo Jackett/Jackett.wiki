@@ -18,9 +18,9 @@ See  [[How to turn on Enhanced logging|https://github.com/Jackett/Jackett/wiki/T
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting#index]]
 ***
 ## Clearance failed after 30 attempt(s).
-The Web site that the Indexer is trying to access is using Cloudflare as its server provider.
-It in turn is filtering for DDoS robots and has determined that your IP address falls within a block of IP addresses that have been blacklisted for having previously generated an attack.
-Hence Cloudflare issues the ReCaptcha challenge to prove you are human.
+The Web site that the Indexer is trying to access is using Cloudflare as its server provider.     
+It in turn is filtering for DDoS robots and has determined that your IP address falls within a block of IP addresses that have been blacklisted for having previously generated an attack.    
+Hence Cloudflare issues the ReCaptcha challenge to prove you are human.     
 Jackett cannot currently solve this challenge.
 
 Until Cloudflare lift the blacklist, you will : 
