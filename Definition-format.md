@@ -607,8 +607,21 @@ Generated based on the settings section
 ```
 note: variables that are not supported are provided by Cardigann for compatibility with the Torznab specifications. These variables will always return null.
 
-All field results are available to the following fields via the `.Result.$FieldName` variables too (e.g. `.Result.title`).
-
+All field results are available to the following fields via the `.Result.$FieldName` variables too.    
+For example:
+```yaml
+    fields:
+      title:
+        selector: h3 a
+      subcat:
+        selector: div.box ul li:first-child
+      year:
+        selector: div.box ul li:contains("Year:")
+      quality:
+        selector: div.box ul li:contains("Quality:")
+      description:
+        text: "{{ .Result.subcat }} {{ .Result.year }} {{ .Result.quality }}"
+```
 ## Variables available in the download block
 Based on the download search field result the following variables are available:
 ```
