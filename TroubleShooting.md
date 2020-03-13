@@ -10,7 +10,7 @@ Use your browser to logon to the Web site directly and check that your account c
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting#index]]
 ***
 ## Exception (indexer-name): Clearance failed after 30 attempt(s).
-The Web site that the Indexer is try to access is using Cloudflare as its server provider.
+The Web site that the Indexer is trying to access is using Cloudflare as its server provider.
 It in turn is filtering for DDoS robots and has determined that your IP address falls within a block of IP addresses that have been blacklisted for having previously generated an attack.
 Hence Cloudflare issues the ReCaptcha challenge to prove you are human.
 Jackett cannot currently solve this challenge.
