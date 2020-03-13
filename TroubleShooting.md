@@ -64,6 +64,8 @@ Try following these instructions for getting the cookie, just to be sure you are
 10. Paste your copied cookie string from (8)
 11. click **OKAY**
 
+Note: Be sure to use a Browser that is running on the same machine that is also running Jackett.    
+
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting#index]]
 ***
 ## How to turn on Enhanced logging
@@ -75,7 +77,7 @@ Try following these instructions for getting the cookie, just to be sure you are
 5. edit it with a plain text editor, redacting any personal details, usernames, passwords, passkeys, hashes etc.
 6. save, then drag-drop the text file into the body of the ticket for us to take a look at.
 
-(Note: When you restart Jackett the enhanced-log switch will be turned off. This prevents performance hits during normal operations).     
+Note: When you restart Jackett the enhanced-log switch will be turned off. This prevents performance hits during normal operations.     
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting#index]]
 ***
