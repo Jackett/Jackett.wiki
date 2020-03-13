@@ -5,6 +5,7 @@ Here is a list of common error messages that Jackett can generate when Indexers 
 [[A task was canceled: A task was canceled.|https://github.com/Jackett/Jackett/wiki/TroubleShooting#a-task-was-canceled-a-task-was-canceled]]    
 [[Clearance failed after 30 attempt(s).|https://github.com/Jackett/Jackett/wiki/TroubleShooting#clearance-failed-after-30-attempts]]    
 [[Login failed: No form found on url.|https://github.com/Jackett/Jackett/wiki/TroubleShooting#login-failed-no-form-found-on-url]]    
+[[Object reference not set to an instance of an object: Parse error.|https://github.com/Jackett/Jackett/wiki/TroubleShooting#object-reference-not-set-to-an-instance-of-an-object-parse-error]]   
 [[Request to url failed (Error 522) - The tracker seems to be down.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#request-to-url-failed-error-522---the-tracker-seems-to-be-down]]   
 [[Your cookie did not work: Your cookie did not work.|https://github.com/Jackett/Jackett/wiki/TroubleShooting#your-cookie-did-not-work-your-cookie-did-not-work]]   
 ***
@@ -56,6 +57,13 @@ Access the site with your browser and check that:
 - if you have changed your password recently, make sure to logout of the Site. Some sites do not save the password until logout.
 
 If you cannot find issues with your account at the Web site, then provide an enhanced log in the ticket you have raised so that the Jackett team can investigate.    
+See  [[How to turn on Enhanced logging|https://github.com/Jackett/Jackett/wiki/TroubleShooting#how-to-turn-on-enhanced-logging]]
+
+[[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting#index]]
+***
+## Object reference not set to an instance of an object: Parse error.
+This is commonly due to the Web Site having changed the layout HTML of their torrent search page.    
+Provide an enhanced log in the ticket you have raised so that the Jackett team can investigate.    
 See  [[How to turn on Enhanced logging|https://github.com/Jackett/Jackett/wiki/TroubleShooting#how-to-turn-on-enhanced-logging]]
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting#index]]
