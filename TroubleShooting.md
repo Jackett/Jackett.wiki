@@ -2,13 +2,13 @@ Here is a list of common error messages that Jackett can generate when Indexers 
 
 # Index
 [[401 Unauthorized, check your credentials.|https://github.com/Jackett/Jackett/wiki/TroubleShooting#401-unauthorized-check-your-credentials]]    
-[[A task was canceled: A task was canceled.|https://github.com/Jackett/Jackett/wiki/TroubleShooting#a-task-was-canceled-a-task-was-canceled]]    
+[[A task was canceled.|https://github.com/Jackett/Jackett/wiki/TroubleShooting#a-task-was-canceled]]    
 [[Clearance failed after 30 attempt(s).|https://github.com/Jackett/Jackett/wiki/TroubleShooting#clearance-failed-after-30-attempts]]    
 [[Got redirected to another domain.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#got-redirected-to-another-domain]]    
 [[Login failed: No form found on url.|https://github.com/Jackett/Jackett/wiki/TroubleShooting#login-failed-no-form-found-on-url]]    
 [[Object reference not set to an instance of an object: Parse error.|https://github.com/Jackett/Jackett/wiki/TroubleShooting#object-reference-not-set-to-an-instance-of-an-object-parse-error]]   
 [[Request to url failed (Error 522) - The tracker seems to be down.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#request-to-url-failed-error-522---the-tracker-seems-to-be-down]]   
-[[Your cookie did not work: Your cookie did not work.|https://github.com/Jackett/Jackett/wiki/TroubleShooting#your-cookie-did-not-work-your-cookie-did-not-work]]   
+[[Your cookie did not work.|https://github.com/Jackett/Jackett/wiki/TroubleShooting#your-cookie-did-not-work]]   
 ***
 ## 401 Unauthorized, check your credentials.
 Use your browser to logon to the Web site directly and check:
@@ -21,7 +21,7 @@ See  [[How to turn on Enhanced logging|https://github.com/Jackett/Jackett/wiki/T
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting#index]]
 ***
-## A task was canceled: A task was canceled.
+## A task was canceled.
 Cancelled tasks errors happen when Jackett waits for a response from a http GET and gives up waiting after there is no reply within the default time limit.     
 Unfortunately, these are tricky to diagnose.     
 Possible reasons:
@@ -103,7 +103,7 @@ There is nothing that Jackett can do about it. Try again later.
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting#index]]
 ***
-## Your cookie did not work: Your cookie did not work.
+## Your cookie did not work.
 Try following these instructions for getting the cookie, just to be sure you are fetching the correct string.
 1. Login to the Web Site with your browser using the **Site Link** address you have chosen to use from the Jackett indexer config
 2. Open the **DevTools** panel by pressing **F12**
