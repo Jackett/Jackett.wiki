@@ -125,8 +125,10 @@ Try following these instructions (using a Chrome Browser) for getting the cookie
 10. Paste your copied cookie string from (8)
 11. click **OKAY**
 
-Note: Be sure to use the Browser from the same machine that is running Jackett, as cookies will rarely work from other platforms.   
-If you are running Jackett on a headless server (such as a SeedBox) then if you have SSH access to the SeedBox you can try to configure a SSH tunnel. **This is tricky to configure** but in simple words, it will open a port in the SeedBox and you can use that port as a proxy server. Take a look => https://www.redeszone.net/tutoriales/servidores/ssh-tunneling/  
+Notes: 
+- Be sure to use the Browser from the same machine that is running Jackett, as cookies will rarely work from other platforms.   
+- But if you are running Jackett on a headless server (such as a SeedBox) then if you have SSH access to the SeedBox you can try to configure a SSH tunnel.   
+**This is tricky to configure** but in simple words, it will open a port in the SeedBox and you can use that port as a proxy server. Take a look at https://www.redeszone.net/tutoriales/servidores/ssh-tunneling/  
 
 ### Chrome
 ![Chrome cookies](https://raw.githubusercontent.com/Jackett/Jackett/master/.github/cookies-chrome.png) [Full Size Image](https://raw.githubusercontent.com/Jackett/Jackett/master/.github/cookies-chrome.png)
