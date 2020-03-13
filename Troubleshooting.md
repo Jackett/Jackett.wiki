@@ -112,7 +112,7 @@ There is nothing that Jackett can do about it. Try again later.
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting#index]]
 ***
 ## Your cookie did not work.
-Try following these instructions for getting the cookie, just to be sure you are fetching the correct string.
+Try following these instructions (using a Chrome Browser) for getting the cookie, just to be sure you are fetching the correct string.
 1. Login to the Web Site with your browser using the **Site Link** address you have chosen to use from the Jackett indexer config
 2. Open the **DevTools** panel by pressing **F12**
 3. Select the **Network** tab
@@ -127,6 +127,13 @@ Try following these instructions for getting the cookie, just to be sure you are
 
 Note: Be sure to use the Browser from the same machine that is running Jackett, as cookies will rarely work from other platforms.   
 If you are running Jackett on a headless server (such as a SeedBox) then if you have SSH access to the SeedBox you can try to configure a SSH tunnel. **This is tricky to configure** but in simple words, it will open a port in the SeedBox and you can use that port as a proxy server. Take a look => https://www.redeszone.net/tutoriales/servidores/ssh-tunneling/  
+
+### Chrome
+![Chrome cookies](https://raw.githubusercontent.com/Jackett/Jackett/master/.github/cookies-chrome.png) [Full Size Image](https://raw.githubusercontent.com/Jackett/Jackett/master/.github/cookies-chrome.png)
+
+### Firefox
+
+![Firefox cookies](https://raw.githubusercontent.com/Jackett/Jackett/master/.github/cookies-firefox.png) [Full Size Image](https://raw.githubusercontent.com/Jackett/Jackett/master/.github/cookies-firefox.png)
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting#index]]
 ***
