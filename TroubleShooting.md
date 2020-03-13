@@ -2,9 +2,9 @@ Here is a list of common error messages that Jackett can generate when Indexers 
 
 # Index
 [[401 Unauthorized, check your credentials|https://github.com/Jackett/Jackett/wiki/TroubleShooting#401-unauthorized-check-your-credentials]]    
-[[Exception (indexer-name): Clearance failed after 30 attempt(s).|https://github.com/Jackett/Jackett/wiki/TroubleShooting#exception-indexer-name-clearance-failed-after-30-attempts]]    
-[[Exception (indexer-name): Login failed: No form found on url.|https://github.com/Jackett/Jackett/wiki/TroubleShooting#exception-indexer-name-login-failed-no-form-found-on-url]]    
-[[Exception (indexer-name): Request to url failed (Error 522) - The tracker seems to be down.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#exception-indexer-name-request-to-url-failed-error-522---the-tracker-seems-to-be-down]]     
+[[Clearance failed after 30 attempt(s).|https://github.com/Jackett/Jackett/wiki/TroubleShooting#clearance-failed-after-30-attempts]]    
+[[Login failed: No form found on url.|https://github.com/Jackett/Jackett/wiki/TroubleShooting#elogin-failed-no-form-found-on-url]]    
+[[Request to url failed (Error 522) - The tracker seems to be down.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#request-to-url-failed-error-522---the-tracker-seems-to-be-down]]     
 ***
 ## 401 Unauthorized, check your credentials
 Use your browser to logon to the Web site directly and check that your account credentials a correct, and that you have not been suspended and that you have a good ratio.    
@@ -14,7 +14,7 @@ See  [[How to turn on Enhanced logging|https://github.com/Jackett/Jackett/wiki/T
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting#index]]
 ***
-## Exception (indexer-name): Clearance failed after 30 attempt(s).
+## Clearance failed after 30 attempt(s).
 The Web site that the Indexer is trying to access is using Cloudflare as its server provider.
 It in turn is filtering for DDoS robots and has determined that your IP address falls within a block of IP addresses that have been blacklisted for having previously generated an attack.
 Hence Cloudflare issues the ReCaptcha challenge to prove you are human.
@@ -27,19 +27,20 @@ Until Cloudflare lift the blacklist, you will :
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting#index]]
 ***
-## Exception (indexer-name): Login failed: No form found on url.
+## Login failed: No form found on url.
 This is usually caused by the Web Site preventing access to the torrent browser page.    
 Access the site with your browser and check that:    
 - your credentials are correct (proven if you were able to login to the site)
 - that you have a good ratio
 - that there are no outstanding alerts, notices or unread PM
 - if you have changed your password recently, make sure to logout of the Site. Some sites do not save the password until logout.
+
 If you cannot find issues with your account at the Web site, then provide an enhanced log in the ticket you have raised to that the Jackett team can investigate.    
 See  [[How to turn on Enhanced logging|https://github.com/Jackett/Jackett/wiki/TroubleShooting#how-to-turn-on-enhanced-logging]]
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting#index]]
 ***
-## Exception (indexer-name): Request to url failed (Error 522) - The tracker seems to be down.
+## Request to url failed (Error 522) - The tracker seems to be down.
 This is a genuine error at the Web site. They are having issues with their server and it is not responding to requests.     
 There is nothing that Jackett can do about it. Try again later.    
 
