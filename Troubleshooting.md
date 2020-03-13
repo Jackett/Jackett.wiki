@@ -95,8 +95,13 @@ See  [[How to turn on Enhanced logging|https://github.com/Jackett/Jackett/wiki/T
 ***
 ## Object reference not set to an instance of an object: Parse error.
 This is commonly due to the Web Site having changed the layout HTML of their torrent search page.    
-Provide an enhanced log in the ticket you have raised so that the Jackett team can investigate.    
-See  [[How to turn on Enhanced logging|https://github.com/Jackett/Jackett/wiki/TroubleShooting#how-to-turn-on-enhanced-logging]]
+ It will be useful to us if you could upload the HTML source code:
+
+- Access the Web Site with your browser and go to the list of torrents
+- perform the same search as in Jackett
+- Right click, and select **save page as HTML**, (use txt extension)
+- Remove personal information from the HTML file (without breaking the code)
+- Drag/drop the html file into the body of the ticket so we can update the indexer.
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting#index]]
 ***
