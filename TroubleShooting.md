@@ -2,6 +2,7 @@ Here is a list of common error messages that Jackett can generate when Indexers 
 
 # Index
 [[401 Unauthorized, check your credentials.|https://github.com/Jackett/Jackett/wiki/TroubleShooting#401-unauthorized-check-your-credentials]]    
+[[A task was canceled: A task was canceled.|https://github.com/Jackett/Jackett/wiki/TroubleShooting#a-task-was-canceled-a-task-was-canceled]]    
 [[Clearance failed after 30 attempt(s).|https://github.com/Jackett/Jackett/wiki/TroubleShooting#clearance-failed-after-30-attempts]]    
 [[Login failed: No form found on url.|https://github.com/Jackett/Jackett/wiki/TroubleShooting#login-failed-no-form-found-on-url]]    
 [[Request to url failed (Error 522) - The tracker seems to be down.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#request-to-url-failed-error-522---the-tracker-seems-to-be-down]]   
@@ -18,6 +19,22 @@ See  [[How to turn on Enhanced logging|https://github.com/Jackett/Jackett/wiki/T
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting#index]]
 ***
+## A task was canceled: A task was canceled.
+Cancelled tasks errors happen when Jackett waits for a response from a http GET and gives up waiting after there is no reply within the default time limit.     
+Unfortunately, these are tricky to diagnose.     
+Possible reasons:
+- The Web Site is not responding, or is going so slow (perhaps due to a current DDoS attack) that is it taking too long to respond within the default allocated wait time
+- Your VPN or Proxy is broken (or disconnected your session) 
+- The IP address you are using (or that the VPN/Proxy is using) is blocked by the ISP provider or Cloudflare
+- Your computer's firewall or Anti-Malware software or Router is blocking Jacket from accessing the WAN or the Port
+- The Docker version of Jackett is unable to access your Network
+- Plenty more reasons tbp
+
+So the first thing to try is to enable an enhanced log in the ticket you have raised so that the Jackett team can investigate.    
+See  [[How to turn on Enhanced logging|https://github.com/Jackett/Jackett/wiki/TroubleShooting#how-to-turn-on-enhanced-logging]]
+
+[[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting#index]]
+***
 ## Clearance failed after 30 attempt(s).
 The Web site that the Indexer is trying to access is using Cloudflare as its server provider.     
 It in turn is filtering for DDoS robots and has determined that your IP address falls within a block of IP addresses that have been blacklisted for having previously generated an attack.    
@@ -29,8 +46,7 @@ Until Cloudflare lift the blacklist, you will :
 - use a proxy/vpn to get a different IP address that is not blacklisted or
 - wait for the blacklist to be revoked
 
-[[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting#index]]
-***
+[[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting#index]]***
 ## Login failed: No form found on url.
 This is usually caused by the Web Site preventing access to the torrent browser page.    
 Access the site with your browser and check that:    
