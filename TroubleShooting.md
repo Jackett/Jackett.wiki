@@ -59,15 +59,15 @@ This is caused by the Web Site changing their address, due to any number or reas
 - they have upgraded to a new server at another location
 - your guess is as good as mine
 
-Sometimes you can:
-- edit the Jackett Indexer Config from your Dashboard,
+Often you can:
+- edit the Jackett Indexer Config from your Dashboard
 - change the **SiteLink** to the new address
-- click OKAY.
+- click OKAY
 
 If you get an error after clicking OKAY the first time, you can:
 - click CLOSE
-- edit again, 
-- and click OKAY. 
+- edit again
+- and click OKAY
 
 It will usually save the second time.
 
