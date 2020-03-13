@@ -25,7 +25,7 @@ Until Cloudflare lift the blacklist, you will :
 ***
 ## Exception (indexer-name): Request to url failed (Error 522) - The tracker seems to be down.
 This is a genuine error at the Web site. They are having issues with their server and it is not responding to requests.     
-There is nothing that Jackett can so about it. Try again later.    
+There is nothing that Jackett can do about it. Try again later.    
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting#index]]
 ***
