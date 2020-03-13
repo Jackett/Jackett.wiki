@@ -3,6 +3,7 @@ Here is a list of common error messages that Jackett can generate when Indexers 
 # Index
 [[401 Unauthorized, check your credentials|https://github.com/Jackett/Jackett/wiki/TroubleShooting#401-unauthorized-check-your-credentials]]    
 [[Exception (indexer-name): Clearance failed after 30 attempt(s).|https://github.com/Jackett/Jackett/wiki/TroubleShooting#exception-indexer-name-clearance-failed-after-30-attempts]]    
+[[Exception (indexer-name): Request to url failed (Error 522) - The tracker seems to be down.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#exception-indexer-name-request-to-url-failed-error-522---the-tracker-seems-to-be-down]]     
 ***
 ## 401 Unauthorized, check your credentials
 Use your browser to logon to the Web site directly and check that your account credentials a correct, and that you have not been suspended and that you have a good ratio.    
@@ -19,6 +20,11 @@ Until Cloudflare lift the blacklist, you will :
 - have to use your browser to access the site, or 
 - use a proxy/vpn to get a different IP address that is not blacklisted or
 - wait for the blacklist to be revoked
+
+[[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting#index]]
+***
+## Exception (indexer-name): Request to url failed (Error 522) - The tracker seems to be down.
+tbp
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting#index]]
 ***
