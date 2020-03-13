@@ -12,7 +12,9 @@ Here is a list of common error messages that Jackett can generate when Indexers 
 [[Your cookie did not work.|https://github.com/Jackett/Jackett/wiki/TroubleShooting#your-cookie-did-not-work]]   
 ***
 ## 401 Unauthorized, check your credentials.
-Also Login failed: Login Failed, got redirected.
+Also Login failed: Login Failed, got redirected.     
+
+
 Use your browser to logon to the Web site directly and check:
 - that your account credentials a correct (proven if you were able to login to the site)
 - that you have not been suspended
