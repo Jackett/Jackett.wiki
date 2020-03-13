@@ -125,7 +125,8 @@ Try following these instructions for getting the cookie, just to be sure you are
 10. Paste your copied cookie string from (8)
 11. click **OKAY**
 
-Note: Be sure to use a Browser that is running on the same machine that is also running Jackett.    
+Note: Be sure to use the Browser from the same machine that is running Jackett, as cookies will rarely work from other platforms.   
+If you are running Jackett on a headless server (such as a SeedBox) then if you have SSH access to the SeedBox you can try to configure a SSH tunnel. **This is tricky to configure** but in simple words, it will open a port in the SeedBoxand you can use that port as a proxy server. Take a look => https://www.redeszone.net/tutoriales/servidores/ssh-tunneling/  
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting#index]]
 ***
