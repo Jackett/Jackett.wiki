@@ -5,16 +5,13 @@ Here is a list of common error messages that Jackett can generate when Indexers 
 [[A task was canceled.|https://github.com/Jackett/Jackett/wiki/TroubleShooting#a-task-was-canceled]]    
 [[Clearance failed after 30 attempt(s).|https://github.com/Jackett/Jackett/wiki/TroubleShooting#clearance-failed-after-30-attempts]]    
 [[Got redirected to another domain.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#got-redirected-to-another-domain]]    
-[[Login failed: Login Failed, got redirected.|https://github.com/Jackett/Jackett/wiki/TroubleShooting#401-unauthorized-check-your-credentials]]    
+[[Login failed: Login Failed, got redirected.|https://github.com/Jackett/Jackett/wiki/TroubleShooting#login-failed-no-form-found-on-url]]    
 [[Login failed: No form found on url.|https://github.com/Jackett/Jackett/wiki/TroubleShooting#login-failed-no-form-found-on-url]]    
 [[Object reference not set to an instance of an object: Parse error.|https://github.com/Jackett/Jackett/wiki/TroubleShooting#object-reference-not-set-to-an-instance-of-an-object-parse-error]]   
 [[Request to url failed (Error 522) - The tracker seems to be down.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#request-to-url-failed-error-522---the-tracker-seems-to-be-down]]   
 [[Your cookie did not work.|https://github.com/Jackett/Jackett/wiki/TroubleShooting#your-cookie-did-not-work]]   
 ***
 ## 401 Unauthorized, check your credentials.
-Also Login Failed, got redirected.     
-
-
 Use your browser to logon to the Web site directly and check:
 - that your account credentials a correct (proven if you were able to login to the site)
 - that you have not been suspended
@@ -82,6 +79,8 @@ See  [[How to turn on Enhanced logging|https://github.com/Jackett/Jackett/wiki/T
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting#index]]
 ***
 ## Login failed: No form found on url.
+Also Login Failed, got redirected.     
+
 This is usually caused by the Web Site preventing access to the torrent browser page.    
 Access the site with your browser and check that:    
 - your credentials are correct (proven if you were able to login to the site)
