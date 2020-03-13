@@ -7,6 +7,8 @@ Here is a list of common error messages that Jackett can generate when Indexers 
 ***
 ## 401 Unauthorized, check your credentials
 Use your browser to logon to the Web site directly and check that your account credentials a correct, and that you have not been suspended and that you have a good ratio.    
+If you cannot find issues with your account at the Web site, then provide an enhanced log in the ticket you have raised to that the Jackett team can investigate.    
+See  [[How to turn on Enhanced logging|https://github.com/Jackett/Jackett/wiki/TroubleShooting/_edit#how-to-turn-on-enhanced-logging]]
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting#index]]
 ***
@@ -26,6 +28,19 @@ Until Cloudflare lift the blacklist, you will :
 ## Exception (indexer-name): Request to url failed (Error 522) - The tracker seems to be down.
 This is a genuine error at the Web site. They are having issues with their server and it is not responding to requests.     
 There is nothing that Jackett can do about it. Try again later.    
+
+[[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting#index]]
+***
+## How to turn on Enhanced logging
+     
+1. scroll down to the bottom of the Jackett Dashboard and *tick* the *enhanced Logging* checkbox
+2. scroll up a bit and *click* on the *apply server settings* button
+3. repeat the test
+4. find the *log.txt* file (linux `~/.config/Jackett/`, windows `%ProgramData%\Jackett`)
+5. edit it with a plain text editor, redacting any personal details, usernames, passwords, passkeys, hashes etc.
+6. save, then drag-drop it here for us to take a look at.
+
+(Note: When you restart Jackett the enhanced-log switch will be turned off. This prevents performance hits during normal operations).     
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting#index]]
 ***
