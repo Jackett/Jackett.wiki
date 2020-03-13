@@ -4,6 +4,7 @@ Here is a list of common error messages that Jackett can generate when Indexers 
 [[401 Unauthorized, check your credentials.|https://github.com/Jackett/Jackett/wiki/TroubleShooting#401-unauthorized-check-your-credentials]]    
 [[A task was canceled: A task was canceled.|https://github.com/Jackett/Jackett/wiki/TroubleShooting#a-task-was-canceled-a-task-was-canceled]]    
 [[Clearance failed after 30 attempt(s).|https://github.com/Jackett/Jackett/wiki/TroubleShooting#clearance-failed-after-30-attempts]]    
+[[Got redirected to another domain.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#got-redirected-to-another-domain]]    
 [[Login failed: No form found on url.|https://github.com/Jackett/Jackett/wiki/TroubleShooting#login-failed-no-form-found-on-url]]    
 [[Object reference not set to an instance of an object: Parse error.|https://github.com/Jackett/Jackett/wiki/TroubleShooting#object-reference-not-set-to-an-instance-of-an-object-parse-error]]   
 [[Request to url failed (Error 522) - The tracker seems to be down.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#request-to-url-failed-error-522---the-tracker-seems-to-be-down]]   
@@ -47,7 +48,35 @@ Until Cloudflare lift the blacklist, you will :
 - use a proxy/vpn to get a different IP address that is not blacklisted or
 - wait for the blacklist to be revoked
 
-[[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting#index]]***
+[[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting#index]]
+***
+## Got redirected to another domain.
+This is caused by the Web Site changing their address, due to any number or reasons, such as:
+- they have let their domain registration expire
+- they got suspended by their domain registrar and have moved to another
+- they are trying to circumvent an DNS block
+- they are trying to avoid a DDoS attack
+- they have upgraded to a new server at another location
+- your guess is as good as mine
+
+Sometimes you can:
+- edit the Jackett Indexer Config from your Dashboard,
+- change the **SiteLink** to the new address
+- click OKAY.
+
+If you get an error after clicking OKAY the first time, you can:
+- click CLOSE
+- edit again, 
+- and click OKAY. 
+
+It will usually save the second time.
+
+If you cannot change the SiteLink, then this usually means that the Indexer is set up to auto-change the address you want to use back to the current broken one.     
+In that case then provide an enhanced log in the ticket you have raised so that the Jackett team can investigate.    
+See  [[How to turn on Enhanced logging|https://github.com/Jackett/Jackett/wiki/TroubleShooting#how-to-turn-on-enhanced-logging]]
+
+[[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting#index]]
+***
 ## Login failed: No form found on url.
 This is usually caused by the Web Site preventing access to the torrent browser page.    
 Access the site with your browser and check that:    
