@@ -579,36 +579,36 @@ Generated based on the settings section
 ## Variables available during search queries
 ```
 .Query.Type
-.Query.Q # SearchTerm
-.Query.Series # not supported (Cardigann compatibility)
-.Query.Ep # Episode string, e.g E13 or 13 for the item being queried.  Can also be MM/DD for Daily Show.
-.Query.Season # Season string, e.g S13 or 13 for the item being queried. Can also be YYYY for Daily Show
-.Query.Movie # not supported (Cardigann compatibility)
-.Query.Year # Four digit year of release
-.Query.Limit # Upper limit for the number of items to be returned, e.g. 123.
-.Query.Offset # The 0 based query offset defining which part of the response is wanted.
-.Query.Extended # Return extended information in the search results
+.Query.Q
+.Query.Series      # not supported (Cardigann compatibility)
+.Query.Ep
+.Query.Season
+.Query.Movie       # not supported (Cardigann compatibility)
+.Query.Year
+.Query.Limit
+.Query.Offset
+.Query.Extended
 .Query.Categories
 .Query.APIKey
-.Query.TVDBID # not supported (Cardigann compatibility)
+.Query.TVDBID      # not supported (Cardigann compatibility)
 .Query.TVRageID
 .Query.IMDBID      # e.g. tt12345678
 .Query.IMDBIDShort # e.g. 12345678
-.Query.TVMazeID # not supported (Cardigann compatibility)
-.Query.TraktID # not supported (Cardigann compatibility)
-.Query.Album # Album title
-.Query.Artist # Artist name
-.Query.Label # Publisher/Label name
-.Query.Track # Track name
-.Query.Episode # returns the formatted episode string, e.g. Sxx or SxxExx or yyyy.MM.dd or empty
-.Categories # list of tracker category IDs
-.Query.Keywords # original keywords
-.Keywords # keywords after applying the keywordsfilters
+.Query.TVMazeID    # not supported (Cardigann compatibility)
+.Query.TraktID     # not supported (Cardigann compatibility)
+.Query.Album 
+.Query.Artist
+.Query.Label
+.Query.Track
+.Query.Episode
+.Categories
+.Query.Keywords    # original keywords
+.Keywords          # keywords after applying the keywordsfilters
 ```
-note: variables that are not supported are provided by Cardigann for compatibility with the Torznab specifications. These variables will always return null.
+note: variables that are not supported are provided by Cardigann for compatibility with the Torznab specifications. These variables will always return null.    
 
 All field results are available to the following fields via the `.Result.$FieldName` variables too.    
-For example:
+For example:    
 ```yaml
     fields:
       title:
