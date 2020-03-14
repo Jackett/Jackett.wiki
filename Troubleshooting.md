@@ -95,13 +95,8 @@ See  [[How to turn on Enhanced logging|https://github.com/Jackett/Jackett/wiki/T
 ***
 ## Object reference not set to an instance of an object: Parse error.
 This is commonly due to the Web Site having changed the layout HTML of their torrent search page.    
- It will be useful to us if you could upload the HTML source code:
-
-- Access the Web Site with your browser and go to the list of torrents
-- perform the same search as in Jackett
-- Right click, and select **save page as HTML**, (use txt extension)
-- Remove personal information (username, password, passkey, hashes etc) from the HTML file (without breaking the code)
-- Drag/drop the txt file into the body of the ticket so we can use it to update the indexer.
+It will be useful to us if you could upload the HTML source code:
+See [[How to Provide HTML source|https://github.com/Jackett/Jackett/wiki/Troubleshooting#how-to-provide-html-source]] for 
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting#index]]
 ***
@@ -136,6 +131,16 @@ Notes:
 ### Firefox
 
 ![Firefox cookies](https://raw.githubusercontent.com/Jackett/Jackett/master/.github/cookies-firefox.png) [Full Size Image](https://raw.githubusercontent.com/Jackett/Jackett/master/.github/cookies-firefox.png)
+
+[[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting#index]]
+***
+## How to provide HTML source
+     
+- Access the Web Site with your browser and go to the list of torrents
+- perform the same search as in Jackett
+- Right click, and select **save page as HTML**, (use txt extension)
+- Remove personal information (username, password, passkey, hashes etc) from the HTML file (without breaking the code)
+- Drag/drop the txt file into the body of the ticket so we can use it to update the indexer.   
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting#index]]
 ***
