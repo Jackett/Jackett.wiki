@@ -136,11 +136,11 @@ Notes:
 ***
 ## How to provide HTML source
      
-- Access the Web Site with your browser and go to the list of torrents
-- perform the same search as in Jackett
-- Right click, and select **save page as HTML**, (use txt extension)
-- Remove personal information (username, password, passkey, hashes etc) from the HTML file (without breaking the code)
-- Drag/drop the txt file into the body of the ticket so we can use it to update the indexer.   
+1. Access the Web Site with your browser and go to the list of torrents
+2. perform the same search as in Jackett
+3. Right click, and select **save page as HTML**, (use txt extension)
+4. Remove personal information (username, password, passkey, hashes etc) from the HTML file (without breaking the code)
+5. Drag/drop the txt file into the body of the ticket so we can use it to update the indexer.   
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting#index]]
 ***
