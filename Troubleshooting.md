@@ -79,7 +79,7 @@ See  [[How to turn on Enhanced logging|https://github.com/Jackett/Jackett/wiki/T
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting#index]]
 ***
 ## Login failed: No form found on url.
-Also Login Failed, got redirected.     
+Also **Login Failed, got redirected.**     
 
 This is usually caused by the Web Site preventing access to the torrent browser page.    
 Access the site with your browser and check that:    
