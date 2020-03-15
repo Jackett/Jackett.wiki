@@ -3,6 +3,7 @@ Here is a list of common error messages that Jackett can generate when Indexers 
 # Index
 [[401 Unauthorized, check your credentials.|https://github.com/Jackett/Jackett/wiki/TroubleShooting#401-unauthorized-check-your-credentials]]    
 [[A task was canceled.|https://github.com/Jackett/Jackett/wiki/TroubleShooting#a-task-was-canceled]]    
+[[An existing connection was forcibly closed by the remote host.|https://github.com/Jackett/Jackett/wiki/Troubleshooting#an-existing-connection-was-forcibly-closed-by-the-remote-host]]    
 [[Clearance failed after 30 attempt(s).|https://github.com/Jackett/Jackett/wiki/TroubleShooting#clearance-failed-after-30-attempts]]    
 [[Got redirected to another domain.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#got-redirected-to-another-domain]]    
 [[Login failed: Login Failed, got redirected.|https://github.com/Jackett/Jackett/wiki/TroubleShooting#login-failed-no-form-found-on-url]]    
@@ -34,6 +35,18 @@ Possible reasons:
 - Plenty more reasons tbp
 
 So the first thing to try is to enable an enhanced log in the ticket you have raised so that the Jackett team can investigate.    
+See  [[How to turn on Enhanced logging|https://github.com/Jackett/Jackett/wiki/TroubleShooting#how-to-turn-on-enhanced-logging]]
+
+[[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting#index]]
+***
+## An existing connection was forcibly closed by the remote host.
+This type of error is almost always a problem outside of Jackett's control.     
+Usually caused by one of the following:
+- The site is being blocked by an ISP provider. Use a Browser on the same machine that is running Jackett, access the Site using the same address as the Indexer's config **SiteLink** and confirm that this is the case.
+- One of the following: Firewall, anti-malware, Ad-blocker, Accountability app. Review your security app and add the required rule to allow Jackett access to the WAN, or port or site address, whichever is relevant.
+- The site is broken, their server is terminating the connection due to some internal error. Use a Browser on the same machine that is running Jackett, access the Site using the same address as the Indexer's config **SiteLink** and confirm that this is the case.
+
+In the rare event none of the above applies, then provide an enhanced log in the ticket you have raised so that the Jackett team can investigate.    
 See  [[How to turn on Enhanced logging|https://github.com/Jackett/Jackett/wiki/TroubleShooting#how-to-turn-on-enhanced-logging]]
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting#index]]
