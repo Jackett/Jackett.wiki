@@ -139,7 +139,7 @@ Notes:
 1. Access the Web Site with your browser and go to the list of torrents
 2. perform the same search as in Jackett
 3. Right click, and select **save page as HTML**, (use txt extension)
-4. Remove personal information (username, password, passkey, hashes etc) from the HTML file (without breaking the code)
+4. Remove personal information (username, password, passkey, hashes, IP address etc) from the HTML file (without breaking the code)
 5. Drag/drop the txt file into the body of the ticket so we can use it to update the indexer.   
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting#index]]
@@ -150,7 +150,7 @@ Notes:
 2. scroll up a bit and *click* on the *apply server settings* button
 3. repeat the test
 4. find the *log.txt* file (linux `~/.config/Jackett/`, windows `%ProgramData%\Jackett`)
-5. edit it with a plain text editor, redacting any personal details, usernames, passwords, passkeys, hashes etc.
+5. edit it with a plain text editor, redacting any personal details, username, password, passkey, hashes, IP address etc.
 6. save, then drag-drop the text file into the body of the ticket for us to take a look at.
 
 Note: When you restart Jackett the enhanced-log switch will be turned off. This prevents performance hits during normal operations.     
