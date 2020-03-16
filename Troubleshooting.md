@@ -14,7 +14,7 @@ Here is a list of common error messages that Jackett can generate when Indexers 
 ***
 ## 401 Unauthorized, check your credentials.
 Use your browser to logon to the Web site directly and check:
-- that your account credentials a correct (proven if you were able to login to the site)
+- that your account credentials are correct (proven if you were able to login to the site)
 - that you have not been suspended
 - that you have a good ratio.    
 
