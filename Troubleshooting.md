@@ -1,17 +1,18 @@
 Here is a list of common error messages that Jackett can generate when Indexers fail, and how to solve them.
 
 # Index
-[[401 Unauthorized, check your credentials.|https://github.com/Jackett/Jackett/wiki/TroubleShooting#401-unauthorized-check-your-credentials]]    
-[[A task was canceled.|https://github.com/Jackett/Jackett/wiki/TroubleShooting#a-task-was-canceled]]    
-[[An existing connection was forcibly closed by the remote host.|https://github.com/Jackett/Jackett/wiki/Troubleshooting#an-existing-connection-was-forcibly-closed-by-the-remote-host]]    
-[[Clearance failed after 30 attempt(s).|https://github.com/Jackett/Jackett/wiki/TroubleShooting#clearance-failed-after-30-attempts]]    
+[[401 Unauthorized, check your credentials.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#401-unauthorized-check-your-credentials]]    
+[[A task was canceled.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#a-task-was-canceled]]    
+[[An existing connection was forcibly closed by the remote host.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#an-existing-connection-was-forcibly-closed-by-the-remote-host]]    
+[[Clearance failed after 30 attempt(s).|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#clearance-failed-after-30-attempts]]    
 [[Got redirected to another domain.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#got-redirected-to-another-domain]]    
-[[Login Failed: Got redirected.|https://github.com/Jackett/Jackett/wiki/TroubleShooting#login-failed-no-form-found-on-url]]    
-[[Login failed: No form found on url.|https://github.com/Jackett/Jackett/wiki/TroubleShooting#login-failed-no-form-found-on-url]]    
-[[Object reference not set to an instance of an object: Parse error.|https://github.com/Jackett/Jackett/wiki/TroubleShooting#object-reference-not-set-to-an-instance-of-an-object-parse-error]]   
+[[Login Failed: Got redirected.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#login-failed-no-form-found-on-url]]    
+[[Login failed: No form found on url.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#login-failed-no-form-found-on-url]]    
+[[Object reference not set to an instance of an object: Parse error.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#object-reference-not-set-to-an-instance-of-an-object-parse-error]]   
 [[Request to url failed (Error 522) - The tracker seems to be down.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#request-to-url-failed-error-522---the-tracker-seems-to-be-down]]   
-[[The operation was canceled.|https://github.com/Jackett/Jackett/wiki/TroubleShooting#a-task-was-canceled]]    
-[[Your cookie did not work.|https://github.com/Jackett/Jackett/wiki/TroubleShooting#your-cookie-did-not-work]]   
+[[Resource temporarily unavailable.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#resource-temporarily-unavailable]]   
+[[The operation was canceled.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#a-task-was-canceled]]    
+[[Your cookie did not work.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#your-cookie-did-not-work]]   
 ***
 ## 401 Unauthorized, check your credentials.
 Use your browser to logon to the Web site directly and check:
@@ -20,9 +21,9 @@ Use your browser to logon to the Web site directly and check:
 - that you have a good ratio.    
 
 If you cannot find issues with your account at the Web site, then provide an enhanced log in the ticket you have raised so that the Jackett team can investigate.    
-See  [[How to turn on Enhanced logging|https://github.com/Jackett/Jackett/wiki/TroubleShooting#how-to-turn-on-enhanced-logging]]
+See  [[How to turn on Enhanced logging|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#how-to-turn-on-enhanced-logging]]
 
-[[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting#index]]
+[[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
 ## A task was canceled.
 Also **The operation was canceled.**     
@@ -38,9 +39,9 @@ Possible reasons:
 - Plenty more reasons tbp
 
 So the first thing to try is to enable an enhanced log in the ticket you have raised so that the Jackett team can investigate.    
-See  [[How to turn on Enhanced logging|https://github.com/Jackett/Jackett/wiki/TroubleShooting#how-to-turn-on-enhanced-logging]]
+See  [[How to turn on Enhanced logging|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#how-to-turn-on-enhanced-logging]]
 
-[[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting#index]]
+[[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
 ## An existing connection was forcibly closed by the remote host.
 This type of error is almost always a problem outside of Jackett's control.     
@@ -50,9 +51,9 @@ Usually caused by one of the following:
 - The site is broken, their server is terminating the connection due to some internal error. Use a Browser on the same machine that is running Jackett, access the Site using the same address as the Indexer's config **SiteLink** and confirm that this is the case.
 
 In the rare event none of the above applies, then provide an enhanced log in the ticket you have raised so that the Jackett team can investigate.    
-See  [[How to turn on Enhanced logging|https://github.com/Jackett/Jackett/wiki/TroubleShooting#how-to-turn-on-enhanced-logging]]
+See  [[How to turn on Enhanced logging|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#how-to-turn-on-enhanced-logging]]
 
-[[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting#index]]
+[[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
 ## Clearance failed after 30 attempt(s).
 The Web site that the Indexer is trying to access is using Cloudflare as its server provider.     
@@ -65,7 +66,7 @@ Until Cloudflare lift the blacklist, you will :
 - use a proxy/vpn to get a different IP address that is not blacklisted or
 - wait for the blacklist to be revoked
 
-[[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting#index]]
+[[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
 ## Got redirected to another domain.
 This is caused by the Web Site changing their address, due to any number or reasons, such as:
@@ -90,9 +91,9 @@ It will usually save the second time.
 
 If you cannot change the SiteLink, then this usually means that the Indexer is set up to auto-change the address you want to use back to the current broken one.     
 In that case then provide an enhanced log in the ticket you have raised so that the Jackett team can investigate.    
-See  [[How to turn on Enhanced logging|https://github.com/Jackett/Jackett/wiki/TroubleShooting#how-to-turn-on-enhanced-logging]]
+See  [[How to turn on Enhanced logging|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#how-to-turn-on-enhanced-logging]]
 
-[[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting#index]]
+[[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
 ## Login failed: No form found on url.
 Also **Login Failed, got redirected.**     
@@ -105,22 +106,31 @@ Access the site with your browser and check that:
 - if you have changed your password recently, make sure to logout of the Site. Some sites do not save the password until logout.
 
 If you cannot find issues with your account at the Web site, then provide an enhanced log in the ticket you have raised so that the Jackett team can investigate.    
-See  [[How to turn on Enhanced logging|https://github.com/Jackett/Jackett/wiki/TroubleShooting#how-to-turn-on-enhanced-logging]]
+See  [[How to turn on Enhanced logging|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#how-to-turn-on-enhanced-logging]]
 
-[[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting#index]]
+[[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
 ## Object reference not set to an instance of an object: Parse error.
 This is commonly due to the Web Site having changed the layout HTML of their torrent search page.    
 It will be useful to us if you could upload the HTML source code so that the Jackett team can update the indexer.    
-See [[How to Provide HTML source|https://github.com/Jackett/Jackett/wiki/Troubleshooting#how-to-provide-html-source]]    
+See [[How to Provide HTML source|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#how-to-provide-html-source]]    
 
-[[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting#index]]
+[[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
 ## Request to url failed (Error 522) - The tracker seems to be down.
 This is a genuine error at the Web site. They are having issues with their server and it is not responding to requests.     
 There is nothing that Jackett can do about it. Try again later.    
 
-[[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting#index]]
+[[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
+***
+## Resource temporarily unavailable.
+This seems to occur mostly to users of the Docker image of Jackett from [linuxserver.io](https://linuxserver.io/).     
+Almost always its a DNS issue.      
+Most times the issue resolves itself, especially after a docker upgrade to the next release.      
+For when it does not go away, then usually following [Fix Docker's networking DNS config](https://development.robinwinslow.uk/2016/06/23/fix-docker-networking-dns/) helps to resolve.    
+Usually adding a Secondary DNS helps.     
+
+[[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
 ## Your cookie did not work.
 Try following these instructions (using a Chrome Browser) for getting the cookie, just to be sure you are fetching the correct string.
@@ -148,7 +158,7 @@ Notes:
 
 ![Firefox cookies](https://raw.githubusercontent.com/Jackett/Jackett/master/.github/cookies-firefox.png) [Full Size Image](https://raw.githubusercontent.com/Jackett/Jackett/master/.github/cookies-firefox.png)
 
-[[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting#index]]
+[[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
 ## How to provide HTML source
      
@@ -158,7 +168,7 @@ Notes:
 4. Remove personal information (username, password, passkey, hashes, IP address etc) from the HTML file (without breaking the code)
 5. Drag/drop the txt file into the body of the ticket so we can use it to update the indexer.   
 
-[[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting#index]]
+[[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
 ## How to turn on Enhanced logging
      
@@ -171,5 +181,5 @@ Notes:
 
 Note: When you restart Jackett the enhanced-log switch will be turned off. This prevents performance hits during normal operations.     
 
-[[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting#index]]
+[[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
