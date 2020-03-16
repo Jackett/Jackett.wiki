@@ -26,6 +26,7 @@ See  [[How to turn on Enhanced logging|https://github.com/Jackett/Jackett/wiki/T
 ***
 ## A task was canceled.
 Also **The operation was canceled.**     
+
 Cancelled tasks errors happen when Jackett waits for a response from a http GET and gives up waiting after there is no reply within the default time limit.     
 Unfortunately, these are tricky to diagnose.     
 Possible reasons:
