@@ -46,9 +46,9 @@ See  [[How to turn on Enhanced logging|https://github.com/Jackett/Jackett/wiki/T
 ## An existing connection was forcibly closed by the remote host.
 This type of error is almost always a problem outside of Jackett's control.     
 Usually caused by one of the following:
-- The site is being blocked by an ISP provider. Use a Browser on the same machine that is running Jackett, access the Site using the same address as the Indexer's config **SiteLink** and confirm that this is the case.
+- The site is being blocked by an ISP provider. Use a Browser on the same machine that is running Jackett, access the Site using the same address as the Indexer's config **SiteLink** and confirm that this is the case. A possible solution you can try is to stop using the DNS provided by your ISP and switch to one of the public ones from Google (8.8.8.8 and 8.8.4.4) or Cloudflare (1.1.1.1 and 1.0.0.1). An alternate approach is to use a VPN or proxy.     
 - One of the following: Firewall, anti-malware, Ad-blocker, Accountability app. Review your security app and add the required rule to allow Jackett access to the WAN, or port or site address, whichever is relevant.
-- The site is broken, their server is terminating the connection due to some internal error. Use a Browser on the same machine that is running Jackett, access the Site using the same address as the Indexer's config **SiteLink** and confirm that this is the case.
+- The site is broken, their server is terminating the connection due to some internal error. Use a Browser on the same machine that is running Jackett, access the Site using the same address as the Indexer's config **SiteLink** and confirm that this is the case. There is nothing you can do about this but wait for the provider to fix.
 
 In the rare event none of the above applies, then provide an enhanced log in the ticket you have raised so that the Jackett team can investigate.    
 See  [[How to turn on Enhanced logging|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#how-to-turn-on-enhanced-logging]]
