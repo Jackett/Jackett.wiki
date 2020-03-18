@@ -1018,8 +1018,9 @@ filters:
 
 
 ## strdump ##
-Dump the HTML of each row to the log (for debugging purposes).    
+Dump the HTML of each row or field to the log (for debugging purposes).    
 You will need to have *Enhanced Logging* enabled to view the results.    
+If you are using strdump to debug multiple field selectors, you can use the Optional args so that you can uniquely tag the results in the enhanced log.    
 
 Example:
 ```yaml
@@ -1029,7 +1030,26 @@ filters:
   - name: strdump
   # result in the log: mm-dd hh:mm:ss Debug CardigannIndexer (trackername): strdump: dbbde2fc0c299c1d1aa43280b57dafc3fbf0bd39
 ```
-
+```yaml
+fields:
+  title:
+    selector: a[href*="?p=torrents&pid=10&action=details"]
+    filters:
+      # input: Star Trek 1080p
+      - name: strdump
+        args: title 
+      # result in the log: # mm-dd hh:mm:ss Debug CardigannIndexer (trackername): strdump(title): Star Trek 1080p
+  category:
+    selector: div.category_image > a
+    attribute: href
+    filters:
+      # input: http://tracker.btnext.com/?p=torrents&pid=10&cid=85
+      - name: querystring
+        args: cid
+      - name: strdump
+        args: category
+      # result in the log: mm-dd hh:mm:ss Debug CardigannIndexer (trackername): strdump(category): 85
+```
 
 # Proposed changes #
 * Add support for a more powerful and cross platform template engine (JavaScript?)
