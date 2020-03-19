@@ -1,0 +1,1 @@
+If you find an error in the TroubleShoot information provided then please raise a Ticket [here](https://github.com/Jackett/Jackett/issues/new) so we can make corrections. Thanks.
