@@ -61,10 +61,12 @@ It in turn is filtering for DDoS robots and has determined that your IP address 
 Hence Cloudflare issues the ReCaptcha challenge to prove you are human.     
 Jackett cannot currently solve this challenge.
 
-Until Cloudflare lift the blacklist, you will : 
-- have to use your browser to access the site, or 
-- use a proxy/vpn to get a different IP address that is not blacklisted or
-- wait for the blacklist to be revoked
+Until Cloudflare lift the blacklist, you could: 
+- Use one of the alternate domains (edit the config from your dashboard, any alternate known links are listed there)
+- find a mirror site or proxy site (note this only works for true mirrors or faithful proxies, so do not be surprised if the indexer cannot use them as the HTML that these sites may be using may not be identical to the original)
+- use a proxy/vpn to get a different IP address that is not blacklisted (you you cannot find any servers on your current VPN that work then consider trying a different VPN) 
+- wait for the blacklist to be revoked (blacklists do not normally last for ever, usually lifter within a fortnight or month)
+- use your browser to access the site instead
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
