@@ -8,6 +8,7 @@ Here is a list of common error messages that Jackett can generate when Indexers 
 [[Got redirected to another domain.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#got-redirected-to-another-domain]]    
 [[Login Failed: Got redirected.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#login-failed-no-form-found-on-url]]    
 [[Login failed: No form found on url.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#login-failed-no-form-found-on-url]]    
+[[No connection could be made because the target machine actively refused it.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#an-existing-connection-was-forcibly-closed-by-the-remote-host]]    
 [[Object reference not set to an instance of an object: Parse error.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#object-reference-not-set-to-an-instance-of-an-object-parse-error]]   
 [[Request to url failed (Error 522) - The tracker seems to be down.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#request-to-url-failed-error-522---the-tracker-seems-to-be-down]]   
 [[Resource temporarily unavailable.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#resource-temporarily-unavailable]]   
@@ -44,6 +45,8 @@ See  [[How to turn on Enhanced logging|https://github.com/Jackett/Jackett/wiki/T
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
 ## An existing connection was forcibly closed by the remote host.
+Also **No connection could be made because the target machine actively refused it**     
+
 This type of error is almost always a problem outside of Jackett's control.     
 Usually caused by one of the following:
 - The site is being blocked by an ISP provider. Use a Browser on the same machine that is running Jackett, access the Site using the same address as the Indexer's config **SiteLink** and confirm that this is the case. A possible solution you can try is to stop using the DNS provided by your ISP and switch to one of the public ones from Google (8.8.8.8 and 8.8.4.4) or Cloudflare (1.1.1.1 and 1.0.0.1). An alternate approach is to use a VPN or proxy.     
