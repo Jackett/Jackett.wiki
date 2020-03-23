@@ -340,17 +340,17 @@ Example of a complex search block explaining all available options:
 
     rows:
       selector: table#sortabletable > tbody > tr:has(a[href*="/details.php?id="])
-      # optional list of row filter
+      # [OPTIONAL] list of row filters
       filters:
         # The andmatch filter will make sure that only torrents which contain all words from the search string are
         # returned. This is helpful if the tracker returns a lot of unrelated search results.
         - name: andmatch 
-          # optional argument, the maximum length of the search string which should be compared. Specify this if the
+          # [OPTIONAL] argument, the maximum length of the search string which should be compared. Specify this if the
           # trackers cuts of the torrent name after a certain amount of characters.
           args: 66 
-        # dump the HTML of each row to the log (for debugging purposes)
+        # [OPTIONAL] dump the HTML of each row to the log (for debugging purposes)
         - name: strdump
-      # optional selector for rows containing dates.
+      # [OPTIONAL] selector for rows containing dates.
       # Use this if the torrent result rows don't contain a publish date but a previous row contains the date.
       # The indexer will go back and parse the first sibling element matching the selector as date for that torrent.
       dateheaders:
@@ -358,17 +358,17 @@ Example of a complex search block explaining all available options:
         filters:
           - name: dateparse
             args: "Mon 02 Jan"
-      # optional row merging. Use this if the tracker uses multiple row elements for each torrent
+      # [OPTIONAL] row merging. Use this if the tracker uses multiple row elements for each torrent
       # (e.g. hidden tooltip or collapsed rows) The specified number of elements from the rows selector result will be
       # merged into the previous element. In this example (1) two rows will be merged together.
       after: 1
 
-    # list of attributes which are extracted for each row
+    # [REQUIRED] list of attributes which are extracted for each row
     fields:
-      # the title of the torrent
+      # [REQUIRED] the title of the torrent
       title:
         selector: a[href^="details.php?id="]
-      # tracker category id (id field from from caps/categorymappings)
+      # [OPTIONAL] tracker category id (id field from from caps/categorymappings)
       category:
         selector: a[href^="browse.php?cat="]
         attribute: href
@@ -376,70 +376,77 @@ Example of a complex search block explaining all available options:
           # extract the "cat" parameter from the query string
           - name: querystring
             args: cat
-      # link to the details of the torrent
+      # [REQUIRED] link to the details of the torrent
       details:
         selector: a[href^="details.php?id="]
         attribute: href
-      # link to the comments of the torrent
+      # [OPTIONAL] link to the comments of the torrent
       comments:
         selector: a[href^="details.php?id="]
         attribute: href
-      # download link for the torrent file. See the download block documentation for special handling
+      # [OPTIONAL] download link for the torrent file. See the download block documentation for special handling
+      # if a download link is not available you should provide a magnet URI 
       download:
         selector: a[href^="download.php?torrent="]
         attribute: href
-      # magnet link
+      # [OPTIONAL] magnet link
       magnet:
         selector: a[href^="magnet:"]
         attribute: href
-      # link to a banner image (cover, etc.)
+      # [OPTIONAL] link to a banner image (poster, cover, etc.)
       banner:
-        optional: true # don't fail if the selector doesn't match
+        # don't fail if the selector doesn't match
+        optional: true
         selector: a[href^="details.php?id="]
         attribute: onmouseover
         filters:
           - name: regexp
             args: src=\\'(.+?)\\'
-          - name: replace # replace dummy image with empty string
+          # replace dummy image with empty string
+          - name: replace
             args: ["./pic/noposter.jpg", ""]
-      # id for imdb.com if e.g. a link is returned the number is extracted automatically
+      # [OPTIONAL] id for imdb.com if e.g. a link is returned then the number is extracted automatically
       imdb:
         # don't fail if the selector doesn't match
         optional: true
         selector: a[href*="www.imdb.com/title/"]
         attribute: href
-      # id for tvrage.com if e.g. a link is returned the number is extracted automatically
+      # [OPTIONAL] id for tvrage.com if e.g. a link is returned then the number is extracted automatically
       rageid:
         # don't fail if the selector doesn't match
         optional: true
         selector: a[href^="http://www.tvrage.com"]
         attribute: href
-      # id for thetvdb.com if e.g. a link is returned the number is extracted automatically
+      # [OPTIONAL] id for thetvdb.com if e.g. a link is returned then the number is extracted automatically
       tvdbid:
         # don't fail if the selector doesn't match
         optional: true
         selector: a[href^="http://thetvdb.com"]
         attribute: href
-      # size of the torrent (units are handled automatically)
+      # [OPTIONAL] size of the torrent (units are handled automatically). if the site does not provide a size for all
+      # results then a default of "512 MB" is preferred. If the site occasionally has a missing size then "0 B" is usual.
       size:
         selector: td:nth-child(7)
-      # number of files
+      # [OPTIONAL] number of files
       files:
         selector: td:nth-child(4)
-      # number of downloads
+      # [OPTIONAL] number of completed downloads
       grabs:
         selector: td:nth-child(8)
         filters:
           - name: regexp
             # get the first number from the result
             args: (\d+)
-      # number of seeders
+      # [OPTIONAL] number of seeders (if the site does not provide seeders for all results,
+      # then a default of "1" is preferred). 
       seeders:
         selector: td:nth-child(9)
-      # number of leechers
+      # [OPTIONAL] number of leechers (if the site does not provide leechers for all results,
+      # then a default of "1" is preferred).
       leechers:
         selector: td:nth-child(10)
-      date: # publish date
+      # [OPTIONAL] publish date (if the site does not provide a date for all results, then a default of "now" is preferred)
+      date:
         selector: td:nth-child(4) > span[title]
         attribute: title
         filters:
@@ -448,8 +455,8 @@ Example of a complex search block explaining all available options:
             args: " +08:00"
           - name: dateparse 
             args: "2006-01-02 15:04:05 -07:00"
-      # Factor for the download volume. In most cases it should be set to 1
-      # Set it to 0 if a torrent is set to freeleech, 0.5 if only 50% is counted, 0.75 if only 25% is counted.
+      # [OPTIONAL] Factor for the download volume. In most cases it should be set to "1"
+      # Set to "0" if a torrent is freeleech, "0.5" if only 50% is counted, "0.75" if only 25% is counted.
       downloadvolumefactor:
         case:
           img.pro_free: 0
@@ -457,25 +464,25 @@ Example of a complex search block explaining all available options:
           img.pro_50pctdown: 0.5
           # default to 1
           "*": 1
-      # Factor for the upload volume, in most cases it should be set to 1
-      # Set it to 0 if a torrent is set to neutral leech (upload is not counted), 2 if it's set to double upload
+      # [OPTIONAL] Factor for the upload volume, in most cases it should be set to "1"
+      # Set it to "0" for a torrent that is a neutral leech (upload is not counted), set to "2" for a double upload
       uploadvolumefactor:
         case:
           img.pro_neutral: 0
           img.pro_2up: 2
           # default to 1
           "*": 1
-      # minimum ratio the torrent client must seed
+      # [OPTIONAL] minimum ratio the torrent client must seed
       minimumratio:
         text: 1.0
-      # minimum number of seconds the client must seed
+      # [OPTIONAL] minimum number of seconds the client must seed
       minimumseedtime:
         # 1 day
         text: 86400
-      # description (any other available/relevant information)
+      # [OPTIONAL] description (any other available/relevant information)
       description:
         selector: td:nth-child(2)
-        # remove a and img elements
+        # remove a and img elements to get rid of spurious text
         remove: a, img
 ```
 
