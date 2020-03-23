@@ -340,54 +340,60 @@ Example of a complex search block explaining all available options:
 
     rows:
       selector: table#sortabletable > tbody > tr:has(a[href*="/details.php?id="])
-      filters: # optional list of row filter
-        - name: andmatch # The andmatch filter will make sure that only torrents which
-                         # contain all words from the search string are returned.
-                         # This is helpful if the tracker returns a lot of unrelated
-                         # search results.
-          args: 66 # optional argument, the maximum length of the search string which 
-                   # should be compared. Specify this if the trackers cuts of the
-                   # torrent name after a certain amount of characters.
-        - name: strdump # dump the HTML of each row to the log (for debugging purposes)
-      dateheaders: # optional selector for rows containing dates.
-                   # Use this if the torrent result rows don't contain a publish date but
-                   # a previous row contains the date.
-                   # The indexer will go back and parse the first sibling element matching
-                   # the selector as date for that torrent.
+      # optional list of row filter
+      filters:
+        # The andmatch filter will make sure that only torrents which contain all words from the search string are
+        # returned. This is helpful if the tracker returns a lot of unrelated search results.
+        - name: andmatch 
+          # optional argument, the maximum length of the search string which should be compared. Specify this if the
+          # trackers cuts of the torrent name after a certain amount of characters.
+          args: 66 
+        # dump the HTML of each row to the log (for debugging purposes)
+        - name: strdump
+      # optional selector for rows containing dates.
+      # Use this if the torrent result rows don't contain a publish date but a previous row contains the date.
+      # The indexer will go back and parse the first sibling element matching the selector as date for that torrent.
+      dateheaders:
         selector: ":has(td.colhead[title]:contains(\"Torrents from\") > b)"
         filters:
           - name: dateparse
             args: "Mon 02 Jan"
-      after: 1 # optional row merging
-               # Use this if the tracker uses multiple row elements for each torrent
-               # (e.g. hidden tooltip or collapsed rows)
-               # The specified number of elements from the rows selector result will be
-               # merged into the previous element.
-               # In this example (1) two rows will be merged together.
+      # optional row merging. Use this if the tracker uses multiple row elements for each torrent
+      # (e.g. hidden tooltip or collapsed rows) The specified number of elements from the rows selector result will be
+      # merged into the previous element. In this example (1) two rows will be merged together.
+      after: 1
 
-    fields: # list of attributes which are extracted for each row
-      title: # the title of the torrent
+    # list of attributes which are extracted for each row
+    fields:
+      # the title of the torrent
+      title:
         selector: a[href^="details.php?id="]
-      category: # tracker category id (id field from from caps/categorymappings)
+      # tracker category id (id field from from caps/categorymappings)
+      category:
         selector: a[href^="browse.php?cat="]
         attribute: href
         filters:
-          - name: querystring # extract the "cat" parameter from the query string
+          # extract the "cat" parameter from the query string
+          - name: querystring
             args: cat
-      details: # link to the details of the torrent
+      # link to the details of the torrent
+      details:
         selector: a[href^="details.php?id="]
         attribute: href
-      comments: # link to the comments of the torrent
+      # link to the comments of the torrent
+      comments:
         selector: a[href^="details.php?id="]
         attribute: href
-      download: # download link for the torrent file
-                # See the download block documentation for special handling
+      # download link for the torrent file. See the download block documentation for special handling
+      download:
         selector: a[href^="download.php?torrent="]
         attribute: href
-      magnet: # magnet link
+      # magnet link
+      magnet:
         selector: a[href^="magnet:"]
         attribute: href
-      banner: # link to a banner image (cover, etc.)
+      # link to a banner image (cover, etc.)
+      banner:
         optional: true # don't fail if the selector doesn't match
         selector: a[href^="details.php?id="]
         attribute: onmouseover
@@ -396,72 +402,101 @@ Example of a complex search block explaining all available options:
             args: src=\\'(.+?)\\'
           - name: replace # replace dummy image with empty string
             args: ["./pic/noposter.jpg", ""]
-      imdb: # id for imdb.com
-            # if e.g. a link is returned the number is extracted automatically
-        optional: true # don't fail if the selector doesn't match
+      # id for imdb.com if e.g. a link is returned the number is extracted automatically
+      imdb:
+        # don't fail if the selector doesn't match
+        optional: true
         selector: a[href*="www.imdb.com/title/"]
         attribute: href
-      rageid: # id for tvrage.com
-              # if e.g. a link is returned the number is extracted automatically
-        optional: true # don't fail if the selector doesn't match
+      # id for tvrage.com if e.g. a link is returned the number is extracted automatically
+      rageid:
+        # don't fail if the selector doesn't match
+        optional: true
         selector: a[href^="http://www.tvrage.com"]
         attribute: href
-      tvdbid: # id for thetvdb.com
-              # if e.g. a link is returned the number is extracted automatically
-        optional: true # don't fail if the selector doesn't match
+      # id for thetvdb.com if e.g. a link is returned the number is extracted automatically
+      tvdbid:
+        # don't fail if the selector doesn't match
+        optional: true
         selector: a[href^="http://thetvdb.com"]
         attribute: href
-      size: # size of the torrent (units are handled automatically)
+      # size of the torrent (units are handled automatically)
+      size:
         selector: td:nth-child(7)
-      files: # number of files
+      # number of files
+      files:
         selector: td:nth-child(4)
-      grabs: # number of downloads
+      # number of downloads
+      grabs:
         selector: td:nth-child(8)
         filters:
           - name: regexp
-            args: (\d+) # get the first number from the result
-      seeders: # number of seeders
+            # get the first number from the result
+            args: (\d+)
+      # number of seeders
+      seeders:
         selector: td:nth-child(9)
-      leechers: # number of leechers
+      # number of leechers
+      leechers:
         selector: td:nth-child(10)
       date: # publish date
         selector: td:nth-child(4) > span[title]
         attribute: title
         filters:
-          - name: append # append the timezone used by the tracker
+          # append the timezone used by the tracker
+          - name: append
             args: " +08:00"
           - name: dateparse 
             args: "2006-01-02 15:04:05 -07:00"
-      downloadvolumefactor: # Factor for the download volume.
-                            # In most cases it should be set to 1
-                            # If a torrent is set to freeleech set it to 0
-                            # If only 50% is counted set it to 0.5
+      # Factor for the download volume. In most cases it should be set to 1
+      # Set it to 0 if a torrent is set to freeleech, 0.5 if only 50% is counted, 0.75 if only 25% is counted.
+      downloadvolumefactor:
         case:
           img.pro_free: 0
           img.pro_neutral: 0
           img.pro_50pctdown: 0.5
-          "*": 1 # default to 1
-      uploadvolumefactor: # factor for the upload volume
-                          # in most cases it should be set to 1
-                          # if a torrent is set to neutral leech (upload is not counted)
-                          # set it to 0
-                          # if it's set to double upload set it to 2
+          # default to 1
+          "*": 1
+      # Factor for the upload volume, in most cases it should be set to 1
+      # Set it to 0 if a torrent is set to neutral leech (upload is not counted), 2 if it's set to double upload
+      uploadvolumefactor:
         case:
           img.pro_neutral: 0
           img.pro_2up: 2
-          "*": 1 # default to 1
-      minimumratio: # minimum ratio the torrent client must seed
+          # default to 1
+          "*": 1
+      # minimum ratio the torrent client must seed
+      minimumratio:
         text: 1.0
-      minimumseedtime: # minimum number of seconds the client must seed
-        text: 86400 # 1 day
-      description: # description (any other available/relevant information)
+      # minimum number of seconds the client must seed
+      minimumseedtime:
+        # 1 day
+        text: 86400
+      # description (any other available/relevant information)
+      description:
         selector: td:nth-child(2)
-        remove: a, img # remove a and img elements
+        # remove a and img elements
+        remove: a, img
 ```
 
 Each field starts with the HTML row as value.
 If the `text` keyword is specified the keys value is used. This can be used for fixed values (e.g. minimumratio and minimumseedtime).
-If no fixed text value is specified the presence of the selector keyword is checked. It it's specified it's applied to the row. This allows you to extract more specific details like the title or download link using CSS selectors. After that the selector specified in the `remove` keyword is applied. That way it's possible to remove unwanted elements (See the `description` example above). Any removed elements will be removed for good, they won't be available to following fields. Due to that you should put fields using the remove keyword at the end of the list. Now it's possible to set the value based on the existence of elements using the `case` keyword. If the corresponding selector matches the field value is set to the specified case value. Processing ends after the first case selector matches. This is commonly used for `downloadvolumefactor` and `uploadvolumefactor`. Finally the resulting value will be processed by the template engine and filter engine (see below).
+If no fixed text value is specified the presence of the selector keyword is checked. It it's specified it's applied to the row. This allows you to extract more specific details like the title or download link using CSS selectors. After that the selector specified in the `remove` keyword is applied. That way it's possible to remove unwanted elements (See the `description` example above). Any removed elements will be removed for good, they won't be available to following fields. Due to that you should put fields using the remove keyword at the end of the list. Now it's possible to set the value based on the existence of elements using the `case` keyword. If the corresponding selector matches the field value is set to the specified case value. Processing ends after the first case selector matches. This is commonly used for `downloadvolumefactor` and `uploadvolumefactor`. Finally the resulting value will be processed by the template engine and filter engine (see below).     
+
+#### Providing the category field with a default value
+In the event that you need to provide a default category due to the possibility that a site may not provide one consistently, you can use the `noappend` modifier, as shown in this example:
+```yaml
+      category:
+        text: "Other"
+      category|noappend:
+        # try category=
+        optional: true
+        selector: a.label[href*="category="]
+      category|noappend:
+        # try type=
+        optional: true
+        selector: a.label[href*="type="]
+```
 
 ## Download ## 
 
