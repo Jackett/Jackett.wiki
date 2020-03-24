@@ -4,6 +4,7 @@ Here is a list of common error messages that Jackett can generate when Indexers 
 [[401 Unauthorized, check your credentials.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#401-unauthorized-check-your-credentials]]    
 [[A task was canceled.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#a-task-was-canceled]]    
 [[An existing connection was forcibly closed by the remote host.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#an-existing-connection-was-forcibly-closed-by-the-remote-host]]    
+[[Authentication failed because the remote party has closed the transport stream.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#an-existing-connection-was-forcibly-closed-by-the-remote-host]]    
 [[Clearance failed after 30 attempt(s).|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#clearance-failed-after-30-attempts]]    
 [[Got redirected to another domain.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#got-redirected-to-another-domain]]    
 [[Login Failed: Got redirected.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#login-failed-no-form-found-on-url]]    
@@ -46,6 +47,7 @@ See  [[How to turn on Enhanced logging|https://github.com/Jackett/Jackett/wiki/T
 ***
 ## An existing connection was forcibly closed by the remote host.
 Also **No connection could be made because the target machine actively refused it**     
+Also **Authentication failed because the remote party has closed the transport stream**      
 
 This type of error is almost always a problem outside of Jackett's control.     
 Usually caused by one of the following:
