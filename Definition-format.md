@@ -15,8 +15,8 @@ In general using cardigann definitions is the preferred way of adding new indexe
 ## Header ##
 Each definition must start with a header like this:
 ```yaml
-  # [REQUIRED] Internal name of the indexer
-  # (all lower case, typically the display name without any special characters, same as filename)
+  # [REQUIRED] Internal name of the indexer, must match the *.yml filename
+  # (all lower case, typically the display name without any special characters)
   site: thepiratebay
   
   # [REQUIRED]  Display name (The full name of the tracker)
