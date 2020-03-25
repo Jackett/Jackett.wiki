@@ -37,7 +37,7 @@ Each definition must start with a header like this:
   type: public 
 
   # [REQUIRED] Website encoding used by the tracker
-  # usually you get this from the sites html <meta http-equiv="content-type" content="text/html; charset=utf-8"> tag.
+  # usually you get this from the sites html <meta charset=utf-8"> tag.
   encoding: UTF-8
 
   # [OPTIONAL] Can be true or false (default is false)
