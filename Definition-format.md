@@ -27,6 +27,7 @@ Each definition must start with a header like this:
 
   # [REQUIRED] Language code of the main language used on the tracker
   # See http://www.lingoes.net/en/translator/langcode.htm
+  # usually you load this with the value from the sites <html lang="en_US"> tag.
   language: en-us 
 
   # [REQUIRED] Indexer type:
@@ -36,6 +37,7 @@ Each definition must start with a header like this:
   type: public 
 
   # [REQUIRED] Website encoding used by the tracker
+  # usually you get this from the sites html <meta http-equiv="content-type" content="text/html; charset=utf-8"> tag.
   encoding: UTF-8
 
   # [OPTIONAL] Can be true or false (default is false)
@@ -283,14 +285,11 @@ Example of a complex search block explaining all available options:
         # can be true or false (default is false)
         # If you enable this make sure you specify a selector in the login/test section
         followredirect: false
-        categorymappings: ["!", 901, 902] # optional list of tracker categories
-                                          # If specified the path will be only used if at
-                                          # least one category from the list is included in
-                                          # the search categories list.
-                                          # A "!" as first entry negates the matching
-                                          # logic (include the path in any other than
-                                          # the specified categories is in the search
-                                          # categories list)
+        # optional list of tracker categories
+        # If specified the path will be only used if at least one category from the list is included in
+        # the search categories list. A "!" as first entry negates the matching logic (include the path 
+        # in any other than the specified categories is in the search categories list)
+        categorymappings: ["!", 901, 902]
         # [OPTIONAL] list of (extra) arguments which should be added for this path
         inputs:
           scene: 0 
@@ -299,11 +298,13 @@ Example of a complex search block explaining all available options:
         # Default is true
         inheritinputs: true
       - path: torrents.php
-        categorymappings: ["!", 901, 902] # don't use this path if we're only searching for porn
+        # don't use this path if we're only searching for porn
+        categorymappings: ["!", 901, 902]
         inputs:
           scene: 1
       - path: xxx.php
-        categorymappings: [901, 902] # only use it if we're searching for porn
+        # only use it if we're searching for porn
+        categorymappings: [901, 902]
     # list of HTTP arguments which are used by all paths
     inputs: 
       # Generate the category[] arguments list
