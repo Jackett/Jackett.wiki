@@ -68,7 +68,7 @@ Hence Cloudflare issues the ReCaptcha challenge to prove you are human.
 Jackett cannot currently solve this challenge.
 
 Until Cloudflare lift the blacklist, you could: 
-1. Assuming you are on the latest version of Jackett (access your Jackett Dashboard, scroll to the bottom for the version and compare it to the version at https://github.com/Jackett/Jackett/releases), then
+1. Assuming you are on the latest version of Jackett (access your Jackett Dashboard, scroll to the bottom for the version and compare it to the version [here](https://github.com/Jackett/Jackett/releases/latest) ), then
 - Use one of the alternate domains (edit the config from your dashboard, any alternate known links are listed there)
 - find a mirror site or proxy site (note this only works for true mirrors or faithful proxies, so do not be surprised if the indexer cannot use them as the HTML that these sites may be using may not be identical to the original)
 - use a proxy/vpn to get a different IP address that is not blacklisted (if you cannot find any servers on your current proxy/VPN that work then consider trying a different proxy/VPN) 
@@ -109,7 +109,7 @@ See  [[How to turn on Enhanced logging|https://github.com/Jackett/Jackett/wiki/T
 This usually occurs when you are using an out of date version of Jackett that cannot cope with a changed response from a Web site. 
 
 Often you can:
-- access your Jackett Dashboard, scroll to the bottom for the Jackett version and compare it to the version at https://github.com/Jackett/Jackett/releases
+- access your Jackett Dashboard, scroll to the bottom for the Jackett version and compare it to the version [here](https://github.com/Jackett/Jackett/releases/latest)
 - if you are out of date then upgrade
 - then delete your current Jackett indexer config from your active indexer page using the trashbin icon
 - and add a fresh version from the add-indexer page using the wrench icon
