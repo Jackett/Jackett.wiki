@@ -133,7 +133,11 @@ Access the site with your browser and check that:
 - that there are no outstanding alerts, notices or unread PM
 - if you have changed your password recently, make sure to logout of the Site. Some sites do not save the password until logout.
 
-If you cannot find issues with your account at the Web site, then provide an enhanced log in the ticket you have raised so that the Jackett team can investigate.    
+If you cannot find issues with your account at the Web site, then 
+- access your Jackett Dashboard, scroll to the bottom for the Jackett version and compare it to the version [here](https://github.com/Jackett/Jackett/releases/latest)
+- if you are out of date then upgrade
+
+If you still have this issue afterwards, then provide an enhanced log in the ticket you have raised so that the Jackett team can investigate.    
 See  [[How to turn on Enhanced logging|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#how-to-turn-on-enhanced-logging]]
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
