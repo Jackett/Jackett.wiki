@@ -7,6 +7,7 @@ Here is a list of common error messages that Jackett can generate when Indexers 
 [[Authentication failed because the remote party has closed the transport stream.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#an-existing-connection-was-forcibly-closed-by-the-remote-host]]    
 [[Clearance failed after 30 attempt(s).|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#clearance-failed-after-30-attempts]]    
 [[Got redirected to another domain.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#got-redirected-to-another-domain]]    
+[[Input string was not in a correct format.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#input-string-was-not-in-a-correct-format]]    
 [[Login Failed: Got redirected.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#login-failed-no-form-found-on-url]]    
 [[Login failed: No form found on url.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#login-failed-no-form-found-on-url]]    
 [[No connection could be made because the target machine actively refused it.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#an-existing-connection-was-forcibly-closed-by-the-remote-host]]    
@@ -67,7 +68,7 @@ Hence Cloudflare issues the ReCaptcha challenge to prove you are human.
 Jackett cannot currently solve this challenge.
 
 Until Cloudflare lift the blacklist, you could: 
-1. Assuming you are on the latest version of Jackett (access your Jackett Dashboard, scroll to the bottom for the version and compare it to the version at https://github.com/Jackett/Jackett/releases/tag/v0.14.287), then
+1. Assuming you are on the latest version of Jackett (access your Jackett Dashboard, scroll to the bottom for the version and compare it to the version at https://github.com/Jackett/Jackett/releases), then
 - Use one of the alternate domains (edit the config from your dashboard, any alternate known links are listed there)
 - find a mirror site or proxy site (note this only works for true mirrors or faithful proxies, so do not be surprised if the indexer cannot use them as the HTML that these sites may be using may not be identical to the original)
 - use a proxy/vpn to get a different IP address that is not blacklisted (if you cannot find any servers on your current proxy/VPN that work then consider trying a different proxy/VPN) 
@@ -100,6 +101,21 @@ It will usually save the second time.
 
 If you cannot change the SiteLink, then this usually means that the Indexer is set up to auto-change the address you want to use back to the current broken one.     
 In that case then provide an enhanced log in the ticket you have raised so that the Jackett team can investigate.    
+See  [[How to turn on Enhanced logging|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#how-to-turn-on-enhanced-logging]]
+
+[[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
+***
+## Input string was not in a correct format.
+This usually occurs when you are using an out of date version of Jackett that cannot cope with a changed response from a Web site. 
+
+Often you can:
+- access your Jackett Dashboard, scroll to the bottom for the Jackett version and compare it to the version at https://github.com/Jackett/Jackett/releases
+- if you are out of date then upgrade
+- then delete your current Jackett indexer config from your active indexer page using the trashbin icon
+- and add a fresh version from the add-indexer page using the wrench icon
+- and fill in any config required inputs and click OKAY.
+
+If you still have this issue afterwards, then provide an enhanced log in the ticket you have raised so that the Jackett team can investigate.    
 See  [[How to turn on Enhanced logging|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#how-to-turn-on-enhanced-logging]]
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
