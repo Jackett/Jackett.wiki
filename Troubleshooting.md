@@ -23,7 +23,7 @@ Use your browser to logon to the Web site directly and check:
 - that you have not been suspended
 - that you have a good ratio.    
 
-If you cannot find issues with your account at the Web site, then provide an enhanced log in the ticket you have raised so that the Jackett team can investigate.    
+If you cannot find issues with your account at the Web site, then the next thing to do is to enable enhanced logging and drag/drop that file in the ticket you have raised so that the Jackett team can investigate.    
 See  [[How to turn on Enhanced logging|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#how-to-turn-on-enhanced-logging]]
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
@@ -56,7 +56,7 @@ Usually caused by one of the following:
 - One of the following: Firewall, anti-malware, Ad-blocker, Accountability app. Review your security app and add the required rule to allow Jackett access to the WAN, or port or site address, whichever is relevant.
 - The site is broken, their server is terminating the connection due to some internal error. Use a Browser on the same machine that is running Jackett, access the Site using the same address as the Indexer's config **SiteLink** and confirm that this is the case. There is nothing you can do about this but wait for the provider to fix.
 
-In the rare event none of the above applies, then provide an enhanced log in the ticket you have raised so that the Jackett team can investigate.    
+In the rare event none of the above applies, then the next thing to do is to enable enhanced logging and drag/drop that file in the ticket you have raised so that the Jackett team can investigate.    
 See  [[How to turn on Enhanced logging|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#how-to-turn-on-enhanced-logging]]
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
@@ -103,7 +103,7 @@ If you cannot change the SiteLink, then this usually means that the Indexer is s
 - access your Jackett Dashboard, scroll to the bottom for the Jackett version and compare it to the version [here](https://github.com/Jackett/Jackett/releases/latest)
 - if you are out of date then upgrade
   
-If you still have this issue afterwards, then provide an enhanced log in the ticket you have raised so that the Jackett team can investigate.    
+If you still have this issue afterwards, then the next thing to do is to enable enhanced logging and drag/drop that file in the ticket you have raised so that the Jackett team can investigate.    
 See  [[How to turn on Enhanced logging|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#how-to-turn-on-enhanced-logging]]
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
@@ -118,7 +118,7 @@ Often you can:
 - and add a fresh version from the add-indexer page using the wrench icon
 - and fill in any config required inputs and click OKAY.
 
-If you still have this issue afterwards, then provide an enhanced log in the ticket you have raised so that the Jackett team can investigate.    
+If you still have this issue afterwards, then the next thing to do is to enable enhanced logging and drag/drop that file in the ticket you have raised so that the Jackett team can investigate.    
 See  [[How to turn on Enhanced logging|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#how-to-turn-on-enhanced-logging]]
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
@@ -137,7 +137,7 @@ If you cannot find issues with your account at the Web site, then
 - access your Jackett Dashboard, scroll to the bottom for the Jackett version and compare it to the version [here](https://github.com/Jackett/Jackett/releases/latest)
 - if you are out of date then upgrade
 
-If you still have this issue afterwards, then provide an enhanced log in the ticket you have raised so that the Jackett team can investigate.    
+If you still have this issue afterwards, then the next thing to do is to enable enhanced logging and drag/drop that file in the ticket you have raised so that the Jackett team can investigate.    
 See  [[How to turn on Enhanced logging|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#how-to-turn-on-enhanced-logging]]
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
