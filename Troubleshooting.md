@@ -31,7 +31,7 @@ See  [[How to turn on Enhanced logging|https://github.com/Jackett/Jackett/wiki/T
 ## A task was canceled.
 Also **The operation was canceled.**     
 
-Cancelled tasks errors happen when Jackett waits for a response from a http GET and gives up waiting after there is no reply within the default time limit.     
+Cancelled tasks errors happen when Jackett gives up waiting for a response from a http GET when there is no reply within the default time limit.     
 Unfortunately, these are tricky to diagnose.     
 Possible reasons:
 - The Web Site is not responding, or is going too slow (perhaps due to a current DDoS attack) and it is taking too long to respond within the default allocated wait time (Use you browser to access the site and time how long it takes to do a torrent search. If it exceeds 30 seconds then Jackett will most likely not be able to use the site).
