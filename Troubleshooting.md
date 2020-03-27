@@ -23,7 +23,7 @@ Use your browser to logon to the Web site directly and check:
 - that you have not been suspended
 - that you have a good ratio.    
 
-If you cannot find issues with your account at the Web site, then the next thing to do is to enable enhanced logging and drag/drop that file in the ticket you have raised so that the Jackett team can investigate.    
+If you cannot find issues with your account at the Web site, then the next thing to do is to provide an **enhanced** log so that the Jackett team can investigate.    
 See [[How to provide a Jackett Enhanced log for a ticket|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#how-to-provide-a-jackett-enhanced-log-for-a-ticket]]
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
@@ -41,7 +41,7 @@ Possible reasons:
 - The Docker version of Jackett is unable to access your Network (sometimes fetching the latest docker image will resolve this issue).
 - Plenty more reasons tbp
 
-If all the above does not apply to you, then the next thing to do is to enable enhanced logging and drag/drop that file in the ticket you have raised so that the Jackett team can investigate.    
+If all the above does not apply to you, then the next thing to do is to provide an **enhanced** log so that the Jackett team can investigate.    
 See [[How to provide a Jackett Enhanced log for a ticket|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#how-to-provide-a-jackett-enhanced-log-for-a-ticket]]
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
@@ -56,7 +56,7 @@ Usually caused by one of the following:
 - One of the following: Firewall, anti-malware, Ad-blocker, Accountability app. Review your security app and add the required rule to allow Jackett access to the WAN, or port or site address, whichever is relevant.
 - The site is broken, their server is terminating the connection due to some internal error. Use a Browser on the same machine that is running Jackett, access the Site using the same address as the Indexer's config **SiteLink** and confirm that this is the case. There is nothing you can do about this but wait for the provider to fix.
 
-In the rare event none of the above applies, then the next thing to do is to enable enhanced logging and drag/drop that file in the ticket you have raised so that the Jackett team can investigate.    
+In the rare event none of the above applies, then the next thing to do is to provide an **enhanced** log so that the Jackett team can investigate.    
 See [[How to provide a Jackett Enhanced log for a ticket|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#how-to-provide-a-jackett-enhanced-log-for-a-ticket]]
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
@@ -88,14 +88,14 @@ This is caused by the Web Site changing their address, due to any number or reas
 - your guess is as good as mine
 
 Often you can:
-- edit the Jackett Indexer Config from your Dashboard
+- edit the Jackett Indexer Config from your Dashboard using the **wrench** icon
 - change the **SiteLink** to the new address
-- click OKAY
+- click **OKAY**
 
 If you get an error after clicking OKAY the first time, you can:
-- click CLOSE
+- click **CLOSE**
 - edit again
-- and click OKAY
+- and click **OKAY**
 
 It will usually save the second time.
 
@@ -103,7 +103,7 @@ If you cannot change the SiteLink, then this usually means that the Indexer is s
 - access your Jackett Dashboard, scroll to the bottom for the Jackett version and compare it to the version [here](https://github.com/Jackett/Jackett/releases/latest)
 - if you are out of date then upgrade
   
-If you still have this issue afterwards, then the next thing to do is to enable enhanced logging and drag/drop that file in the ticket you have raised so that the Jackett team can investigate.    
+If you still have this issue afterwards, then the next thing to do is to provide an **enhanced** log so that the Jackett team can investigate.    
 See [[How to provide a Jackett Enhanced log for a ticket|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#how-to-provide-a-jackett-enhanced-log-for-a-ticket]]
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
@@ -114,11 +114,11 @@ This usually occurs when you are using an out of date version of Jackett that ca
 Often you can:
 - access your Jackett Dashboard, scroll to the bottom for the Jackett version and compare it to the version [here](https://github.com/Jackett/Jackett/releases/latest)
 - if you are out of date then upgrade
-- then delete your current Jackett indexer config from your active indexer page using the trashbin icon
+- then delete your current Jackett indexer config from your active indexer page using the **trashbin** icon
 - and add a fresh version from the add-indexer page using the wrench icon
 - and fill in any config required inputs and click OKAY.
 
-If you still have this issue afterwards, then the next thing to do is to enable enhanced logging and drag/drop that file in the ticket you have raised so that the Jackett team can investigate.    
+If you still have this issue afterwards, then the next thing to do is to provide an **enhanced** log so that the Jackett team can investigate.    
 See [[How to provide a Jackett Enhanced log for a ticket|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#how-to-provide-a-jackett-enhanced-log-for-a-ticket]]
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
@@ -138,7 +138,7 @@ If you cannot find issues with your account at the Web site, then
 - access your Jackett Dashboard, scroll to the bottom for the Jackett version and compare it to the version [here](https://github.com/Jackett/Jackett/releases/latest)
 - if you are out of date then upgrade
 
-If you still have this issue afterwards, then the next thing to do is to enable enhanced logging and drag/drop that file in the ticket you have raised so that the Jackett team can investigate.    
+If you still have this issue afterwards, then the next thing to do is to provide an **enhanced** log so that the Jackett team can investigate.    
 See [[How to provide a Jackett Enhanced log for a ticket|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#how-to-provide-a-jackett-enhanced-log-for-a-ticket]]
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
