@@ -99,8 +99,11 @@ If you get an error after clicking OKAY the first time, you can:
 
 It will usually save the second time.
 
-If you cannot change the SiteLink, then this usually means that the Indexer is set up to auto-change the address you want to use back to the current broken one.     
-In that case then provide an enhanced log in the ticket you have raised so that the Jackett team can investigate.    
+If you cannot change the SiteLink, then this usually means that the Indexer is set up to auto-change the address you want to use back to the current broken one.   
+- access your Jackett Dashboard, scroll to the bottom for the Jackett version and compare it to the version [here](https://github.com/Jackett/Jackett/releases/latest)
+- if you are out of date then upgrade
+  
+If you still have this issue afterwards, then provide an enhanced log in the ticket you have raised so that the Jackett team can investigate.    
 See  [[How to turn on Enhanced logging|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#how-to-turn-on-enhanced-logging]]
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
