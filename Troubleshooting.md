@@ -24,7 +24,7 @@ Use your browser to logon to the Web site directly and check:
 - that you have a good ratio.    
 
 If you cannot find issues with your account at the Web site, then the next thing to do is to enable enhanced logging and drag/drop that file in the ticket you have raised so that the Jackett team can investigate.    
-See  [[How to turn on Enhanced logging|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#how-to-turn-on-enhanced-logging]]
+See [[How to provide a Jackett Enhanced log for a ticket|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#how-to-provide-a-jackett-enhanced-log-for-a-ticket]]
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
@@ -42,7 +42,7 @@ Possible reasons:
 - Plenty more reasons tbp
 
 If all the above does not apply to you, then the next thing to do is to enable enhanced logging and drag/drop that file in the ticket you have raised so that the Jackett team can investigate.    
-See  [[How to turn on Enhanced logging|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#how-to-turn-on-enhanced-logging]]
+See [[How to provide a Jackett Enhanced log for a ticket|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#how-to-provide-a-jackett-enhanced-log-for-a-ticket]]
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
@@ -57,7 +57,7 @@ Usually caused by one of the following:
 - The site is broken, their server is terminating the connection due to some internal error. Use a Browser on the same machine that is running Jackett, access the Site using the same address as the Indexer's config **SiteLink** and confirm that this is the case. There is nothing you can do about this but wait for the provider to fix.
 
 In the rare event none of the above applies, then the next thing to do is to enable enhanced logging and drag/drop that file in the ticket you have raised so that the Jackett team can investigate.    
-See  [[How to turn on Enhanced logging|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#how-to-turn-on-enhanced-logging]]
+See [[How to provide a Jackett Enhanced log for a ticket|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#how-to-provide-a-jackett-enhanced-log-for-a-ticket]]
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
@@ -74,7 +74,7 @@ Until Cloudflare lift the blacklist, you could:
 - use a proxy/vpn to get a different IP address that is not blacklisted (if you cannot find any servers on your current proxy/VPN that work then consider trying a different proxy/VPN) 
 - wait for the blacklist to be revoked (blacklists do not normally last for ever, usually they are lifted within a fortnight or a month at most)
 - use your browser to access the site instead
-2. If you are not on the latest version of Jackett then upgrade
+2. If you are not on the latest version of Jackett then upgrade to see if additional alternate domains are available.
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
@@ -104,7 +104,7 @@ If you cannot change the SiteLink, then this usually means that the Indexer is s
 - if you are out of date then upgrade
   
 If you still have this issue afterwards, then the next thing to do is to enable enhanced logging and drag/drop that file in the ticket you have raised so that the Jackett team can investigate.    
-See  [[How to turn on Enhanced logging|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#how-to-turn-on-enhanced-logging]]
+See [[How to provide a Jackett Enhanced log for a ticket|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#how-to-provide-a-jackett-enhanced-log-for-a-ticket]]
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
@@ -119,7 +119,7 @@ Often you can:
 - and fill in any config required inputs and click OKAY.
 
 If you still have this issue afterwards, then the next thing to do is to enable enhanced logging and drag/drop that file in the ticket you have raised so that the Jackett team can investigate.    
-See  [[How to turn on Enhanced logging|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#how-to-turn-on-enhanced-logging]]
+See [[How to provide a Jackett Enhanced log for a ticket|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#how-to-provide-a-jackett-enhanced-log-for-a-ticket]]
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
@@ -131,14 +131,15 @@ Access the site with your browser and check that:
 - your credentials are correct (proven if you were able to login to the site)
 - that you have a good ratio
 - that there are no outstanding alerts, notices or unread PM
-- if you have changed your password recently, make sure to logout of the Site. Some sites do not save the password until logout.
+- if you have changed your password recently, make sure to logout of the Site. Some sites do not save the password until 
+you logout.
 
 If you cannot find issues with your account at the Web site, then 
 - access your Jackett Dashboard, scroll to the bottom for the Jackett version and compare it to the version [here](https://github.com/Jackett/Jackett/releases/latest)
 - if you are out of date then upgrade
 
 If you still have this issue afterwards, then the next thing to do is to enable enhanced logging and drag/drop that file in the ticket you have raised so that the Jackett team can investigate.    
-See  [[How to turn on Enhanced logging|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#how-to-turn-on-enhanced-logging]]
+See [[How to provide a Jackett Enhanced log for a ticket|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#how-to-provide-a-jackett-enhanced-log-for-a-ticket]]
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
@@ -209,7 +210,8 @@ Notes:
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
 ## How to turn on Enhanced logging
-     
+Also
+## How to provide a Jackett Enhanced log for a ticket     
 1. scroll down to the bottom of the Jackett Dashboard and *tick* the *enhanced Logging* checkbox
 2. scroll up a bit and *click* on the *apply server settings* button
 3. repeat the test
