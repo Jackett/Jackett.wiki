@@ -24,6 +24,13 @@ Use your browser to logon to the Web site directly and check:
 - that you have not been suspended
 - that you have a good ratio.    
 
+Then 
+- access your Jackett dashboard and
+- use the trashbin icon to delete the indexer config and
+- add a fresh one from the add-indexer page and
+- enter your credentials again (even if they appear pre-filled) and
+- save by clicking OKAY
+
 If you cannot find issues with your account at the Web site, then the next thing to do is to provide an **enhanced** log so that the Jackett team can investigate.    
 See [[How to provide a Jackett Enhanced log for a ticket|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#how-to-provide-a-jackett-enhanced-log-for-a-ticket]]
 
