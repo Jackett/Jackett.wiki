@@ -2,6 +2,7 @@ Here is a list of common error messages that Jackett can generate when Indexers 
 
 # Index
 [[401 Unauthorized, check your credentials.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#401-unauthorized-check-your-credentials]]    
+[[A connection attempt failed|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#a-task-was-canceled]]    
 [[A task was canceled.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#a-task-was-canceled]]    
 [[An existing connection was forcibly closed by the remote host.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#an-existing-connection-was-forcibly-closed-by-the-remote-host]]    
 [[Authentication failed because the remote party has closed the transport stream.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#an-existing-connection-was-forcibly-closed-by-the-remote-host]]    
@@ -38,6 +39,7 @@ See [[How to provide a Jackett Enhanced log for a ticket|https://github.com/Jack
 ***
 ## A task was canceled.
 Also **The operation was canceled.**     
+Also **A connection attempt failed**     
 
 Cancelled tasks errors happen when Jackett gives up waiting for a response from a http GET when there is no reply within the default time limit.     
 Unfortunately, these are tricky to diagnose.     
@@ -47,6 +49,7 @@ Possible reasons:
 - The site is being blocked by an ISP provider. Use a Browser on the same machine that is running Jackett, access the Site using the same address as the Indexer's config **SiteLink** and confirm that this is the case. A possible solution you can try is to stop using the DNS provided by your ISP and switch to one of the public ones from Google (8.8.8.8 and 8.8.4.4) or Cloudflare (1.1.1.1 and 1.0.0.1). An alternate approach is to use a VPN or proxy.     
 - Your computer's firewall or Anti-Malware software or Router is blocking Jacket from accessing the WAN or the Port (access your security app, check the logs and add the required exception rule to allow access).
 - The Docker version of Jackett is unable to access your Network (sometimes fetching the latest docker image will resolve this issue).
+- The web site is filtering out non-local IP addresses. Some site such a Zelka for example, block non-Bulgarian IP addresses. Use a VPN where you can specify a server using an IP will pass the Web sites filter.
 - Plenty more reasons tbp
 
 If all the above does not apply to you, then the next thing to do is to provide an **enhanced** log so that the Jackett team can investigate.    
