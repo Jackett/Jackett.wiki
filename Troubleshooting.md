@@ -31,7 +31,7 @@ Then
 - enter your credentials again (even if they appear pre-filled) and
 - save by clicking OKAY
 
-If you cannot find issues with your account at the Web site, then the next thing to do is to provide an **enhanced** log so that the Jackett team can investigate.    
+If you cannot find issues with your account at the Web site, and creating a new config did not work, then the next thing to do is to provide an **enhanced** log so that the Jackett team can investigate.    
 See [[How to provide a Jackett Enhanced log for a ticket|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#how-to-provide-a-jackett-enhanced-log-for-a-ticket]]
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
