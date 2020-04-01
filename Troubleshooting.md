@@ -14,6 +14,7 @@ Here is a list of common error messages that Jackett can generate when Indexers 
 [[No connection could be made because the target machine actively refused it.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#an-existing-connection-was-forcibly-closed-by-the-remote-host]]    
 [[Object reference not set to an instance of an object: Parse error.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#object-reference-not-set-to-an-instance-of-an-object-parse-error]]   
 [[Relogin failed: Parse error.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#relogin-failed-parse-error]]   
+[[Request to url failed (Error Forbidden) - The page is protected by an Cloudflare reCaptcha.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#clearance-failed-after-30-attempts]]    
 [[Request to url failed (Error 522) - The tracker seems to be down.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#request-to-url-failed-error-522---the-tracker-seems-to-be-down]]   
 [[Resource temporarily unavailable.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#resource-temporarily-unavailable]]   
 [[The operation was canceled.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#a-task-was-canceled]]    
@@ -73,6 +74,8 @@ See [[How to provide a Jackett Enhanced log for a ticket|https://github.com/Jack
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
 ## Clearance failed after 30 attempt(s).
+Also **Request to url failed (Error Forbidden) - The page is protected by an Cloudflare reCaptcha.**     
+
 The Web site that the Indexer is trying to access is using Cloudflare as its server provider.     
 Cloudflare is currently filtering out DDoS robots and has determined that your IP address falls within a block of IP addresses that have been blacklisted for having recently generated an attack on this site.    
 Hence Cloudflare issues the ReCaptcha challenge to prove you are human.     
