@@ -139,7 +139,10 @@ See [[How to provide a Jackett Enhanced log for a ticket|https://github.com/Jack
 Also **Login Failed, got redirected.**     
 
 This is usually caused by the Web Site preventing access to the torrent browser page.    
-Access the site with your browser and check that:    
+
+If the indexer is using the **Cookie** method to access the Web Site, then the **Login Failed, got redirected.** error usually means that the Site has expired the Session Cookie, and you need to fetch a fresh one and save it anew.    
+
+For all other cases, access the Web Site with your browser and check that:    
 - your credentials are correct (proven if you were able to login to the site)
 - that you have a good ratio
 - that there are no outstanding alerts, notices or unread PM
