@@ -39,8 +39,10 @@ See [[How to provide a Jackett Enhanced log for a ticket|https://github.com/Jack
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
 ## A task was canceled.
-Also **The operation was canceled.**     
-Also **A connection attempt failed**     
+**Also**
+## The operation was canceled.
+**Also**
+## A connection attempt failed.
 
 Cancelled tasks errors happen when Jackett gives up waiting for a response from a http GET when there is no reply within the default time limit.     
 Unfortunately, these are tricky to diagnose.     
@@ -59,8 +61,10 @@ See [[How to provide a Jackett Enhanced log for a ticket|https://github.com/Jack
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
 ## An existing connection was forcibly closed by the remote host.
-Also **No connection could be made because the target machine actively refused it**     
-Also **Authentication failed because the remote party has closed the transport stream**      
+**Also**
+## No connection could be made because the target machine actively refused it
+**Also**
+## Authentication failed because the remote party has closed the transport stream
 
 This type of error is almost always a problem outside of Jackett's control.     
 Usually caused by one of the following:
@@ -74,7 +78,8 @@ See [[How to provide a Jackett Enhanced log for a ticket|https://github.com/Jack
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
 ## Clearance failed after 30 attempt(s).
-Also **Request to url failed (Error Forbidden) - The page is protected by an Cloudflare reCaptcha.**     
+**Also**
+## Request to url failed (Error Forbidden) - The page is protected by an Cloudflare reCaptcha.
 
 The Web site that the Indexer is trying to access is using Cloudflare as its server provider.     
 Cloudflare is currently filtering out DDoS robots and has determined that your IP address falls within a block of IP addresses that have been blacklisted for having recently generated an attack on this site.    
@@ -138,7 +143,8 @@ See [[How to provide a Jackett Enhanced log for a ticket|https://github.com/Jack
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
 ## Login failed: No form found on url.
-Also **Login Failed, got redirected.**     
+**Also**
+## Login Failed, got redirected.
 
 This is usually caused by the Web Site preventing access to the torrent browser page.    
 
