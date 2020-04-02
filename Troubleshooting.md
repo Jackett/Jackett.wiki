@@ -4,9 +4,13 @@ Here is a list of common error messages that Jackett can generate when Indexers 
 [[401 Unauthorized, check your credentials.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#401-unauthorized-check-your-credentials]]    
 [[A connection attempt failed|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#a-task-was-canceled]]    
 [[A task was canceled.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#a-task-was-canceled]]    
+[[An error occurred while sending the request: Error: TrustFailure (Ssl error:<number>:SSL routines:OPENSSL_internal:CERTIFICATE_VERIFY_FAILED)|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#an-error-occurred-while-sending-the-request-error-trustfailure-ssl-errorssl-routinesopenssl_internalcertificate_verify_failed]]    
 [[An existing connection was forcibly closed by the remote host.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#an-existing-connection-was-forcibly-closed-by-the-remote-host]]    
 [[Authentication failed because the remote party has closed the transport stream.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#an-existing-connection-was-forcibly-closed-by-the-remote-host]]    
 [[Clearance failed after 30 attempt(s).|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#clearance-failed-after-30-attempts]]    
+[[Connection reset by peer: The SSL connection could not be established.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#connection-reset-by-peer-the-ssl-connection-could-not-be-established]]    
+[[Exception (<indexer>): Ssl error:<number>:SSL routines:OPENSSL_internal:CERTIFICATE_VERIFY_FAILED|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#exception--ssl-errorssl-routinesopenssl_internalcertificate_verify_failed]]    
+[[Exception (<indexer>): Ssl error:<number>:SSL routines:OPENSSL_internal:WRONG_VERSION_NUMBER|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#exception--ssl-errorssl-routinesopenssl_internalwrong_version_number]]    
 [[Got redirected to another domain.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#got-redirected-to-another-domain]]    
 [[Input string was not in a correct format.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#input-string-was-not-in-a-correct-format]]    
 [[Login Failed: Got redirected.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#login-failed-no-form-found-on-url]]    
@@ -19,6 +23,7 @@ Here is a list of common error messages that Jackett can generate when Indexers 
 [[Resource temporarily unavailable.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#resource-temporarily-unavailable]]   
 [[The operation was canceled.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#a-task-was-canceled]]    
 [[Your cookie did not work.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#your-cookie-did-not-work]]   
+[[Your cookie did not work: The SSL connection could not be established.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#your-cookie-did-not-work-the-ssl-connection-could-not-be-established]]    
 ***
 ## 401 Unauthorized, check your credentials.
 Use your browser to logon to the Web site directly and check:
@@ -214,6 +219,38 @@ Almost always its a DNS issue.
 Most times the issue resolves itself, especially after a docker upgrade to the next release.      
 For when it does not go away, then usually following [Fix Docker's networking DNS config](https://development.robinwinslow.uk/2016/06/23/fix-docker-networking-dns/) helps to resolve.    
 Usually adding a Secondary DNS helps.     
+
+[[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
+***
+## An error occurred while sending the request: Error: TrustFailure (Ssl error:<number>:SSL routines:OPENSSL_internal:CERTIFICATE_VERIFY_FAILED)
+**Also**
+## Connection reset by peer: The SSL connection could not be established.
+**Also**
+## Exception (<indexer>): Ssl error:<number>:SSL routines:OPENSSL_internal:CERTIFICATE_VERIFY_FAILED
+**Also**
+## Exception (<indexer>): Ssl error:<number>:SSL routines:OPENSSL_internal:WRONG_VERSION_NUMBER
+**Also**
+## Your cookie did not work: The SSL connection could not be established.
+These errors occur mostly with users of the **Mono** dependent version of Jackett.     
+More rarely are users of certain VPN/proxy providers. For VPN/proxy users the solution is usually to switch to another provider.     
+
+For Mono users, we recommend that if at all possible, you consider upgrading to one of the Jackett **.Net Core** versions.     
+For Linux check [supported OS](https://github.com/dotnet/core/blob/master/release-notes/3.1/3.1-supported-os.md#linux)     
+Then see the installation instructions for [amdx64](https://github.com/Jackett/Jackett#install-on-linux-amdx64),
+[armv7](https://github.com/Jackett/Jackett#install-on-linux-armv7-or-above) and [macos](https://github.com/Jackett/Jackett#installation-on-macos)
+An alternate option for Linux is the use of a docker Jackett container, from the [Jackett site at LinuxServer.io](https://hub.docker.com/r/linuxserver/jackett/)
+
+In the event you are stuck with Mono, then the following may be useful:
+- update your Mono to the [latest version](http://www.mono-project.com/download/#download-lin)
+- sometimes updating Mono from the _mono-devel_ to the **mono-complete** package works.
+- update your certificate store
+   - On Linux (as user root): `wget -O - https://curl.haxx.se/ca/cacert.pem | cert-sync /dev/stdin`
+   - On macOS: `curl -sS https://curl.haxx.se/ca/cacert.pem | cert-sync --user /dev/stdin`
+   - On QNAP refer to #2111
+
+and reboot after the imports are completed.       
+If you still have this issue afterwards, then the next thing to do is to provide an enhanced log so that the Jackett team can investigate.     
+See [How to provide a Jackett Enhanced log for a ticket](https://github.com/Jackett/Jackett/wiki/Troubleshooting/#how-to-provide-a-jackett-enhanced-log-for-a-ticket)
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
