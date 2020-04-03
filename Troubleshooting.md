@@ -153,7 +153,7 @@ See [[How to provide a Jackett Enhanced log for a ticket|https://github.com/Jack
 
 This is usually caused by the Web Site preventing access to the torrent browser page.    
 
-If the indexer is using the **Cookie** method to access the Web Site, then the **Login Failed, got redirected.** error usually means that the Site has expired the Session Cookie, and you need to fetch a fresh one and save it anew.    
+If the indexer is using the **Cookie** method to access the Web Site (this is where you get the cookie box instead of username and password boxes in the config when you use the wrench icon to edit the indexer from the dashboard), then the **Login Failed, got redirected** error usually means that the Site has expired the Session Cookie, and you need to fetch a fresh one and save it anew.    
 
 For all other cases, access the Web Site with your browser and check that:    
 - The Web Site is online (if it is not presenting a login page or a home page then there is your problem).
@@ -162,8 +162,11 @@ For all other cases, access the Web Site with your browser and check that:
 - That there are no outstanding alerts, notices or unread PM (some site prevent access to the torrent search page until you have cleared these events)
 - If you have changed your password recently, make sure to logout of the Site. (Some sites do not save the password until 
 you logout).
-
+     
 If you cannot find issues with your account at the Web site, then 
+- Access your Jackett dashboard, use the trashbin icon to remove your indexer config, add a fresh one from the add-indexer page, and reenter any credentials (even if they appear pre-filled) and click OKAY.
+
+If that does not get it working, then
 - access your Jackett Dashboard, scroll to the bottom for the Jackett version and compare it to the version [here](https://github.com/Jackett/Jackett/releases/latest)
 - if you are out of date then upgrade
 
