@@ -93,6 +93,7 @@ Jackett cannot currently solve this challenge.
 
 Until Cloudflare lift the blacklist, you could: 
 1. Assuming you are on the latest version of Jackett (access your Jackett Dashboard, scroll to the bottom for the version and compare it to the version [here](https://github.com/Jackett/Jackett/releases/latest) ), then
+- Refresh your cookie if your indexer requires one (edit the config from your dashboard, and if it requires a cookie then follow the instructions to fetch your new cookie)
 - Use one of the alternate domains (edit the config from your dashboard, any alternate known links are listed there)
 - find a mirror site or proxy site (note this only works for true mirrors or faithful proxies, so do not be surprised if the indexer cannot use them as the HTML that these sites may be using may not be identical to the original)
 - use a proxy/vpn to get a different IP address that is not blacklisted (if you cannot find any servers on your current proxy/VPN that work then consider trying a different proxy/VPN, but note that some Web Site have this protection enabled for all IP addresses, MejorTorrent is one such site) 
