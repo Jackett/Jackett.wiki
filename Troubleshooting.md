@@ -143,6 +143,7 @@ Often you can:
 - and add a fresh version from the add-indexer page using the wrench icon
 - and fill in any config required inputs and click OKAY.
 
+If you still have this issue then see if the indexer has nay alternate SiteLinks and double check that they too are returning the same error, and     
 If you still have this issue afterwards, then the next thing to do is to provide an **enhanced** log so that the Jackett team can investigate.    
 See [[How to provide a Jackett Enhanced log for a ticket|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#how-to-provide-a-jackett-enhanced-log-for-a-ticket]]
 
