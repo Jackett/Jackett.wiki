@@ -141,7 +141,7 @@ Often you can:
 - if you are out of date then upgrade
 - then delete your current Jackett indexer config from your active indexer page using the **trashbin** icon
 - and add a fresh version from the add-indexer page using the wrench icon
-- and fill in any config required inputs and click OKAY.
+- and fill in any required inputs in the config (even if they appear pre-filled, replace then with fresh valid data) and click OKAY.
 
 If you still have this issue then see if the indexer has nay alternate SiteLinks and double check that they too are returning the same error, and     
 If you still have this issue afterwards, then the next thing to do is to provide an **enhanced** log so that the Jackett team can investigate.    
