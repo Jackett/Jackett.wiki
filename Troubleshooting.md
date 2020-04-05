@@ -134,7 +134,7 @@ See [[How to provide a Jackett Enhanced log for a ticket|https://github.com/Jack
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
 ## Input string was not in a correct format.
-This usually occurs when you are using an out of date version of Jackett that cannot cope with a changed response from a Web site. 
+This usually occurs when you are using an out of date version of Jackett whose indexers cannot cope with a changed response from a Web site. 
 
 Often you can:
 - access your Jackett Dashboard, scroll to the bottom for the Jackett version and compare it to the version [here](https://github.com/Jackett/Jackett/releases/latest)
@@ -142,10 +142,10 @@ Often you can:
 - then delete your current Jackett indexer config from your active indexer page using the **trashbin** icon
 - and add a fresh version from the add-indexer page using the wrench icon
 - and fill in any required inputs in the config (even if they appear pre-filled, replace then with fresh valid data) and click OKAY.
-- In addition (except for Docker users which update via another method), check that the **Disable Auto-Update** option near the bottom of your Dashboard is **not** ticked, to allow Jackett to fetch updates automatically. If checked, then un-tick the box and click the **Apply Server Settings** button above and implement the option changes.
+- In addition (except for Docker users which update via another method), check that the **Disable Auto-Update** option near the bottom of your Dashboard is **not** ticked, to allow Jackett to fetch updates automatically. If checked, then un-tick the box and click the **Apply Server Settings** button above to implement the option change.
 
-If you still have this issue then see if the indexer has nay alternate SiteLinks and double check that they too are returning the same error, and     
-If you still have this issue afterwards, then the next thing to do is to provide an **enhanced** log so that the Jackett team can investigate.    
+If afterwards you still have this issue, then see if the indexer has any alternate SiteLinks and double check that they too are returning the same error, and     
+If you still have this issue, then the next thing to do is to provide an **enhanced** log so that the Jackett team can investigate.    
 See [[How to provide a Jackett Enhanced log for a ticket|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#how-to-provide-a-jackett-enhanced-log-for-a-ticket]]
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
