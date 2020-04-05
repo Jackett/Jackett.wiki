@@ -142,6 +142,7 @@ Often you can:
 - then delete your current Jackett indexer config from your active indexer page using the **trashbin** icon
 - and add a fresh version from the add-indexer page using the wrench icon
 - and fill in any required inputs in the config (even if they appear pre-filled, replace then with fresh valid data) and click OKAY.
+- In addition (except for Docker users which update via another method), check that the **Disable Auto-Update** option near the bottom of your Dashboard is **not** ticked, to allow Jackett to fetch updates automatically. If checked, then un-tick the box and click the **Apply Server Settings** button above and implement the option changes.
 
 If you still have this issue then see if the indexer has nay alternate SiteLinks and double check that they too are returning the same error, and     
 If you still have this issue afterwards, then the next thing to do is to provide an **enhanced** log so that the Jackett team can investigate.    
