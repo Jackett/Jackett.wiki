@@ -580,17 +580,18 @@ Example of IF OR:
       # otherwise set it to music
       - path: "{{ if or (.Query.Album) (.Query.Artist) (.Keywords) }}search{{else}}music{{end}}"
     inputs:
-      # if either of the two query vars in the brackets has a value 
-      # then load whichever var has a value to the string 
-      # and if neither var has a value then load the value from .Keywords
+      # if either/both of the two query vars in the brackets have a value 
+      # then load whichever vars have a value to the string 
+      # and if neither var has a value then load the value from .Keywords to the string
       q: "{{ if or (.Query.Album) (.Query.Artist) }}{{ or (.Query.Album) (.Query.Artist) }}{{else}}{{ .Keywords }}{{end}}"
 ```
 Example of IF AND:
 ```
       title:
-        # if both the vars in brackets have a value 
+        # If both the vars in brackets have a value 
         # then load the value from title_polish to the string
-        # otherwise load the value from title_phase1
+        # If only one of the vars has a value, or both vars have no value
+        # then load the value from title_phase1 to the string
         text: "{{ if and (.Config.lang) (.Result.is_polish) }}{{ .Result.title_polish }}{{else}}{{ .Result.title_phase1 }}{{end}}"
 ```
 ## join
