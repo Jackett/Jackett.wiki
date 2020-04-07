@@ -571,15 +571,28 @@ It's not a normal "or" or "and" it's limited to 2-3 arguments and returns the va
 
 The implementation is based on: https://golang.org/pkg/text/template/#hdr-Functions
 
-Example:
+Example of IF OR:
 ```
   search:
     paths:
+      # if any of the 3 vars in brackets has a value 
+      # then set the path to search 
+      # otherwise set it to music
       - path: "{{ if or (.Query.Album) (.Query.Artist) (.Keywords) }}search{{else}}music{{end}}"
     inputs:
+      # if either of the two query vars in the brackets has a value 
+      # then load whichever var has a value to the string 
+      # and if neither var has a value then load the value from .Keywords
       q: "{{ if or (.Query.Album) (.Query.Artist) }}{{ or (.Query.Album) (.Query.Artist) }}{{else}}{{ .Keywords }}{{end}}"
 ```
-
+Example of IF AND:
+```
+      title:
+        # if both the vars in brackets have a value 
+        # then load the value from title_polish to the string
+        # otherwise load the value from title_phase1
+        text: "{{ if and (.Config.lang) (.Result.is_polish) }}{{ .Result.title_polish }}{{else}}{{ .Result.title_phase1 }}{{end}}"
+```
 ## join
 A simple loop over a list variable building a concatenated string with items joined by a delimiter.  
 
