@@ -244,7 +244,7 @@ More rarely are users of certain VPN/proxy providers. For VPN/proxy users the so
 For Mono users, we recommend that if at all possible, you consider upgrading to one of the Jackett **.Net Core** versions.     
 For Linux check [supported OS](https://github.com/dotnet/core/blob/master/release-notes/3.1/3.1-supported-os.md#linux)     
 Then see the installation instructions for [amdx64](https://github.com/Jackett/Jackett#install-on-linux-amdx64),
-[armv7](https://github.com/Jackett/Jackett#install-on-linux-armv7-or-above) and [macos](https://github.com/Jackett/Jackett#installation-on-macos)
+[armv7](https://github.com/Jackett/Jackett#install-on-linux-armv7-or-above) and [macos](https://github.com/Jackett/Jackett#installation-on-macos)    
 An alternate option for Linux is the use of a docker Jackett container, from the [Jackett site at LinuxServer.io](https://hub.docker.com/r/linuxserver/jackett/)
 
 In the event you are stuck with Mono, then the following may be useful:
