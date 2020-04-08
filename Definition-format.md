@@ -891,12 +891,12 @@ Replace("02", "dd")
 Replace("2", "d")
 
 // hours/minutes/seconds
-Replace("05", "ss")
 Replace("15", "HH")
 Replace("03", "hh")
 Replace("3", "h")
 Replace("04", "mm")
 Replace("4", "m")
+Replace("05", "ss")
 Replace("5", "s")
 
 // fractional seconds
@@ -914,8 +914,6 @@ Replace("PM", "tt")
 Replace("pm", "tt") 
 
 // timezones
-Replace("Z07:00", "'Z'zzz")
-Replace("Z07", "'Z'zz")
 Replace("Z07:00", "'Z'zzz")
 Replace("Z07", "'Z'zz")
 Replace("-07:00", "zzz")
