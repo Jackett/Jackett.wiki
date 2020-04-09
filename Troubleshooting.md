@@ -305,7 +305,7 @@ Also
 ## How to provide a Jackett Enhanced log for a ticket     
 1. scroll down to the bottom of the Jackett Dashboard and *tick* the *enhanced Logging* checkbox
 2. scroll up a bit and *click* on the *apply server settings* button
-3. repeat the test
+3. perform the test with the relevant indexer (avoid using any other indexers to prevent log clutter)
 4. find the *log.txt* file (linux `~/.config/Jackett/`, windows `%ProgramData%\Jackett`)
 5. edit it with a plain text editor, redacting any personal details, username, password, passkey, hashes, IP address etc.
 6. save, then drag-drop the text file into the body of the ticket for us to take a look at.
