@@ -1,4 +1,4 @@
-> Note: These examples assume you are using **_/jackett_** as your **Base URL**.  
+> Note: These examples assume you are using **_/jackett_** as your **Base URL** (`"BasePathOverride": "/jackett"` in `ServerConfig.json`).  
 > If your **Base URL** differs, replace all instances of **_/jackett_** with **_/YourBaseURL_**.  
 > Along with the steps below, you also need to set a base path override which is present under the configuration section on your Jackett dashboard.  
 
@@ -29,6 +29,35 @@ Configuration files for Apache are located within the `/etc/httpd/conf.d/` direc
             ProxyPass "http://127.0.0.1:9117/jackett"
             ProxyPassReverse "http://127.0.0.1:9117/jackett" 
         </Location>
+
+***
+
+**Lighttpd:**
+Configure [lighttpd mod_proxy](https://redmine.lighttpd.net/projects/lighttpd/wiki/Docs_ModProxy) as:
+
+```lighttpd
+server.modules += (
+    "mod_proxy",
+)
+
+$HTTP["url"] =~ "^/jackett/" {
+    proxy.server = ( "" => ( (
+        "host" => "127.0.0.1",
+        "port" => "9117",
+     ) ) )
+
+    proxy.header = (
+        "map-urlpath" => (
+            "/jackett/"  => "/",
+        ),
+    )
+
+    proxy.forwarded = (
+        "for"          => 1,
+        "proto"        => 1,
+    )
+}
+```
 
 ***
 
