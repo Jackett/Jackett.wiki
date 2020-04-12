@@ -285,11 +285,11 @@ Example of a complex search block explaining all available options:
         # can be true or false (default is false)
         # If you enable this make sure you specify a selector in the login/test section
         followredirect: false
-        # optional list of tracker categories
+        # [OPTIONAL] list of tracker categories
         # If specified the path will be only used if at least one category from the list is included in
         # the search categories list. A "!" as first entry negates the matching logic (include the path 
         # in any other than the specified categories is in the search categories list)
-        categorymappings: ["!", 901, 902]
+        categories: ["!", 901, 902]
         # [OPTIONAL] list of (extra) arguments which should be added for this path
         inputs:
           scene: 0 
@@ -299,12 +299,12 @@ Example of a complex search block explaining all available options:
         inheritinputs: true
       - path: torrents.php
         # don't use this path if we're only searching for porn
-        categorymappings: ["!", 901, 902]
+        categories: ["!", 901, 902]
         inputs:
           scene: 1
       - path: xxx.php
         # only use it if we're searching for porn
-        categorymappings: [901, 902]
+        categories: [901, 902]
     # list of HTTP arguments which are used by all paths
     inputs: 
       # Generate the category[] arguments list
