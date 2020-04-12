@@ -526,6 +526,8 @@ Example of the download block explaining all options:
       path: thanks.php
       # send via HTTP POST
       method: post
+      # [OPTIONAL] if the before link requires a query separator other than the default "&" then use this
+      queryseparator: ";"
       # list of HTTP arguments which will be included
       inputs:
         # extract the "id" parameter from the search result download URL query string
