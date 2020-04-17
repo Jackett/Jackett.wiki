@@ -600,7 +600,7 @@ Example of: if and ... else ... end
         text: "{{ if and (.Config.lang) (.Result.is_polish) }}{{ .Result.title_polish }}{{else}}{{ .Result.title_phase1 }}{{end}}"
 ```
 ## if eq/ne ... else ... end
-The implementation is based on: https://golang.org/pkg/text/template/#hdr-Functions
+The implementation is based on: https://golang.org/pkg/text/template/#hdr-Functions     
 This is a string comparison only.      
 Supports the use of both variables and strings.      
 
