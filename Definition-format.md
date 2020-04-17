@@ -566,15 +566,17 @@ Example:
 ```yaml
   search:
     paths:
-      # use a different target page based on empty/non empty keywords
+      # when .Keywords contains a value
+      # then search.php is used as for the path
+      # otherwise latest.php is used
       - path: "{{ if .Keywords }}search.php{{else}}latest.php{{end}}"
 ```
 
 ## if or/and ... else ... end
-The implementation is based on: https://golang.org/pkg/text/template/#hdr-Functions
-These are not true logical OR and AND operators in that they operate on variables that contain a value or are empty.
+The implementation is based on: https://golang.org/pkg/text/template/#hdr-Functions    
+These are not true logical OR and AND operators in that they operate on variables that contain a value or are empty.     
 
-Example of if or ... else ... end:
+Example of: if or ... else ... end
 ```yaml
   search:
     paths:
@@ -588,7 +590,7 @@ Example of if or ... else ... end:
       # and if neither var has a value then load the value from .Keywords to the string
       q: "{{ if or (.Query.Album) (.Query.Artist) }}{{ or (.Query.Album) (.Query.Artist) }}{{else}}{{ .Keywords }}{{end}}"
 ```
-Example of if and ... else ... end:
+Example of: if and ... else ... end
 ```yaml
       title:
         # If both the vars in brackets have a value 
@@ -599,9 +601,10 @@ Example of if and ... else ... end:
 ```
 ## if eq/ne ... else ... end
 The implementation is based on: https://golang.org/pkg/text/template/#hdr-Functions
-Supports both variables and strings.
+This is a string comparison only.      
+Supports the use of both variables and strings.      
 
-Example of if eq ... else ... end:
+Example of: if eq ... else ... end
 ```yaml
       size:
         # if the variable .Result.cat contains the string "series"
@@ -617,8 +620,9 @@ Nesting is supported.
         # otherwise it will be set to "512 MB"
         text: "{{ if or (eq .Result.cat \"movie\") (or (eq .Result.cat \"movie_etc\") (eq .Result.cat \"movie_eng\")) }}2 GB{{else}}512 MB{{end}}"
 ```
-Special variables .True and .False are available
-.True contains "True" (which represents a non-empty variable) and .False contains null (which represents an empty variable). 
+Special variables .True and .False are available     
+.True contains "True" (which represents a non-empty variable) and     
+.False contains null (which represents an empty variable). 
 ## join
 A simple loop over a list variable building a concatenated string with items joined by a delimiter.  
 
