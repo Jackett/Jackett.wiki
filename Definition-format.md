@@ -563,18 +563,19 @@ A basic if/else condition. Only boolean true (non empty)/false (empty) operation
 Syntax: `{{ if .Variable }}on true result{{ else }}on false result{{ end }}`
 
 Example:
-```
-# use a different target page based on empty/non empty keywords
-"{{ if .Keywords }}search.php{{else}}latest.php{{end}}"
+```yaml
+  search:
+    paths:
+      # use a different target page based on empty/non empty keywords
+      - path: "{{ if .Keywords }}search.php{{else}}latest.php{{end}}"
 ```
 
 ## if or/and ... else ... end
-It's not a normal "or" or "and" it's limited to 2-3 arguments and returns the value of one of the arguments, doesn't return a boolean. And the syntax is very strict because of the replace.
-
 The implementation is based on: https://golang.org/pkg/text/template/#hdr-Functions
+These are not true logical OR and AND operators in that they operate on variables that contain a value or are empty.
 
-Example of IF OR:
-```
+Example of if or ... else ... end:
+```yaml
   search:
     paths:
       # if any of the 3 vars in brackets has a value 
@@ -587,8 +588,8 @@ Example of IF OR:
       # and if neither var has a value then load the value from .Keywords to the string
       q: "{{ if or (.Query.Album) (.Query.Artist) }}{{ or (.Query.Album) (.Query.Artist) }}{{else}}{{ .Keywords }}{{end}}"
 ```
-Example of IF AND:
-```
+Example of if and ... else ... end:
+```yaml
       title:
         # If both the vars in brackets have a value 
         # then load the value from title_polish to the string
@@ -596,6 +597,28 @@ Example of IF AND:
         # then load the value from title_phase1 to the string
         text: "{{ if and (.Config.lang) (.Result.is_polish) }}{{ .Result.title_polish }}{{else}}{{ .Result.title_phase1 }}{{end}}"
 ```
+## if eq/ne ... else ... end
+The implementation is based on: https://golang.org/pkg/text/template/#hdr-Functions
+Supports both variables and strings.
+
+Example of if eq ... else ... end:
+```yaml
+      size:
+        # if the variable .Result.cat contains the string "series"
+        # then the text string will be set to "512 MB"
+        # otherwise it will be set to "2 GB"
+        text: "{{ if eq .Result.cat \"series\" }}512 MB{{else}}2 GB{{end}}"
+```
+Nesting is supported.
+```yaml
+      size:
+        # if the variable .Result.cat contains any of the strings "movie", "movie_etc", "movie_eng"
+        # then the text string will be set to "2 GB"
+        # otherwise it will be set to "512 MB"
+        text: "{{ if or (eq .Result.cat \"movie\") (or (eq .Result.cat \"movie_etc\") (eq .Result.cat \"movie_eng\")) }}2 GB{{else}}512 MB{{end}}"
+```
+Special variables .True and .False are available
+.True contains "True" (which represents a non-empty variable) and .False contains null (which represents an empty variable). 
 ## join
 A simple loop over a list variable building a concatenated string with items joined by a delimiter.  
 
