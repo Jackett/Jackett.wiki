@@ -580,22 +580,22 @@ Example of: if or ... else ... end
 ```yaml
   search:
     paths:
-      # if any of the 3 vars in brackets has a value 
+      # when any of the 3 vars in brackets has a value 
       # then set the path to search 
       # otherwise set it to music
       - path: "{{ if or (.Query.Album) (.Query.Artist) (.Keywords) }}search{{else}}music{{end}}"
     inputs:
-      # if either/both of the two query vars in the brackets have a value 
+      # when either/both of the two query vars in the brackets have a value 
       # then load whichever vars have a value to the string 
-      # and if neither var has a value then load the value from .Keywords to the string
+      # and when neither var has a value then load the value from .Keywords to the string
       q: "{{ if or (.Query.Album) (.Query.Artist) }}{{ or (.Query.Album) (.Query.Artist) }}{{else}}{{ .Keywords }}{{end}}"
 ```
 Example of: if and ... else ... end
 ```yaml
       title:
-        # If both the vars in brackets have a value 
+        # when both the vars in brackets have a value 
         # then load the value from title_polish to the string
-        # If only one of the vars has a value, or both vars have no value
+        # when only one of the vars has a value, or both vars have no value
         # then load the value from title_phase1 to the string
         text: "{{ if and (.Config.lang) (.Result.is_polish) }}{{ .Result.title_polish }}{{else}}{{ .Result.title_phase1 }}{{end}}"
 ```
@@ -607,7 +607,7 @@ Supports the use of both variables and strings.
 Example of: if eq ... else ... end
 ```yaml
       size:
-        # if the variable .Result.cat contains the string "series"
+        # when the variable .Result.cat contains the string "series"
         # then the text string will be set to "512 MB"
         # otherwise it will be set to "2 GB"
         text: "{{ if eq .Result.cat \"series\" }}512 MB{{else}}2 GB{{end}}"
@@ -615,7 +615,7 @@ Example of: if eq ... else ... end
 Nesting is supported.
 ```yaml
       size:
-        # if the variable .Result.cat contains any of the strings "movie", "movie_etc", "movie_eng"
+        # when the variable .Result.cat contains any of the strings "movie", "movie_etc", "movie_eng"
         # then the text string will be set to "2 GB"
         # otherwise it will be set to "512 MB"
         text: "{{ if or (eq .Result.cat \"movie\") (or (eq .Result.cat \"movie_etc\") (eq .Result.cat \"movie_eng\")) }}2 GB{{else}}512 MB{{end}}"
