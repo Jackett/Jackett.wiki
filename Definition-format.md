@@ -11,7 +11,8 @@ The best way to get started is to look at existing definitions files (https://gi
 In general using cardigann definitions is the preferred way of adding new indexers. there's just one exception: Gazelle based trackers can be easily added by inheriting the GazelleTracker C# class.
 
 # Format #
-Cardigann is quite fussy about indentation. Ensure you maintain the 2 space indentation per level as shown in the examples here. Getting it wrong could lead to errors during a run, or perhaps worse, a silent ignore of the clause altogether! 
+Cardigann is quite fussy about indentation. Ensure you maintain the 2 space indentation per level as shown in the examples here. Getting it wrong could lead to errors during a run, or perhaps worse, a silent ignore of the clause altogether!      
+Text following a `#` (Hash) is a comment, and the ones in the examples below do not have to be included in your code.    
 ## Header ##
 Each definition must start with a header like this:
 ```yaml
