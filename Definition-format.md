@@ -1125,16 +1125,19 @@ fields:
       - name: strdump
         args: title 
       # result in the log: # mm-dd hh:mm:ss Debug CardigannIndexer (trackername): strdump(title): Star Trek 1080p
-  category:
-    selector: div.category_image > a
+  download:
+    selector: a[href^="details.php/?id="]
     attribute: href
     filters:
-      # input: http://tracker.btnext.com/?p=torrents&pid=10&cid=85
-      - name: querystring
-        args: cid
+      # input: http://tracker.btnext.com/details.php/?id=123456
       - name: strdump
-        args: category
-      # result in the log: mm-dd hh:mm:ss Debug CardigannIndexer (trackername): strdump(category): 85
+        args: dl_href_in
+      # result in the log: mm-dd hh:mm:ss Debug CardigannIndexer (trackername): strdump(dl_href_in): http://tracker.btnext.com/details.php/?id=123456
+      - name: replace
+        args: ["/details.php/", "/download.php/"]
+      - name: strdump
+        args: dl_href_out
+      # result in the log: mm-dd hh:mm:ss Debug CardigannIndexer (trackername): strdump(dl_href_out): http://tracker.btnext.com/download.php/?id=123456
 ```
 
 # Proposed changes #
