@@ -15,6 +15,7 @@ Here is a list of common error messages that Jackett can generate when Indexers 
 [[Input string was not in a correct format.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#input-string-was-not-in-a-correct-format]]    
 [[Login Failed: Got redirected.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#login-failed-got-redirected]]    
 [[Login failed: No form found on url.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#login-failed-no-form-found-on-url]]    
+[[Login failed: Selector.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#login-failed-selector]]    
 [[No connection could be made because the target machine actively refused it.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#no-connection-could-be-made-because-the-target-machine-actively-refused-it]]    
 [[Object reference not set to an instance of an object: Parse error.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#object-reference-not-set-to-an-instance-of-an-object-parse-error]]   
 [[Relogin failed: Parse error.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#relogin-failed-parse-error]]   
@@ -156,7 +157,8 @@ See [[How to provide a Jackett Enhanced log for a ticket|https://github.com/Jack
 ## Login failed: No form found on url.
 **Also**
 ## Login Failed, got redirected.
-
+**Also**
+## Login Failed: Selector.
 This is usually caused by the Web Site preventing access to the torrent browser page.    
 
 If the indexer is using the **Cookie** method to access the Web Site (this is where you get the cookie box instead of username and password boxes in the config when you use the wrench icon to edit the indexer from the dashboard), then the **Login Failed, got redirected** error usually means that the Site has expired the Session Cookie, and you need to fetch a fresh one and save it anew.    
