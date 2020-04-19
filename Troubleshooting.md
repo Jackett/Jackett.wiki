@@ -101,6 +101,8 @@ Until Cloudflare lift the blacklist, you could:
 - wait for the blacklist to be revoked (blacklists do not normally last for ever, usually they are lifted within a fortnight or a month at most, however some site do have this protection enabled permanently for all IP addresses)
 - use your browser to access the site instead
 2. If you are not on the latest version of Jackett then upgrade to see if additional alternate domains are available.
+      
+If none of the above helps you bypass the issue, then we are sorry, but there is nothing more the Jackett team can do for you.
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
