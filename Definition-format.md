@@ -490,9 +490,12 @@ Example of a complex search block explaining all available options:
         remove: a, img
 ```
 
-Each field starts with the HTML row as value.
-If the `text` keyword is specified the keys value is used. This can be used for fixed values (e.g. minimumratio and minimumseedtime).
-If no fixed text value is specified the presence of the selector keyword is checked. It it's specified it's applied to the row. This allows you to extract more specific details like the title or download link using CSS selectors. After that the selector specified in the `remove` keyword is applied. That way it's possible to remove unwanted elements (See the `description` example above). Any removed elements will be removed for good, they won't be available to following fields. Due to that you should put fields using the remove keyword at the end of the list. Now it's possible to set the value based on the existence of elements using the `case` keyword. If the corresponding selector matches the field value is set to the specified case value. Processing ends after the first case selector matches. This is commonly used for `downloadvolumefactor` and `uploadvolumefactor`. Finally the resulting value will be processed by the template engine and filter engine (see below).     
+Each field starts with the HTML row as value.    
+If the `text` keyword is specified the keys value is used. This can be used for fixed values (e.g. minimumratio and minimumseedtime).     
+If a fixed text value is not specified then the presence of the selector keyword is checked. If it's found then it's applied to the row. This allows you to extract more specific details such as the title or download link using CSS selectors.   
+After that the selector specified in the `remove` keyword is applied. With this, it's possible to remove unwanted elements (See the `description` example above). Any removed elements will be removed for good, they won't be available to following fields. Due to that you should put fields using the remove keyword at the end of the list.     
+Now it's possible to set the value based on the existence of elements using the `case` keyword. If the corresponding selector matches the field value is set to the specified case value. Processing ends after the first case selector matches. This is commonly used for `downloadvolumefactor` and `uploadvolumefactor`.     
+Finally the resulting value will be processed by the template engine and filter engine (see below).     
 
 #### Providing the category field with a default value
 In the event that you need to provide a default category due to the possibility that a site may not provide one consistently, you can use the `noappend` modifier, as shown in this example:
