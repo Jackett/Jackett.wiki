@@ -9,7 +9,7 @@ Here is a list of common error messages that Jackett can generate when Indexers 
 [[Authentication failed because the remote party has closed the transport stream.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#authentication-failed-because-the-remote-party-has-closed-the-transport-stream]]    
 [[Clearance failed after 30 attempt(s).|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#clearance-failed-after-30-attempts]]    
 [[Connection reset by peer: The SSL connection could not be established.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#connection-reset-by-peer-the-ssl-connection-could-not-be-established]]    
-[[Exception (indexer): Ssl error:number:SSL routines:OPENSSL_internal:CERTIFICATE_VERIFY_FAILED|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#exception--ssl-errorssl-routinesopenssl_internalcertificate_verify_failed]]    
+[[Exception (indexer): No such host is known.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#exception-indexer-no-such-host-is-known]]    
 [[Exception (indexer): Ssl error:number:SSL routines:OPENSSL_internal:WRONG_VERSION_NUMBER|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#exception--ssl-errorssl-routinesopenssl_internalwrong_version_number]]    
 [[Got redirected to another domain.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#got-redirected-to-another-domain]]    
 [[Input string was not in a correct format.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#input-string-was-not-in-a-correct-format]]    
@@ -104,6 +104,20 @@ Until Cloudflare lift the blacklist, you could:
 2. If you are not on the latest version of Jackett then upgrade to see if additional alternate domains are available.
       
 If none of the above helps you bypass the issue, then we are sorry, but there is nothing more the Jackett team can do for you.
+
+[[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
+***
+## Exception (indexer): No such host is known.
+If it is only this Indexer that is returning this error then the most likely reason is that the domain that this indexer is using for its **SiteLink** has been dropped by your DNS provider.
+- In which case:
+  - edit the Jackett Indexer Config from your Dashboard using the **wrench** icon
+  - change the **SiteLink** to any of the alternate domains available
+  - click **OKAY**
+- In the event there is only the one domain, then raise a Ticket and let us know.
+
+If however, more than one indexer is reporting this error, then the next most likely explanation is that you are having some kind of issue with reaching your DNS provider, or perhaps your ISP provider is blocking your access to these sites.
+- Use a Browser on the same machine that is running Jackett, access the Site using the same address as the Indexer's config **SiteLink** and confirm that this is the case. A possible solution you can try is to stop using the DNS provided by your ISP and switch to one of the public ones from Google (8.8.8.8 and 8.8.4.4) or Cloudflare (1.1.1.1 and 1.0.0.1). 
+- An alternate approach is to use a VPN or proxy.     
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
