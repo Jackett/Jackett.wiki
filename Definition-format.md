@@ -667,7 +667,10 @@ Generated based on the settings section
 ```
 .Config.$Name # for example .Config.username , .Config.password , .Config.sitelink
 ```
-
+## Special variables    
+.True contains "True" (which represents a non-empty variable)         
+.False contains null (which represents an empty variable)     
+.Today.Year contains "2020" (or whatever the current year is)      
 ## Variables available during search queries
 ```
 .Query.Type
