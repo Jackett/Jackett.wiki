@@ -18,52 +18,52 @@ Text following a `#` (Hash) is a comment, and the ones in the examples below do 
 Each definition must start with a header like this:
 ```yaml
 ---
-  # [REQUIRED] Internal name of the indexer, must match the *.yml filename
-  # (all lower case, typically the display name without any special characters)
-  site: thepiratebay
+# [REQUIRED] Internal name of the indexer, must match the *.yml filename
+# (all lower case, typically the display name without any special characters)
+site: thepiratebay
   
-  # [REQUIRED]  Display name (The full name of the tracker)
-  name: The Pirate Bay
+# [REQUIRED]  Display name (The full name of the tracker)
+name: The Pirate Bay
 
-  # [REQUIRED] displayed in the tooltip on the add-indexer page and in the config panel
-  description: "Pirate Bay (TPB) is the galaxy’s most resilient Public BitTorrent site"
+# [REQUIRED] displayed in the tooltip on the add-indexer page and in the config panel
+description: "Pirate Bay (TPB) is the galaxy’s most resilient Public BitTorrent site"
 
-  # [REQUIRED] Language code of the main language used on the tracker
-  # See http://www.lingoes.net/en/translator/langcode.htm
-  # usually you load this with the value from the sites <html lang="en_US"> tag.
-  language: en-us 
+# [REQUIRED] Language code of the main language used on the tracker
+# See http://www.lingoes.net/en/translator/langcode.htm
+# usually you load this with the value from the sites <html lang="en_US"> tag.
+language: en-us 
 
-  # [REQUIRED] Indexer type:
-  # public (no registration required)
-  # semi-private (registration required, but always open)
-  # private (registration required. Invite/application needed)
-  type: public 
+# [REQUIRED] Indexer type:
+# public (no registration required)
+# semi-private (registration required, but always open)
+# private (registration required. Invite/application needed)
+type: public 
 
-  # [REQUIRED] Website encoding used by the tracker
-  # usually you get this from the sites html <meta charset=utf-8"> tag.
-  encoding: UTF-8
+# [REQUIRED] Website encoding used by the tracker
+# usually you get this from the sites html <meta charset=utf-8"> tag.
+encoding: UTF-8
 
-  # [OPTIONAL] Can be true or false (default is false)
-  # Enable/Disable automatic update of the URL in case of a redirect to a different domain
-  followredirect: false
+# [OPTIONAL] Can be true or false (default is false)
+# Enable/Disable automatic update of the URL in case of a redirect to a different domain
+followredirect: false
 
-  # [REQUIRED] List of known domains
-  # (the first one is the default, must end with /)
-  links: 
-    - https://thepiratebay.org/
-    - https://thepiratesbay.pw/
-    - https://tproxy.pro/
+# [REQUIRED] List of known domains
+# (the first one is the default, must end with /)
+links: 
+  - https://thepiratebay.org/
+  - https://thepiratesbay.pw/
+  - https://tproxy.pro/
 
-  # [OPTIONAL] List of old domains which no longer work
-  # If one of these URLs is configured it will be automatically replaced with the default one
-  legacylinks: 
-    - https://thepiratebay.sw/
+# [OPTIONAL] List of old domains which no longer work
+# If one of these URLs is configured it will be automatically replaced with the default one
+legacylinks: 
+  - https://thepiratebay.sw/
 
-  # [OPTIONAL] If the tracker uses untrusted HTTPS certificates (self signed, expired, etc)
-  # you can specify a list of thumbprint hashes which should be accepted as valid anyway.
-  # This shouldn't be needed in most cases.
-  certificates:
-    - D40789207A75EA36B02E255BF7162C8DF9637751
+# [OPTIONAL] If the tracker uses untrusted HTTPS certificates (self signed, expired, etc)
+# you can specify a list of thumbprint hashes which should be accepted as valid anyway.
+# This shouldn't be needed in most cases.
+certificates:
+  - D40789207A75EA36B02E255BF7162C8DF9637751
 ```
 
 
@@ -72,37 +72,37 @@ Each definition must start with a header like this:
 Next you've to specify the capabilities of the indexer.
 
 ```yaml
-  # Capabilities of the indexer:
-  # Mapping between the tracker categories and the Newznab categories.
-  # - id:      [REQUIRED] The tracker specific category ID.
-  #            Can be a string too.
-  # - cat:     [REQUIRED] The corresponding newznab predefined category.
-  #            See this list for valid options:
-  #            https://github.com/nZEDb/nZEDb/blob/dev/docs/newznab_api_specification.txt#L608-L695
-  # - desc:    [OPTIONAL] The tracker category name.
-  #            If provided it will be used for a 1:1 mapping between
-  #            tracker and newznab categories.
-  # - default: [OPTIONAL] default flag, can be true or false (default is false)
-  #            Specify if this category should be used as default (if the search query doesn't
-  #            contain any categories).
-  caps:
-    categorymappings:
-      - {id: 101, cat: Audio, desc: "Music", default: false}
-      - {id: 201, cat: Movies, desc: "Movies", default: false}
-      - {id: 299, cat: Movies/Other, desc: "Video Other", default: false}
-      - {id: 302, cat: PC/Mac, desc: "Mac", default: false}
-      - {id: 901, cat: XXX, desc: "Porn SD", default: false}
-      - {id: 902, cat: XXX, desc: "Porn HD", default: false}
+# Capabilities of the indexer:
+# Mapping between the tracker categories and the Newznab categories.
+# - id:      [REQUIRED] The tracker specific category ID.
+#            Can be a string too.
+# - cat:     [REQUIRED] The corresponding newznab predefined category.
+#            See this list for valid options:
+#            https://github.com/nZEDb/nZEDb/blob/dev/docs/newznab_api_specification.txt#L608-L695
+# - desc:    [OPTIONAL] The tracker category name.
+#            If provided it will be used for a 1:1 mapping between
+#            tracker and newznab categories.
+# - default: [OPTIONAL] default flag, can be true or false (default is false)
+#            Specify if this category should be used as default (if the search query doesn't
+#            contain any categories).
+caps:
+  categorymappings:
+    - {id: 101, cat: Audio, desc: "Music", default: false}
+    - {id: 201, cat: Movies, desc: "Movies", default: false}
+    - {id: 299, cat: Movies/Other, desc: "Video Other", default: false}
+    - {id: 302, cat: PC/Mac, desc: "Mac", default: false}
+    - {id: 901, cat: XXX, desc: "Porn SD", default: false}
+    - {id: 902, cat: XXX, desc: "Porn HD", default: false}
    
-    # Specify one or more torznab search modes and attributes that are supported by the indexer.
-    # Implementation note: Jackett doesn't care very much about this but you
-    # still should specify the correct modes.
-    # Especially don't include imdbid if the tracker doesn't support searching by imdbid.
-    modes:
-      search: [q, imdbid]
-      tv-search: [q, season, ep, imdbid]
-      movie-search: [q, imdbid]
-      music-search: [q, album, artist, label, year]
+  # Specify one or more torznab search modes and attributes that are supported by the indexer.
+  # Implementation note: Jackett doesn't care very much about this but you
+  # still should specify the correct modes.
+  # Especially don't include imdbid if the tracker doesn't support searching by imdbid.
+  modes:
+    search: [q, imdbid]
+    tv-search: [q, season, ep, imdbid]
+    movie-search: [q, imdbid]
+    music-search: [q, album, artist, label, year]
 ```
 
 ## Settings ##
@@ -110,52 +110,52 @@ Next you've to specify the capabilities of the indexer.
 Optionally you can specify which config options should be available for the indexer. If the settings block is not specified, the defaults are used (username and password).
 Some examples:
 ```yaml
-  settings:
-    # internal variable name
-    - name: username
-    # input type
-      type: text
-    # Display name
-      label: Username
+settings:
+  # internal variable name
+  - name: username
+  # input type
+    type: text
+  # Display name
+    label: Username
 
-    - name: password
-      type: password
-      label: Password
+   - name: password
+    type: password
+    label: Password
 
-    - name: pin
-      type: text
-      label: Pin
+  - name: pin
+    type: text
+    label: Pin
 
-    - name: itorrents-links
-      type: checkbox
-      label: Add download links via itorrents.org
+  - name: itorrents-links
+    type: checkbox
+    label: Add download links via itorrents.org
 
-    - name: info
-      type: info
-      label: ITorrents Note
-      default: Without the itorrents option only magnet links will be provided.
+  - name: info
+    type: info
+    label: ITorrents Note
+    default: Without the itorrents option only magnet links will be provided.
 
-    - name: category-id
-      type: select
-      label: Category
-      default: "0_0"
-      options:
-        0_0: "All categories"
-        1_0: "Movies"
-        1_1: "Movies/HD"
+  - name: category-id
+    type: select
+    label: Category
+    default: "0_0"
+    options:
+      0_0: "All categories"
+      1_0: "Movies"
+      1_1: "Movies/HD"
 
-    - name: quality
-      type: multi-select
-      label: Select one or more quality
-      options:
-        "480p": "480p"
-        "720p": "720p"
-        "1080p": "1080p"
-        "2160p": "2160p"
-        "4K": "4K"
-      defaults:
-        - "1080p"
-        - "720p"
+  - name: quality
+    type: multi-select
+    label: Select one or more quality
+    options:
+      "480p": "480p"
+      "720p": "720p"
+      "1080p": "1080p"
+      "2160p": "2160p"
+      "4K": "4K"
+    defaults:
+      - "1080p"
+      - "720p"
 ```
 
 If it's a public tracker and no config settings are needed then set `settings: []` to disable all options.
@@ -174,98 +174,98 @@ After checking for error messages a login test is performed (`test` section). Th
 
 Example for a simple POST login:
 ```yaml
-    # use simple post login
-    method: post
-    # target of the POST request
-    path: takelogin.php
-    # list of POST parameters
-    inputs:
-      # using configured username and password from the prior settings block
-      username: "{{ .Config.username }}"
-      password: "{{ .Config.password }}"
-      # example of a fixed parameter
-      keeplogged: 1
-    # [OPTIONAL] error message handling
-    error:
-      - selector: #errormessage > span.warning
-    # [OPTIONAL] using a simple redirect based login detection
-    test:
-      path: browse.php
+  # use simple post login
+  method: post
+  # target of the POST request
+  path: takelogin.php
+  # list of POST parameters
+  inputs:
+    # using configured username and password from the prior settings block
+    username: "{{ .Config.username }}"
+    password: "{{ .Config.password }}"
+    # example of a fixed parameter
+    keeplogged: 1
+  # [OPTIONAL] error message handling
+  error:
+    - selector: #errormessage > span.warning
+  # [OPTIONAL] using a simple redirect based login detection
+  test:
+    path: browse.php
 ```
 
 Example for a very complex form based login (Real world form logins won't need most of the options):
 ```yaml 
-  login:
-    # Using a form based login
-    method: form
-    # Location of the document containing the form
-    path: login.php
-    # location of the following POST request.
-    # Only needed of it's not the same as the action specified in the form element.
-    submitpath: takelogin.php
-    # Selector for the HTML form element (default: form)
-    form: form[action="takelogin.php"]
-    captcha:
-      # image based captcha (can be image or text)
-      type: image
-      # selector for the captcha HTML element
-      selector: img[alt="Security code"]
-      # name of the target form element (captcha value)
-      input: code
-    inputs: 
-      # use configured username and password from the settings
-      username: "{{ .Config.username }}"
-      password: "{{ .Config.password }}"
-      # example of a fixed parameter
-      keeplogged: 1
-    # [OPTIONAL] Only needed in case of dynamic input element names (very rare)
-    # If it's set to true the keys/names from the 'input' section will be
-    # interpreted as CSS selectors
-    # example: https://github.com/Jackett/Jackett/blob/master/src/Jackett.Common/Definitions/spiritofrevolution.yml
-    selectors: false
-    # [OPTIONAL] Only needed in very limited cases.
-    # Can be used to include values based on a result of a selector.
-    # e.g. if a CSRF token is hidden in JavaScript). 
-    selectorinputs:
-      # name of the required key-name,  for example: securitytoken
-      securitytoken:
-        # selector for the value
-        selector: "script:contains(\"stKey: \")"
-        # [OPTIONAL] further filters for the value
+login:
+  # Using a form based login
+  method: form
+  # Location of the document containing the form
+  path: login.php
+  # location of the following POST request.
+  # Only needed of it's not the same as the action specified in the form element.
+  submitpath: takelogin.php
+  # Selector for the HTML form element (default: form)
+  form: form[action="takelogin.php"]
+  captcha:
+    # image based captcha (can be image or text)
+    type: image
+    # selector for the captcha HTML element
+    selector: img[alt="Security code"]
+    # name of the target form element (captcha value)
+    input: code
+  inputs: 
+    # use configured username and password from the settings
+    username: "{{ .Config.username }}"
+    password: "{{ .Config.password }}"
+    # example of a fixed parameter
+    keeplogged: 1
+  # [OPTIONAL] Only needed in case of dynamic input element names (very rare)
+  # If it's set to true the keys/names from the 'input' section will be
+  # interpreted as CSS selectors
+  # example: https://github.com/Jackett/Jackett/blob/master/src/Jackett.Common/Definitions/spiritofrevolution.yml
+  selectors: false
+  # [OPTIONAL] Only needed in very limited cases.
+  # Can be used to include values based on a result of a selector.
+  # e.g. if a CSRF token is hidden in JavaScript). 
+  selectorinputs:
+    # name of the required key-name,  for example: securitytoken
+    securitytoken:
+      # selector for the value
+      selector: "script:contains(\"stKey: \")"
+      # [OPTIONAL] further filters for the value
+      filters:
+        - name: regexp
+          args: "stKey: \"(.+?)\","
+  # additional arguments for the URL
+  # Send as part of the query string, not in the POST body
+  getselectorinputs:
+    c:
+      selector: "script:contains(\"login.php\")"
+      filters:
+        - name: regexp
+          args: "login.php\\?c=(.*?)&rhash="
+    rhash:
+      text: 123
+  # multiple selectors for errors
+  error:
+    - selector: tbody:has(td.colhead > span:contains("Error"))
+    - selector: tbody:has(td.colhead > span:contains("failed"))
+    # example of a complex error message handler
+    # e.g. to deal with javascript based error messages
+    # if this selector matches => login failed
+    - selector: body[onLoad^="makeAlert('"]
+      # [OPTIONAL] selector to change the error message which will be displayed.
+      message:
+        selector: body[onLoad^="makeAlert('"]
+        attribute: onLoad
         filters:
-          - name: regexp
-            args: "stKey: \"(.+?)\","
-    # additional arguments for the URL
-    # Send as part of the query string, not in the POST body
-    getselectorinputs:
-      c:
-        selector: "script:contains(\"login.php\")"
-        filters:
-          - name: regexp
-            args: "login.php\\?c=(.*?)&rhash="
-      rhash:
-        text: 123
-    # multiple selectors for errors
-    error:
-      - selector: tbody:has(td.colhead > span:contains("Error"))
-      - selector: tbody:has(td.colhead > span:contains("failed"))
-      # example of a complex error message handler
-      # e.g. to deal with javascript based error messages
-      # if this selector matches => login failed
-      - selector: body[onLoad^="makeAlert('"]
-        # [OPTIONAL] selector to change the error message which will be displayed.
-        message:
-          selector: body[onLoad^="makeAlert('"]
-          attribute: onLoad
-          filters:
-            - name: replace
-              args: ["makeAlert('Error' , '", ""]
-            - name: replace
-              args: ["');", ""]
-    test:
-      path: browse.php
-      # [OPTIONAL] check this selector (must match)
-      selector: a#logout
+          - name: replace
+            args: ["makeAlert('Error' , '", ""]
+          - name: replace
+            args: ["');", ""]
+  test:
+    path: browse.php
+    # [OPTIONAL] check this selector (must match)
+    selector: a#logout
 ```
 
 ## Search ##
@@ -276,218 +276,218 @@ It's possible to do some optional pre-processing of the search keywords first us
 
 Example of a complex search block explaining all available options:
 ```yaml 
-  search:
-    # list of paths which should be searched
-    # For the most trackers just a single path is needed. But some trackers use
-    # different pages for e.g. porn or scene and non scene releases.
-    paths:
-      - path: torrents.php
-        # [OPTIONAL] HTTP method (get or post) (default is get)
-        method: post
-        # [OPTIONAL] Enable/Disable following of search redirects
-        # can be true or false (default is false)
-        # If you enable this make sure you specify a selector in the login/test section
-        followredirect: false
-        # [OPTIONAL] list of tracker categories
-        # If specified the path will be only used if at least one category from the list is included in
-        # the search categories list. A "!" as first entry negates the matching logic (include the path 
-        # in any other than the specified categories is in the search categories list)
-        categories: ["!", 901, 902]
-        # [OPTIONAL] list of (extra) arguments which should be added for this path
-        inputs:
-          scene: 0 
-        # [OPTIONAL] boolean option to disable input inheritance from the search level inputs list.
-        # If set to true the "inputs" from the search level list will be used as the base for the path specific inputs
-        # Default is true
-        inheritinputs: true
-      - path: torrents.php
-        # don't use this path if we're only searching for porn
-        categories: ["!", 901, 902]
-        inputs:
-          scene: 1
-      - path: xxx.php
-        # only use it if we're searching for porn
-        categories: [901, 902]
-    # list of HTTP arguments which are used by all paths
-    inputs: 
-      # Generate the category[] arguments list
-      # The $raw input is special, the result will be included in the HTTP arguments list
-      # without further escaping (only variables are escaped).
-      $raw: "{{ range .Categories }}category[]={{.}}&{{end}}" 
-      # If an IMDB ID has been specified use it. Otherwise use the search keywords.
-      search: "{{ if .Query.IMDBID }}{{ .Query.IMDBID }}{{else}}{{ .Keywords }}{{end}}" 
-      imdb_search: "{{ if .Query.IMDBID }}yes{{else}}{{end}}"
-      searchin: title
-      incldead: 1
-    # [OPTIONAL] extra headers which should be included in search requests
-    headers:
-      x-requested-with: ["XMLHttpRequest"]
-    # [OPTIONAL] list of filters which will be applied to the search string.
-    # The result is available in the .Keywords variable
-    keywordsfilters:
-      - name: re_replace # remove words <= 3 characters and surrounding special characters
-        args: ["(?:^|\\s)[_\\+\\/\\.\\-\\(\\)]*[\\S]{0,3}[_\\+\\/\\.\\-\\(\\)]*(?:\\s|$)", " "]
-      - name: re_replace # replace special characters with "*" (wildcard)
-        args: ["[^a-zA-Z0-9]+", "*"]
-    # [OPTIONAL] list of selectors to check for errors on the search result page
-    # (same syntax as in the login block)
-    error:
-      - selector: div.error
-    # [OPTIONAL] list of filters to apply to the search result before doing further HTML parsing
-    preprocessingfilters:
-      - name: jsonjoinarray
-        args: ["$.result", ""]
-      - name: prepend
-        args: "<table>"
-      - name: append
-        args: "</table>"
+search:
+  # list of paths which should be searched
+  # For the most trackers just a single path is needed. But some trackers use
+  # different pages for e.g. porn or scene and non scene releases.
+  paths:
+    - path: torrents.php
+      # [OPTIONAL] HTTP method (get or post) (default is get)
+      method: post
+      # [OPTIONAL] Enable/Disable following of search redirects
+      # can be true or false (default is false)
+      # If you enable this make sure you specify a selector in the login/test section
+      followredirect: false
+      # [OPTIONAL] list of tracker categories
+      # If specified the path will be only used if at least one category from the list is included in
+      # the search categories list. A "!" as first entry negates the matching logic (include the path 
+      # in any other than the specified categories is in the search categories list)
+      categories: ["!", 901, 902]
+      # [OPTIONAL] list of (extra) arguments which should be added for this path
+      inputs:
+        scene: 0 
+      # [OPTIONAL] boolean option to disable input inheritance from the search level inputs list.
+      # If set to true the "inputs" from the search level list will be used as the base for the path specific inputs
+      # Default is true
+      inheritinputs: true
+    - path: torrents.php
+      # don't use this path if we're only searching for porn
+      categories: ["!", 901, 902]
+      inputs:
+        scene: 1
+    - path: xxx.php
+      # only use it if we're searching for porn
+      categories: [901, 902]
+  # list of HTTP arguments which are used by all paths
+  inputs: 
+    # Generate the category[] arguments list
+    # The $raw input is special, the result will be included in the HTTP arguments list
+    # without further escaping (only variables are escaped).
+    $raw: "{{ range .Categories }}category[]={{.}}&{{end}}" 
+    # If an IMDB ID has been specified use it. Otherwise use the search keywords.
+    search: "{{ if .Query.IMDBID }}{{ .Query.IMDBID }}{{else}}{{ .Keywords }}{{end}}" 
+    imdb_search: "{{ if .Query.IMDBID }}yes{{else}}{{end}}"
+    searchin: title
+    incldead: 1
+  # [OPTIONAL] extra headers which should be included in search requests
+  headers:
+    x-requested-with: ["XMLHttpRequest"]
+  # [OPTIONAL] list of filters which will be applied to the search string.
+  # The result is available in the .Keywords variable
+  keywordsfilters:
+    - name: re_replace # remove words <= 3 characters and surrounding special characters
+      args: ["(?:^|\\s)[_\\+\\/\\.\\-\\(\\)]*[\\S]{0,3}[_\\+\\/\\.\\-\\(\\)]*(?:\\s|$)", " "]
+    - name: re_replace # replace special characters with "*" (wildcard)
+      args: ["[^a-zA-Z0-9]+", "*"]
+  # [OPTIONAL] list of selectors to check for errors on the search result page
+  # (same syntax as in the login block)
+  error:
+    - selector: div.error
+  # [OPTIONAL] list of filters to apply to the search result before doing further HTML parsing
+  preprocessingfilters:
+    - name: jsonjoinarray
+      args: ["$.result", ""]
+    - name: prepend
+      args: "<table>"
+    - name: append
+      args: "</table>"
 
-    rows:
-      selector: table#sortabletable > tbody > tr:has(a[href*="/details.php?id="])
-      # [OPTIONAL] list of row filters
+  rows:
+    selector: table#sortabletable > tbody > tr:has(a[href*="/details.php?id="])
+    # [OPTIONAL] list of row filters
+    filters:
+      # The andmatch filter will make sure that only torrents which contain all words from the search string are
+      # returned. This is helpful if the tracker returns a lot of unrelated search results.
+      - name: andmatch 
+        # [OPTIONAL] argument, the maximum length of the search string which should be compared. Specify this if the
+        # trackers cuts of the torrent name after a certain amount of characters.
+        args: 66 
+      # [OPTIONAL] dump the HTML of each row to the log (for debugging purposes)
+      - name: strdump
+    # [OPTIONAL] selector for rows containing dates.
+    # Use this if the torrent result rows don't contain a publish date but a previous row contains the date.
+    # The indexer will go back and parse the first sibling element matching the selector as date for that torrent.
+    dateheaders:
+      selector: ":has(td.colhead[title]:contains(\"Torrents from\") > b)"
       filters:
-        # The andmatch filter will make sure that only torrents which contain all words from the search string are
-        # returned. This is helpful if the tracker returns a lot of unrelated search results.
-        - name: andmatch 
-          # [OPTIONAL] argument, the maximum length of the search string which should be compared. Specify this if the
-          # trackers cuts of the torrent name after a certain amount of characters.
-          args: 66 
-        # [OPTIONAL] dump the HTML of each row to the log (for debugging purposes)
-        - name: strdump
-      # [OPTIONAL] selector for rows containing dates.
-      # Use this if the torrent result rows don't contain a publish date but a previous row contains the date.
-      # The indexer will go back and parse the first sibling element matching the selector as date for that torrent.
-      dateheaders:
-        selector: ":has(td.colhead[title]:contains(\"Torrents from\") > b)"
-        filters:
-          - name: dateparse
-            args: "Mon 02 Jan"
-      # [OPTIONAL] row merging. Use this if the tracker uses multiple row elements for each torrent
-      # (e.g. hidden tooltip or collapsed rows) The specified number of elements from the rows selector result will be
-      # merged into the previous element. In this example (1) two rows will be merged together.
-      after: 1
+        - name: dateparse
+          args: "Mon 02 Jan"
+    # [OPTIONAL] row merging. Use this if the tracker uses multiple row elements for each torrent
+    # (e.g. hidden tooltip or collapsed rows) The specified number of elements from the rows selector result will be
+    # merged into the previous element. In this example (1) two rows will be merged together.
+    after: 1
 
-    # [REQUIRED] list of attributes which are extracted for each row
-    fields:
-      # [REQUIRED] the title of the torrent
-      title:
-        selector: a[href^="details.php?id="]
-      # [OPTIONAL] tracker category id (id field from from caps/categorymappings)
-      category:
-        selector: a[href^="browse.php?cat="]
-        attribute: href
-        filters:
-          # extract the "cat" parameter from the query string
-          - name: querystring
-            args: cat
-      # [REQUIRED] link to the details of the torrent
-      details:
-        selector: a[href^="details.php?id="]
-        attribute: href
-      # [OPTIONAL] link to the comments of the torrent
-      comments:
-        selector: a[href^="details.php?id="]
-        attribute: href
-      # [OPTIONAL] download link for the torrent file. See the download block documentation for special handling
-      # if a download link is not available you should provide a magnet URI 
-      download:
-        selector: a[href^="download.php?torrent="]
-        attribute: href
-      # [OPTIONAL] magnet link
+  # [REQUIRED] list of attributes which are extracted for each row
+  fields:
+    # [REQUIRED] the title of the torrent
+    title:
+      selector: a[href^="details.php?id="]
+    # [OPTIONAL] tracker category id (id field from from caps/categorymappings)
+    category:
+      selector: a[href^="browse.php?cat="]
+      attribute: href
+      filters:
+        # extract the "cat" parameter from the query string
+        - name: querystring
+           args: cat
+    # [REQUIRED] link to the details of the torrent
+    details:
+      selector: a[href^="details.php?id="]
+      attribute: href
+    # [OPTIONAL] link to the comments of the torrent
+    comments:
+      selector: a[href^="details.php?id="]
+      attribute: href
+    # [OPTIONAL] download link for the torrent file. See the download block documentation for special handling
+    # if a download link is not available you should provide a magnet URI 
+    download:
+      selector: a[href^="download.php?torrent="]
+      attribute: href
+    # [OPTIONAL] magnet link
       magnet:
         selector: a[href^="magnet:"]
         attribute: href
-      # [OPTIONAL] link to a banner image (poster, cover, etc.)
-      banner:
-        # don't fail if the selector doesn't match
-        optional: true
-        selector: a[href^="details.php?id="]
-        attribute: onmouseover
-        filters:
-          - name: regexp
-            args: src=\\'(.+?)\\'
-          # replace dummy image with empty string
-          - name: replace
-            args: ["./pic/noposter.jpg", ""]
-      # [OPTIONAL] id for imdb.com if e.g. a link is returned then the number is extracted automatically
-      imdb:
-        # don't fail if the selector doesn't match
-        optional: true
-        selector: a[href*="www.imdb.com/title/"]
-        attribute: href
-      # [OPTIONAL] id for tvrage.com if e.g. a link is returned then the number is extracted automatically
-      rageid:
-        # don't fail if the selector doesn't match
-        optional: true
-        selector: a[href^="http://www.tvrage.com"]
-        attribute: href
-      # [OPTIONAL] id for thetvdb.com if e.g. a link is returned then the number is extracted automatically
-      tvdbid:
-        # don't fail if the selector doesn't match
-        optional: true
-        selector: a[href^="http://thetvdb.com"]
-        attribute: href
-      # [OPTIONAL] size of the torrent (units are handled automatically). if the site does not provide a size for all
-      # results then a default of "512 MB" is preferred. If the site occasionally has a missing size then "0 B" is usual.
-      size:
-        selector: td:nth-child(7)
-      # [OPTIONAL] number of files
-      files:
-        selector: td:nth-child(4)
-      # [OPTIONAL] number of completed downloads
-      grabs:
-        selector: td:nth-child(8)
-        filters:
-          - name: regexp
-            # get the first number from the result
-            args: (\d+)
-      # [OPTIONAL] number of seeders (if the site does not provide seeders for all results,
-      # then a default of "1" is preferred). 
-      seeders:
-        selector: td:nth-child(9)
-      # [OPTIONAL] number of leechers (if the site does not provide leechers for all results,
-      # then a default of "1" is preferred).
-      leechers:
-        selector: td:nth-child(10)
-      # [OPTIONAL] publish date (if the site does not provide a date for all results, then a default of "now" is preferred)
-      date:
-        selector: td:nth-child(4) > span[title]
-        attribute: title
-        filters:
-          # append the timezone used by the tracker
-          - name: append
-            args: " +08:00"
-          - name: dateparse 
-            args: "2006-01-02 15:04:05 -07:00"
-      # [OPTIONAL] Factor for the download volume. In most cases it should be set to "1"
-      # Set to "0" if a torrent is freeleech, "0.5" if only 50% is counted, "0.75" if only 25% is counted.
-      downloadvolumefactor:
-        case:
-          img.pro_free: 0
-          img.pro_neutral: 0
-          img.pro_50pctdown: 0.5
-          # default to 1
-          "*": 1
-      # [OPTIONAL] Factor for the upload volume, in most cases it should be set to "1"
-      # Set it to "0" for a torrent that is a neutral leech (upload is not counted), set to "2" for a double upload
-      uploadvolumefactor:
-        case:
-          img.pro_neutral: 0
-          img.pro_2up: 2
-          # default to 1
-          "*": 1
-      # [OPTIONAL] minimum ratio the torrent client must seed
-      minimumratio:
-        text: 1.0
-      # [OPTIONAL] minimum number of seconds the client must seed
+    # [OPTIONAL] link to a banner image (poster, cover, etc.)
+    banner:
+      # don't fail if the selector doesn't match
+      optional: true
+      selector: a[href^="details.php?id="]
+      attribute: onmouseover
+      filters:
+        - name: regexp
+          args: src=\\'(.+?)\\'
+        # replace dummy image with empty string
+        - name: replace
+          args: ["./pic/noposter.jpg", ""]
+    # [OPTIONAL] id for imdb.com if e.g. a link is returned then the number is extracted automatically
+    imdb:
+      # don't fail if the selector doesn't match
+      optional: true
+      selector: a[href*="www.imdb.com/title/"]
+      attribute: href
+    # [OPTIONAL] id for tvrage.com if e.g. a link is returned then the number is extracted automatically
+    rageid:
+      # don't fail if the selector doesn't match
+      optional: true
+      selector: a[href^="http://www.tvrage.com"]
+      attribute: href
+    # [OPTIONAL] id for thetvdb.com if e.g. a link is returned then the number is extracted automatically
+    tvdbid:
+      # don't fail if the selector doesn't match
+      optional: true
+      selector: a[href^="http://thetvdb.com"]
+      attribute: href
+    # [OPTIONAL] size of the torrent (units are handled automatically). if the site does not provide a size for all
+    # results then a default of "512 MB" is preferred. If the site occasionally has a missing size then "0 B" is usual.
+    size:
+      selector: td:nth-child(7)
+    # [OPTIONAL] number of files
+    files:
+      selector: td:nth-child(4)
+    # [OPTIONAL] number of completed downloads
+    grabs:
+      selector: td:nth-child(8)
+      filters:
+        - name: regexp
+          # get the first number from the result
+          args: (\d+)
+    # [OPTIONAL] number of seeders (if the site does not provide seeders for all results,
+    # then a default of "1" is preferred). 
+    seeders:
+      selector: td:nth-child(9)
+    # [OPTIONAL] number of leechers (if the site does not provide leechers for all results,
+    # then a default of "1" is preferred).
+    leechers:
+      selector: td:nth-child(10)
+    # [OPTIONAL] publish date (if the site does not provide a date for all results, then a default of "now" is preferred)
+    date:
+      selector: td:nth-child(4) > span[title]
+      attribute: title
+      filters:
+        # append the timezone used by the tracker
+        - name: append
+          args: " +08:00"
+        - name: dateparse 
+          args: "2006-01-02 15:04:05 -07:00"
+    # [OPTIONAL] Factor for the download volume. In most cases it should be set to "1"
+    # Set to "0" if a torrent is freeleech, "0.5" if only 50% is counted, "0.75" if only 25% is counted.
+    downloadvolumefactor:
+      case:
+        img.pro_free: 0
+        img.pro_neutral: 0
+        img.pro_50pctdown: 0.5
+        # default to 1
+        "*": 1
+    # [OPTIONAL] Factor for the upload volume, in most cases it should be set to "1"
+    # Set it to "0" for a torrent that is a neutral leech (upload is not counted), set to "2" for a double upload
+    uploadvolumefactor:
+      case:
+        img.pro_neutral: 0
+        img.pro_2up: 2
+        # default to 1
+        "*": 1
+    # [OPTIONAL] minimum ratio the torrent client must seed
+    minimumratio:
+      text: 1.0
+    # [OPTIONAL] minimum number of seconds the client must seed
       minimumseedtime:
         # 1 day
         text: 86400
-      # [OPTIONAL] description (any other available/relevant information)
-      description:
-        selector: td:nth-child(2)
-        # remove a and img elements to get rid of spurious text
-        remove: a, img
+    # [OPTIONAL] description (any other available/relevant information)
+    description:
+      selector: td:nth-child(2)
+      # remove a and img elements to get rid of spurious text
+      remove: a, img
 ```
 
 Each field starts with the HTML row as value.    
@@ -500,16 +500,16 @@ Finally the resulting value will be processed by the template engine and filter 
 #### Providing the category field with a default value
 In the event that you need to provide a default category due to the possibility that a site may not provide one consistently, you can use the `noappend` modifier, as shown in this example:
 ```yaml
-      category:
-        text: "Other"
-      category|noappend:
-        # try category=
-        optional: true
-        selector: a.label[href*="category="]
-      category|noappend:
-        # try type=
-        optional: true
-        selector: a.label[href*="type="]
+    category:
+      text: "Other"
+    category|noappend:
+      # try category=
+      optional: true
+      selector: a.label[href*="category="]
+    category|noappend:
+      # try type=
+      optional: true
+      selector: a.label[href*="type="]
 ```
 
 ## Download ## 
@@ -523,31 +523,31 @@ Note: Some trackers just omit the download link from the search results but it s
 
 Example of the download block explaining all options:
 ```yaml
-  download:
-    # [OPTIONAL] use HTTP POST instead of GET to download the torrent file
-    method: post 
-    # [OPTIONAL] HTTP request which needs to be done before downloading the file
-    before:
-      # request target
-      path: thanks.php
-      # send via HTTP POST
-      method: post
-      # [OPTIONAL] if the before link requires a query separator other than the default "&" then use this
-      queryseparator: ";"
-      # list of HTTP arguments which will be included
-      inputs:
-        # extract the "id" parameter from the search result download URL query string
-        infohash: "{{ .DownloadUri.Query.id }}"
-        thanks: 1
-    # [OPTIONAL] If an selector is specified the search result download URL will be retrieved and parsed as HTML.
-    # The selector is then applied to get the actual download URL.
-    selector: a[href^="download.php?id="]
-    attribute: href
-    # [OPTIONAL] a list of filters which should be applied to the result of the selector
-    filters:
-      - name: querystring
-        args: url
-      - name: urldecode
+download:
+  # [OPTIONAL] use HTTP POST instead of GET to download the torrent file
+  method: post 
+  # [OPTIONAL] HTTP request which needs to be done before downloading the file
+  before:
+    # request target
+    path: thanks.php
+    # send via HTTP POST
+    method: post
+    # [OPTIONAL] if the before link requires a query separator other than the default "&" then use this
+    queryseparator: ";"
+    # list of HTTP arguments which will be included
+    inputs:
+      # extract the "id" parameter from the search result download URL query string
+      infohash: "{{ .DownloadUri.Query.id }}"
+      thanks: 1
+  # [OPTIONAL] If an selector is specified the search result download URL will be retrieved and parsed as HTML.
+  # The selector is then applied to get the actual download URL.
+  selector: a[href^="download.php?id="]
+  attribute: href
+  # [OPTIONAL] a list of filters which should be applied to the result of the selector
+  filters:
+    - name: querystring
+      args: url
+     - name: urldecode
 ```
 # Template engine #
 The template engine is very basic, and supports the following statements.
@@ -570,12 +570,12 @@ Syntax: `{{ if .Variable }}on true result{{ else }}on false result{{ end }}`
 
 Example:
 ```yaml
-  search:
-    paths:
-      # when .Keywords contains a value
-      # then search.php is used as for the path
-      # otherwise latest.php is used
-      - path: "{{ if .Keywords }}search.php{{else}}latest.php{{end}}"
+search:
+  paths:
+    # when .Keywords contains a value
+    # then search.php is used as for the path
+    # otherwise latest.php is used
+    - path: "{{ if .Keywords }}search.php{{else}}latest.php{{end}}"
 ```
 
 ## if or/and ... else ... end
@@ -584,26 +584,26 @@ These are not true logical OR and AND operators in that they operate on variable
 
 Example of: if or ... else ... end
 ```yaml
-  search:
-    paths:
-      # when any of the 3 vars in brackets has a value 
-      # then set the path to search 
-      # otherwise set it to music
-      - path: "{{ if or (.Query.Album) (.Query.Artist) (.Keywords) }}search{{else}}music{{end}}"
-    inputs:
-      # when either/both of the two query vars in the brackets have a value 
-      # then load whichever vars have a value to the string 
-      # and when neither var has a value then load the value from .Keywords to the string
-      q: "{{ if or (.Query.Album) (.Query.Artist) }}{{ or (.Query.Album) (.Query.Artist) }}{{else}}{{ .Keywords }}{{end}}"
+search:
+  paths:
+    # when any of the 3 vars in brackets has a value 
+    # then set the path to search 
+    # otherwise set it to music
+    - path: "{{ if or (.Query.Album) (.Query.Artist) (.Keywords) }}search{{else}}music{{end}}"
+  inputs:
+    # when either/both of the two query vars in the brackets have a value 
+    # then load whichever vars have a value to the string 
+    # and when neither var has a value then load the value from .Keywords to the string
+    q: "{{ if or (.Query.Album) (.Query.Artist) }}{{ or (.Query.Album) (.Query.Artist) }}{{else}}{{ .Keywords }}{{end}}"
 ```
 Example of: if and ... else ... end
 ```yaml
-      title:
-        # when both the vars in brackets have a value 
-        # then load the value from title_polish to the string
-        # when only one of the vars has a value, or both vars have no value
-        # then load the value from title_phase1 to the string
-        text: "{{ if and (.Config.lang) (.Result.is_polish) }}{{ .Result.title_polish }}{{else}}{{ .Result.title_phase1 }}{{end}}"
+    title:
+      # when both the vars in brackets have a value 
+      # then load the value from title_polish to the string
+      # when only one of the vars has a value, or both vars have no value
+      # then load the value from title_phase1 to the string
+      text: "{{ if and (.Config.lang) (.Result.is_polish) }}{{ .Result.title_polish }}{{else}}{{ .Result.title_phase1 }}{{end}}"
 ```
 ## if eq/ne ... else ... end
 The implementation is based on: https://golang.org/pkg/text/template/#hdr-Functions     
@@ -612,19 +612,19 @@ Supports the use of both variables and strings.
 
 Example of: if eq ... else ... end
 ```yaml
-      size:
-        # when the variable .Result.cat contains the string "series"
-        # then the text string will be set to "512 MB"
-        # otherwise it will be set to "2 GB"
-        text: "{{ if eq .Result.cat \"series\" }}512 MB{{else}}2 GB{{end}}"
+    size:
+      # when the variable .Result.cat contains the string "series"
+      # then the text string will be set to "512 MB"
+      # otherwise it will be set to "2 GB"
+      text: "{{ if eq .Result.cat \"series\" }}512 MB{{else}}2 GB{{end}}"
 ```
 Nesting is supported.
 ```yaml
-      size:
-        # when the variable .Result.cat contains any of the strings "movie", "movie_etc", "movie_eng"
-        # then the text string will be set to "2 GB"
-        # otherwise it will be set to "512 MB"
-        text: "{{ if or (eq .Result.cat \"movie\") (or (eq .Result.cat \"movie_etc\") (eq .Result.cat \"movie_eng\")) }}2 GB{{else}}512 MB{{end}}"
+    size:
+      # when the variable .Result.cat contains any of the strings "movie", "movie_etc", "movie_eng"
+      # then the text string will be set to "2 GB"
+      # otherwise it will be set to "512 MB"
+      text: "{{ if or (eq .Result.cat \"movie\") (or (eq .Result.cat \"movie_etc\") (eq .Result.cat \"movie_eng\")) }}2 GB{{else}}512 MB{{end}}"
 ```
 Special variables .True and .False are available     
 .True contains "True" (which represents a non-empty variable) and     
@@ -707,17 +707,17 @@ note: variables that are not supported are provided by Cardigann for compatibili
 All field results are available to the following fields via the `.Result.$FieldName` variables too.    
 For example:    
 ```yaml
-    fields:
-      title:
-        selector: h3 a
-      subcat:
-        selector: div.box ul li:first-child
-      year:
-        selector: div.box ul li:contains("Year:")
-      quality:
-        selector: div.box ul li:contains("Quality:")
-      description:
-        text: "{{ .Result.subcat }} {{ .Result.year }} {{ .Result.quality }}"
+  fields:
+    title:
+      selector: h3 a
+    subcat:
+      selector: div.box ul li:first-child
+    year:
+      selector: div.box ul li:contains("Year:")
+    quality:
+      selector: div.box ul li:contains("Quality:")
+    description:
+      text: "{{ .Result.subcat }} {{ .Result.year }} {{ .Result.quality }}"
 ```
 ## Variables available in the download block
 Based on the download search field result the following variables are available:
@@ -1091,10 +1091,10 @@ args: [JSONPathExpression, separator]
 
 Example:
 ```yaml
-    # extract HTML code from a JSON response
-    preprocessingfilters:
-      - name: jsonjoinarray
-        args: ["$.result", ""]
+  # extract HTML code from a JSON response
+  preprocessingfilters:
+    - name: jsonjoinarray
+      args: ["$.result", ""]
 ```
 
 ## hexdump ##
