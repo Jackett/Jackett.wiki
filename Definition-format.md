@@ -18,9 +18,9 @@ Text following a `#` (Hash) is a comment, and the ones in the examples below do 
 Each definition must start with a header like this:
 ```yaml
 ---
-# [REQUIRED] Internal name of the indexer, must match the *.yml filename
-# (all lower case, typically the display name without any special characters)
-site: thepiratebay
+# [REQUIRED] Internal name of the indexer, must be unique. Usually its the name of the
+# web site, in lower case, stripped of any special characters and space
+id: thepiratebay
   
 # [REQUIRED]  Display name (The full name of the tracker)
 name: The Pirate Bay
