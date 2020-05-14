@@ -873,7 +873,7 @@ attribute: title
 filters:
   # input: xxxThis Is My Titlexxx
   - name: trim
-    args: ["x"]
+    args: "x"
   # result: This Is My Title
 ```
 
