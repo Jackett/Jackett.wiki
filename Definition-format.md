@@ -113,9 +113,9 @@ Some examples:
 settings:
   # internal variable name
   - name: username
-  # input type
+    # input type
     type: text
-  # Display name
+    # Display name
     label: Username
 
   - name: password
