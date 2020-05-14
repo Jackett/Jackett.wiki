@@ -118,7 +118,7 @@ settings:
   # Display name
     label: Username
 
-   - name: password
+  - name: password
     type: password
     label: Password
 
@@ -129,6 +129,9 @@ settings:
   - name: itorrents-links
     type: checkbox
     label: Add download links via itorrents.org
+    # [OPTIONAL] set the following to true if you want the checkbox to be ticked. 
+    # The checkbox is un-ticked by default
+    default: false
 
   - name: info
     type: info
