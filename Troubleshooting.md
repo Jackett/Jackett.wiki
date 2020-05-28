@@ -288,7 +288,7 @@ Try following these instructions (using a Chrome Browser) for getting the cookie
 4. Click on the **Doc** button
 5. Refresh the page by pressing **F5**
 6. Click on the first entry in the Name column on the left panel
-7. Select the **Headers** tab
+7. Select the **Headers** tab on the right panel
 8. Find 'cookie:' in the **Request Headers** section
 9. Select and Copy the whole cookie string (everything after the `cookie: `)
 10. In the Jackett indexer config cookie box Delete anything already there
