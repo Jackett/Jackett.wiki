@@ -285,9 +285,9 @@ Try following these instructions (using a Chrome Browser) for getting the cookie
 1. Login to the Web Site with your browser using the **Site Link** address you have chosen to use from the Jackett indexer config
 2. Open the **DevTools** panel by pressing **F12**
 3. Select the **Network** tab
-4. Click on the **Doc** button
+4. Click on the **Doc** button (Chrome Browser) or **HTML** button (FireFox Browser)
 5. Refresh the page by pressing **F5**
-6. Click on the first entry in the Name column on the left panel
+6. Click on the first row entry
 7. Select the **Headers** tab on the right panel
 8. Find 'cookie:' in the **Request Headers** section
 9. Select and Copy the whole cookie string (everything after the `cookie: `)
