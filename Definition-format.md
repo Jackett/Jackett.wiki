@@ -483,9 +483,9 @@ search:
     minimumratio:
       text: 1.0
     # [OPTIONAL] minimum number of seconds the client must seed
-      minimumseedtime:
-        # 1 day
-        text: 86400
+    minimumseedtime:
+      # 1 day
+      text: 86400
     # [OPTIONAL] description (any other available/relevant information)
     description:
       selector: td:nth-child(2)
