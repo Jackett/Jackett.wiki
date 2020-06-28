@@ -484,7 +484,7 @@ search:
       text: 1.0
     # [OPTIONAL] minimum number of seconds the client must seed
     minimumseedtime:
-      # 1 day
+      # 1 day (as seconds = 24 x 60 x 60)
       text: 86400
     # [OPTIONAL] description (any other available/relevant information)
     description:
