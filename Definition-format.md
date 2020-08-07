@@ -318,8 +318,8 @@ search:
     # without further escaping (only variables are escaped).
     $raw: "{{ range .Categories }}category[]={{.}}&{{end}}" 
     # If an IMDB ID has been specified use it. Otherwise use the search keywords.
-    search: "{{ if .Query.IMDBID }}{{ .Query.IMDBID }}{{else}}{{ .Keywords }}{{end}}" 
-    imdb_search: "{{ if .Query.IMDBID }}yes{{else}}{{end}}"
+    search: "{{ if .Query.IMDBID }}{{ .Query.IMDBID }}{{ else }}{{ .Keywords }}{{ end }}" 
+    imdb_search: "{{ if .Query.IMDBID }}yes{{ else }}{{ end }}"
     searchin: title
     incldead: 1
   # [OPTIONAL] extra headers which should be included in search requests
@@ -578,7 +578,7 @@ search:
     # when .Keywords contains a value
     # then search.php is used as for the path
     # otherwise latest.php is used
-    - path: "{{ if .Keywords }}search.php{{else}}latest.php{{end}}"
+    - path: "{{ if .Keywords }}search.php{{ else }}latest.php{{ end }}"
 ```
 
 ## if or/and ... else ... end
@@ -592,12 +592,12 @@ search:
     # when any of the 3 vars in brackets has a value 
     # then set the path to search 
     # otherwise set it to music
-    - path: "{{ if or (.Query.Album) (.Query.Artist) (.Keywords) }}search{{else}}music{{end}}"
+    - path: "{{ if or (.Query.Album) (.Query.Artist) (.Keywords) }}search{{ else }}music{{ end }}"
   inputs:
     # when either/both of the two query vars in the brackets have a value 
     # then load whichever vars have a value to the string 
     # and when neither var has a value then load the value from .Keywords to the string
-    q: "{{ if or (.Query.Album) (.Query.Artist) }}{{ or (.Query.Album) (.Query.Artist) }}{{else}}{{ .Keywords }}{{end}}"
+    q: "{{ if or (.Query.Album) (.Query.Artist) }}{{ or (.Query.Album) (.Query.Artist) }}{{ else }}{{ .Keywords }}{{ end }}"
 ```
 Example of: if and ... else ... end
 ```yaml
@@ -606,7 +606,7 @@ Example of: if and ... else ... end
       # then load the value from title_polish to the string
       # when only one of the vars has a value, or both vars have no value
       # then load the value from title_phase1 to the string
-      text: "{{ if and (.Config.lang) (.Result.is_polish) }}{{ .Result.title_polish }}{{else}}{{ .Result.title_phase1 }}{{end}}"
+      text: "{{ if and (.Config.lang) (.Result.is_polish) }}{{ .Result.title_polish }}{{ else }}{{ .Result.title_phase1 }}{{ end }}"
 ```
 ## if eq/ne ... else ... end
 The implementation is based on: https://golang.org/pkg/text/template/#hdr-Functions     
@@ -619,7 +619,7 @@ Example of: if eq ... else ... end
       # when the variable .Result.cat contains the string "series"
       # then the text string will be set to "512 MB"
       # otherwise it will be set to "2 GB"
-      text: "{{ if eq .Result.cat \"series\" }}512 MB{{else}}2 GB{{end}}"
+      text: "{{ if eq .Result.cat \"series\" }}512 MB{{ else }}2 GB{{ end }}"
 ```
 Nesting is supported.
 ```yaml
@@ -627,7 +627,7 @@ Nesting is supported.
       # when the variable .Result.cat contains any of the strings "movie", "movie_etc", "movie_eng"
       # then the text string will be set to "2 GB"
       # otherwise it will be set to "512 MB"
-      text: "{{ if or (eq .Result.cat \"movie\") (or (eq .Result.cat \"movie_etc\") (eq .Result.cat \"movie_eng\")) }}2 GB{{else}}512 MB{{end}}"
+      text: "{{ if or (eq .Result.cat \"movie\") (or (eq .Result.cat \"movie_etc\") (eq .Result.cat \"movie_eng\")) }}2 GB{{ else }}512 MB{{ end }}"
 ```
 Special variables .True and .False are available     
 .True contains "True" (which represents a non-empty variable) and     
@@ -664,7 +664,7 @@ The basic variable substitution operation.
 Syntax: `{{ .Variable }}`
 
 # Variables #
-TODO: more explaination
+TODO: more explanation
 ## Config variables (always available)
 Generated based on the settings section
 ```
