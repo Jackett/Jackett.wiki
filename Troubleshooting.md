@@ -299,8 +299,7 @@ Notes:
 - Be sure to use the Browser from the same machine that is running Jackett, as cookies will rarely work from other platforms.   
 - But if you are running Jackett on a headless server (such as a SeedBox) then if you have SSH access to the SeedBox you can try to configure a SSH tunnel.   
 **This is tricky to configure** but in simple words, it will open a port in the SeedBox and you can use that port as a proxy server. Take a look at [this (English)](https://www.systutorials.com/proxy-using-ssh-tunnel/) or [this (Spanish)](https://www.redeszone.net/tutoriales/servidores/ssh-tunneling/) 
-
-Some web sites generate cookies that are IP locked to the users current IP address. If you are using a VPN then make sure that the VPN is allocating the same server for your Browser as it does for Jackett , otherwise your cookie will not work. 
+- Some web sites generate cookies that are IP locked to the users current IP address. If you are using a VPN then make sure that the VPN is allocating the same server for your Browser as it does for Jackett , otherwise your cookie will not work. 
 
 ### Chrome
 ![Chrome cookies](https://raw.githubusercontent.com/Jackett/Jackett/master/.github/cookies-chrome.png) [Full Size Image](https://raw.githubusercontent.com/Jackett/Jackett/master/.github/cookies-chrome.png)
