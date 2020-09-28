@@ -7,7 +7,7 @@ Here is a list of common error messages that Jackett can generate when Indexers 
 [[An error occurred while sending the request: Error: TrustFailure (Ssl error:number:SSL routines:OPENSSL_internal:CERTIFICATE_VERIFY_FAILED)|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#an-error-occurred-while-sending-the-request-error-trustfailure-ssl-errorssl-routinesopenssl_internalcertificate_verify_failed]]    
 [[An existing connection was forcibly closed by the remote host.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#an-existing-connection-was-forcibly-closed-by-the-remote-host]]    
 [[Authentication failed because the remote party has closed the transport stream.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#authentication-failed-because-the-remote-party-has-closed-the-transport-stream]]    
-[[Clearance failed after 30 attempt(s).|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#clearance-failed-after-30-attempts]]    
+[[Clearance failed after 10 attempt(s).|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#clearance-failed-after-10-attempts]]    
 [[Connection reset by peer: The SSL connection could not be established.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#connection-reset-by-peer-the-ssl-connection-could-not-be-established]]    
 [[Exception (indexer): No such host is known.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#exception-indexer-no-such-host-is-known]]    
 [[Exception (indexer): Ssl error:number:SSL routines:OPENSSL_internal:WRONG_VERSION_NUMBER|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#exception--ssl-errorssl-routinesopenssl_internalwrong_version_number]]    
@@ -85,6 +85,7 @@ See [[How to provide a Jackett Enhanced log for a ticket|https://github.com/Jack
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
 ## Clearance failed after 30 attempt(s).
+## Clearance failed after 10 attempt(s).
 **Also**
 ## Request to url failed (Error Forbidden) - The page is protected by an Cloudflare reCaptcha.
 
@@ -103,7 +104,8 @@ Until Cloudflare lift the blacklist, you could:
 - use your browser to access the site instead
 2. If you are not on the latest version of Jackett then upgrade to see if additional alternate domains are available.
       
-If none of the above helps you bypass the issue, then we are sorry, but there is nothing more the Jackett team can do for you.
+If none of the above helps you bypass the issue, then we are sorry, but there is nothing more the Jackett team can do for you.     
+A experimental solution is being tested with #9029 but this is a long way from getting published.
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
