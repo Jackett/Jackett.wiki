@@ -103,6 +103,7 @@ caps:
     tv-search: [q, season, ep, imdbid]
     movie-search: [q, imdbid]
     music-search: [q, album, artist, label, year]
+    book-search: [q, author, title]
 ```
 
 ## Settings ##
