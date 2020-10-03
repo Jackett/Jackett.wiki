@@ -691,20 +691,21 @@ Generated based on the settings section
 .Query.Extended
 .Query.Categories
 .Query.APIKey
-.Query.TVDBID      # not supported (Cardigann compatibility)
+.Query.TVDBID
 .Query.TVRageID
 .Query.IMDBID      # e.g. tt12345678
 .Query.IMDBIDShort # e.g. 12345678
+.Query.TMDBID
 .Query.TVMazeID    # not supported (Cardigann compatibility)
 .Query.TraktID     # not supported (Cardigann compatibility)
 .Query.Album 
 .Query.Artist
 .Query.Label
 .Query.Track
-.Query.Episode
+.Query.Episode     # EpisodeSearchString, such as S00E00 or S00 or yyyy.MM.dd
 .Query.Author
 .Query.BookTitle
-.Categories
+.Categories        # MappedCategories
 .Query.Keywords    # original keywords
 .Keywords          # keywords after applying the keywordsfilters
 ```
