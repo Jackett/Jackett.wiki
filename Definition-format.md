@@ -702,6 +702,8 @@ Generated based on the settings section
 .Query.Label
 .Query.Track
 .Query.Episode
+.Query.Author
+.Query.BookTitle
 .Categories
 .Query.Keywords    # original keywords
 .Keywords          # keywords after applying the keywordsfilters
