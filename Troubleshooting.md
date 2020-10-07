@@ -90,18 +90,18 @@ See [[How to provide a Jackett Enhanced log for a ticket|https://github.com/Jack
 ## Request to url failed (Error Forbidden) - The page is protected by an Cloudflare reCaptcha.
 
 The Web site that the Indexer is trying to access is using Cloudflare as its server provider.     
-Cloudflare is currently filtering out DDoS robots and has determined that your IP address falls within a block of IP addresses that have been blacklisted for having recently generated an attack on this site.    
+Cloudflare for that Web site is currently filtering out DDoS robots and has determined that your IP address falls within a block of IP addresses that have been blacklisted for having recently generated an attack on this site.    
 Hence Cloudflare issues the ReCaptcha challenge to prove you are human.     
-Jackett cannot currently solve this challenge.     
+Jackett cannot currently solve that particular version of the ReCaptcha challenge.     
 
-Until Cloudflare lift the blacklist, you could: 
+Until Cloudflare lift the blacklist, you could try one or more of the following: 
 1. Assuming you are on the latest version of Jackett (access your Jackett Dashboard, scroll to the bottom for the version and compare it to the version [here](https://github.com/Jackett/Jackett/releases/latest) ), then
-- Refresh your cookie if your indexer requires one (edit the config from your dashboard, and if it requires a cookie then follow the instructions in the config to fetch your new cookie)
-- Use one of the alternate domains (edit the config from your dashboard, any alternate known links are listed there)
-- find a mirror site or proxy site (note this only works for true mirrors or faithful proxies, so do not be surprised if the indexer cannot use them as the HTML that these sites may be using may not be identical to the original)
-- use a proxy/vpn to get a different IP address that is not blacklisted (if you cannot find any servers on your current proxy/VPN that work then consider trying a different proxy/VPN, but note that some Web Site have this protection enabled for all IP addresses, MejorTorrent is one such site) 
-- wait for the blacklist to be revoked (blacklists do not normally last for ever, usually they are lifted within a fortnight or a month at most, however some site do have this protection enabled permanently for all IP addresses)
-- use your browser to access the site instead
+- If your indexer config uses the cookie method for access to the Web site, then refresh your cookie (edit the config from your dashboard, and if it requires a cookie then follow the instructions in the config to fetch your new cookie)
+- Use one of the alternate domains (edit the config from your dashboard, any alternate domain links are listed there, click one to load it into the sitelink box)
+- Find a mirror site or proxy site (note this only works for true mirrors or faithful proxies, so do not be surprised if the indexer cannot use them as the HTML that these sites may be using may not be identical to the original)
+- Use a proxy/vpn to get a different IP address that is not blacklisted (if you cannot find any servers on your current proxy/VPN that work then consider trying a different proxy/VPN, but note that some Web site have this protection enabled for all IP addresses, MejorTorrent is one such site) 
+- Wait for the blacklist to be revoked (blacklists do not normally last for ever, usually they are lifted within a fortnight or a month at most, however some site do have this protection enabled permanently for all IP addresses)
+- Use your browser to access the site instead of Jackett
 2. If you are **not** on the latest version of Jackett then **upgrade** to see if additional alternate domains are available.
       
 If none of the above helps you bypass the issue, then we are sorry, but there is nothing more the Jackett team can do for you.     
