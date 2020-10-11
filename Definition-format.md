@@ -464,7 +464,8 @@ search:
         - name: dateparse 
           args: "2006-01-02 15:04:05 -07:00"
     # [OPTIONAL] Factor for the download volume. In most cases it should be set to "1"
-    # Set to "0" if a torrent is freeleech, "0.5" if only 50% is counted, "0.75" if only 25% is counted.
+    # Set to "0" if a torrent is freeleech, "0.5" if only 50% is counted, "0.75" if only 75% is counted.
+    # if a site states that the download is 75% free then the DLVF is 0.25 (only 25% is counted). 
     downloadvolumefactor:
       case:
         img.pro_free: 0
