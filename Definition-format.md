@@ -402,6 +402,7 @@ search:
         selector: a[href^="magnet:"]
         attribute: href
     # [OPTIONAL] link to a banner image (poster, cover, etc.)
+    #            This will show up (on the Jackett dashboard search page) as a tooltip when you hover over the title
     banner:
       # don't fail if the selector doesn't match
       optional: true
@@ -489,6 +490,7 @@ search:
       # 1 day (as seconds = 24 x 60 x 60)
       text: 86400
     # [OPTIONAL] description (any other available/relevant information)
+    #            This will show up (on the Jacket dashboard search page) as info on a tooltip when you hover over the title
     description:
       selector: td:nth-child(2)
       # remove a and img elements to get rid of spurious text
