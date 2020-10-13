@@ -78,7 +78,7 @@ Next you've to specify the capabilities of the indexer.
 #            Can be a string too.
 # - cat:     [REQUIRED] The corresponding newznab predefined category.
 #            See this list for valid options:
-#            https://github.com/nZEDb/nZEDb/blob/dev/docs/newznab_api_specification.txt#L608-L695
+#            https://newznab.readthedocs.io/en/latest/misc/api/#predefined-categories
 # - desc:    [OPTIONAL] The tracker category name.
 #            If provided it will be used for a 1:1 mapping between
 #            tracker and newznab categories.
