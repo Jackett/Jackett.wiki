@@ -99,7 +99,7 @@ caps:
   # still should specify the correct modes.
   # Especially don't include imdbid if the tracker doesn't support searching by imdbid, similarly tvdbid, tmdbid and rid (TVRage).
   modes:
-    search: [q, imdbid]
+    search: [q]
     tv-search: [q, season, ep, imdbid, tvdbid, rid]
     movie-search: [q, imdbid, tmdbid]
     music-search: [q, album, artist, label, year]
