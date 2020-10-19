@@ -97,10 +97,10 @@ caps:
   # Specify one or more torznab search modes and attributes that are supported by the indexer.
   # Implementation note: Jackett doesn't care very much about this but you
   # still should specify the correct modes.
-  # Especially don't include imdbid if the tracker doesn't support searching by imdbid, similarly tvdbid and tmdbid.
+  # Especially don't include imdbid if the tracker doesn't support searching by imdbid, similarly tvdbid, tmdbid and rid (TVRage).
   modes:
     search: [q, imdbid]
-    tv-search: [q, season, ep, imdbid, tvdbid]
+    tv-search: [q, season, ep, imdbid, tvdbid, rid]
     movie-search: [q, imdbid, tmdbid]
     music-search: [q, album, artist, label, year]
     book-search: [q, author, title]
