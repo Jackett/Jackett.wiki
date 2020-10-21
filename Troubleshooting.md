@@ -105,7 +105,10 @@ Until Cloudflare lift the blacklist, you could try one or more of the following:
 2. If you are **not** on the latest version of Jackett then **upgrade** to see if additional alternate domains are available.
       
 If none of the above helps you bypass the issue, then we are sorry, but there is nothing more the Jackett team can do for you.     
-A experimental solution is being tested with [#9029](https://github.com/Jackett/Jackett/issues/9029) but this is a long way from getting published.
+
+It is currently not possible to solve the new cloudflare challenge with the existing automation library in Jackett.
+An experimental solution is being trailed with #9029 (involving a headless browser proxy server) for users with the knowledge and skills to implement it, and not available for all platforms and unlikely to be published in its current form.
+For the rest of us, you will just have to do without the Jackett indexer for this web site until they drop that DDoS protection. 
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
