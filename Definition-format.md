@@ -142,24 +142,24 @@ settings:
   - name: category-id
     type: select
     label: Category
-    default: "0_0"
+    default: 0_0
     options:
       0_0: "All categories"
-      1_0: "Movies"
-      1_1: "Movies/HD"
+      1_0: Movies
+      1_1: Movies/HD
 
   - name: quality
     type: multi-select
     label: Select one or more quality
     options:
-      "480p": "480p"
-      "720p": "720p"
-      "1080p": "1080p"
-      "2160p": "2160p"
-      "4K": "4K"
+      480p: 480p
+      720p: 720p
+      1080p: 1080p
+      2160p: 2160p
+      4K: 4K
     defaults:
-      - "1080p"
-      - "720p"
+      - 1080p
+      - 720p
 ```
 
 If it's a public tracker and no config settings are needed then set `settings: []` to disable all options.
