@@ -32,7 +32,7 @@ id	title		parentid
 2050	BluRay		2000     
 2060	3D		2000     
 2070	DVD		2000     
-2080	WEBDL		2000     
+2080	WEB-DL		2000     
      
 3000	Audio	     
 3010	MP3		3000     
@@ -69,7 +69,7 @@ id	title		parentid
 6040	x264		6000     
 6045	UHD		6000     
 6050	Other		6000     
-6060	ImgSet		6000     
+6060	ImageSet	6000     
 6070	Pack		6000    
 6080	SD		6000    
 6090	WEBDL		6000     
