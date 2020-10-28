@@ -68,11 +68,11 @@ id	title		parentid
 6030	XviD		6000      
 6040	x264		6000     
 6045	UHD		6000     
-6050	Other		6000     
+6050	Pack		6000     
 6060	ImageSet	6000     
-6070	Pack		6000    
+6070	Other		6000    
 6080	SD		6000    
-6090	WEBDL		6000     
+6090	WEB-DL		6000     
      
 7000	Books	     
 7010	Mags		7000     
