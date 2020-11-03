@@ -415,8 +415,8 @@ search:
     comments:
       selector: a[href^="details.php?id="]
       attribute: href
-    # [OPTIONAL] download link for the torrent file. See the download block documentation for special handling
-    # if a download link is not available you should provide a magnet URI 
+    # [OPTIONAL] download link for the torrent file. See the download block documentation for special handling.
+    # if a download link is not available you should provide a magnet URI or an infohash if neither is available.
     download:
       selector: a[href^="download.php?torrent="]
       attribute: href
@@ -424,8 +424,18 @@ search:
       magnet:
         selector: a[href^="magnet:"]
         attribute: href
+    # [OPTIONAL] auto-generated magnet URI using the infohash
+    # When neither the .torrent link or a magnet URI is available, use the infohash statement to auto-generate a
+    # magnet URI from an infohash. The magnet's &dn= will be loaded from the .Result.title, and a set of ten of
+    # the currently most useful trackers will be added for the &tr= sequence.
+    infohash:
+      selector: a[href^="index.php?page=torrent-details&id="][title]
+      attribute: href
+      filters:
+        - name: querystring
+          args: id
     # [OPTIONAL] link to a banner image (poster, cover, etc.)
-    #            This will show up (on the Jackett dashboard search page) as a tooltip when you hover over the title
+    # This will show up (on the Jackett dashboard search page) as a tooltip when you hover over the title
     banner:
       # don't fail if the selector doesn't match
       optional: true
