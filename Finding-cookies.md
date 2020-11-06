@@ -1,4 +1,5 @@
-Some sites cannot be logged into automatically and require you to login manually then give the cookies to Jackett to work.  This page describes how you do that.
+Some sites cannot be logged into automatically and require you to login manually then give the cookies to Jackett to work.   
+This page describes how you do that.     
 
 ## Chrome
 ![Chrome cookies](https://raw.githubusercontent.com/Jackett/Jackett/master/.github/cookies-chrome.png) [Full Size Image](https://raw.githubusercontent.com/Jackett/Jackett/master/.github/cookies-chrome.png)
