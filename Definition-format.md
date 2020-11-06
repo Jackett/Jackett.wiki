@@ -97,8 +97,8 @@ caps:
   # Specify one or more torznab search modes and attributes that are supported by the indexer.
   # Implementation note: Jackett doesn't care very much about this, but you should still
   # specify the correct modes, as most apps calling Jackett via the Torznab API depend on them.
-  # The q parm is the absolute minimum default parm, and you should only add the others if
-  # the tracker supports searching with them, such as imdbid, and/or tvdbid, tmdbid and rid (TVRage).
+  # The q attribute is the absolute minimum default, and you should only add the others if
+  # the tracker supports searching with them, especially imdbid, tvdbid, tmdbid and rid (TVRage).
   modes:
     search: [q]
     tv-search: [q, season, ep, imdbid, tvdbid, rid]
