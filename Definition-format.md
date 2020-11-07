@@ -435,9 +435,9 @@ search:
       filters:
         - name: querystring
           args: id
-    # [OPTIONAL] link to a banner image (poster, cover, etc.)
+    # [OPTIONAL] link to a poster image (cover, banner, etc.)
     # This will show up (on the Jackett dashboard search page) as a tooltip when you hover over the title
-    banner:
+    poster:
       # don't fail if the selector doesn't match
       optional: true
       selector: a[href^="details.php?id="]
