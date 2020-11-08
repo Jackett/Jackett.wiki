@@ -412,10 +412,6 @@ search:
     details:
       selector: a[href^="details.php?id="]
       attribute: href
-    # [OPTIONAL] link to the comments of the torrent
-    comments:
-      selector: a[href^="details.php?id="]
-      attribute: href
     # [OPTIONAL] download link for the torrent file. See the download block documentation for special handling.
     # if a download link is not available you should provide a magnet URI or an infohash if neither is available.
     download:
