@@ -446,17 +446,22 @@ search:
     # [OPTIONAL] id for imdb.com if e.g. a link is returned then the number is extracted automatically
     # If the selector does not match it is ignored.
     imdb:
-      selector: a[href*="www.imdb.com/title/"]
+      selector: a[href*="imdb.com/title/tt"]
       attribute: href
-    # [OPTIONAL] id for tvrage.com if e.g. a link is returned then the number is extracted automatically
+    # [OPTIONAL] id for tvrage.com if a link is returned then the number is extracted automatically
     # If the selector does not match it is ignored.
     rageid:
-      selector: a[href^="http://www.tvrage.com"]
+      selector: a[href*="tvrage.com/"]
       attribute: href
-    # [OPTIONAL] id for thetvdb.com if e.g. a link is returned then the number is extracted automatically
+    # [OPTIONAL] id for themoviedb.org if a link is returned then the number is extracted automatically
+    # If the selector does not match it is ignored.
+    tmdbid:
+      selector: a[href*="themoviedb.org/movie/"]
+      attribute: href
+    # [OPTIONAL] id for thetvdb.com if a link is returned then the number is extracted automatically
     # If the selector does not match it is ignored.
     tvdbid:
-      selector: a[href^="http://thetvdb.com"]
+      selector: a[href*="thetvdb.com/"]
       attribute: href
     # [OPTIONAL] size of the torrent (units are handled automatically). if the site does not provide a size for all
     # results then a default of "512 MB" is preferred. If the site occasionally has a missing size then "0 B" is usual.
