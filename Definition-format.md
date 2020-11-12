@@ -433,9 +433,8 @@ search:
           args: id
     # [OPTIONAL] link to a poster image (cover, banner, etc.)
     # This will show up (on the Jackett dashboard search page) as a tooltip when you hover over the title
+    # If the selector does not match it is ignored.
     poster:
-      # don't fail if the selector doesn't match
-      optional: true
       selector: a[href^="details.php?id="]
       attribute: onmouseover
       filters:
@@ -445,21 +444,18 @@ search:
         - name: replace
           args: ["./pic/noposter.jpg", ""]
     # [OPTIONAL] id for imdb.com if e.g. a link is returned then the number is extracted automatically
+    # If the selector does not match it is ignored.
     imdb:
-      # don't fail if the selector doesn't match
-      optional: true
       selector: a[href*="www.imdb.com/title/"]
       attribute: href
     # [OPTIONAL] id for tvrage.com if e.g. a link is returned then the number is extracted automatically
+    # If the selector does not match it is ignored.
     rageid:
-      # don't fail if the selector doesn't match
-      optional: true
       selector: a[href^="http://www.tvrage.com"]
       attribute: href
     # [OPTIONAL] id for thetvdb.com if e.g. a link is returned then the number is extracted automatically
+    # If the selector does not match it is ignored.
     tvdbid:
-      # don't fail if the selector doesn't match
-      optional: true
       selector: a[href^="http://thetvdb.com"]
       attribute: href
     # [OPTIONAL] size of the torrent (units are handled automatically). if the site does not provide a size for all
