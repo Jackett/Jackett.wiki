@@ -397,10 +397,9 @@ search:
 
   # [REQUIRED] list of attributes which are extracted for each row
   fields:
-    # [REQUIRED] the title of the torrent
-    title:
-      selector: a[href^="details.php?id="]
     # [OPTIONAL] tracker category id (id field from from caps/categorymappings)
+    # While not required, it is usual to return a category for Torznab apps to use,
+    # so if the site does not provide one in its results then use category Other. 
     category:
       selector: a[href^="browse.php?cat="]
       attribute: href
@@ -408,12 +407,15 @@ search:
         # extract the "cat" parameter from the query string
         - name: querystring
            args: cat
-    # [REQUIRED] link to the details of the torrent
+    # [REQUIRED] the title of the torrent
+    title:
+      selector: a[href^="details.php?id="]
+    # [REQUIRED] link to the site's details page for the torrent
     details:
       selector: a[href^="details.php?id="]
       attribute: href
     # [OPTIONAL] download link for the torrent file. See the download block documentation for special handling.
-    # if a download link is not available you should provide a magnet URI or an infohash if neither is available.
+    # if a download link is not available you should provide a magnet URI, or if neither is available an infohash.
     download:
       selector: a[href^="download.php?torrent="]
       attribute: href
@@ -463,6 +465,16 @@ search:
     tvdbid:
       selector: a[href*="thetvdb.com/"]
       attribute: href
+    # [OPTIONAL] publish date (if the site does not provide a date for all results, then a default of "now" is preferred)
+    date:
+      selector: td:nth-child(4) > span[title]
+      attribute: title
+      filters:
+        # append the timezone used by the tracker
+        - name: append
+          args: " +08:00"
+        - name: dateparse 
+          args: "2006-01-02 15:04:05 -07:00"
     # [OPTIONAL] size of the torrent (units are handled automatically). if the site does not provide a size for all
     # results then a default of "512 MB" is preferred. If the site occasionally has a missing size then "0 B" is usual.
     size:
@@ -485,16 +497,6 @@ search:
     # then a default of "1" is preferred).
     leechers:
       selector: td:nth-child(10)
-    # [OPTIONAL] publish date (if the site does not provide a date for all results, then a default of "now" is preferred)
-    date:
-      selector: td:nth-child(4) > span[title]
-      attribute: title
-      filters:
-        # append the timezone used by the tracker
-        - name: append
-          args: " +08:00"
-        - name: dateparse 
-          args: "2006-01-02 15:04:05 -07:00"
     # [OPTIONAL] Factor for the download volume. In most cases it should be set to "1"
     # Set to "0" if a torrent is freeleech, "0.5" if only 50% is counted, "0.75" if only 75% is counted.
     # if a site states that the download is 75% free then the DLVF is 0.25 (only 25% is counted). 
