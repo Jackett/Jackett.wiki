@@ -93,11 +93,13 @@ id   title
 ***
 Note: 
 When adding cats to yml or C# remember that the classes are **case sensitive**
+YML example:
 ```yml
 caps:
   categorymappings:
     - {id: 8, cat: Books/EBook, desc: "Books (Epub, PDF, CBR)"}
 ```
+C# example:
 ```C#
            AddCategoryMapping(8, TorznabCatType.BooksEBook, "Books (Epub, PDF, CBR)");
 ```
