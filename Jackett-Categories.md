@@ -96,7 +96,6 @@ When adding cats to yml or C# remember that the classes are **case sensitive**
 ```yml
 caps:
   categorymappings:
-    # Anime
     - {id: 8, cat: Books/EBook, desc: "Books (Epub, PDF, CBR)"}
 ```
 ```C#
