@@ -3,88 +3,103 @@ The Categories that Jackett provides are made up as follows:
 - Except that the x999 _Other_ subcategories are ignored.    
 - Then the categories from [Newznab](https://newznab.readthedocs.io/en/latest/misc/api/#predefined-categories) override the list
 - And finally we add our own _Other_ subcategories in the gaps left from both lists.
-
+***
 The current list is as follows     
 ```
-id	title		parentid      
-1000	Console	      
-1010	NDS		1000      
-1020	PSP		1000     
-1030	Wii		1000     
-1040	XBox		1000     
-1050	XBox 360	1000     
-1060	Wiiware		1000     
-1070	XBox 360 DLC	1000     
-1080	PS3		1000     
-1090	Other		1000     
-1110	3DS		1000     
-1120	PS Vita		1000     
-1130	WiiU		1000     
-1140	XBox One	1000     
-1180	PS4		1000     
-     
-2000	Movies	     
-2010	Foreign		2000     
-2020	Other		2000     
-2030	SD		2000     
-2040	HD		2000     
-2045	UHD		2000     
-2050	BluRay		2000     
-2060	3D		2000     
-2070	DVD		2000     
-2080	WEB-DL		2000     
-     
-3000	Audio	     
-3010	MP3		3000     
-3020	Video		3000     
-3030	Audiobook	3000     
-3040	Lossless	3000     
-3050	Other		3000     
-3060	Foreign		3000     
-     
-4000	PC	     
-4010	0day		4000     
-4020	ISO		4000    
-4030	Mac		4000     
-4040	Mobile-Other	4000     
-4050	Games		4000     
-4060	Mobile-iOS	4000     
-4070	Mobile-Android	4000     
-     
-5000	TV	     
-5010	WEB-DL		5000     
-5020	Foreign		5000     
-5030	SD		5000     
-5040	HD		5000     
-5045	UHD		5000     
-5050	Other		5000     
-5060	Sport		5000     
-5070	Anime		5000     
-5080	Documentary	5000      
-      
-6000	XXX	      
-6010	DVD		6000      
-6020	WMV		6000      
-6030	XviD		6000      
-6040	x264		6000     
-6045	UHD		6000     
-6050	Pack		6000     
-6060	ImageSet	6000     
-6070	Other		6000    
-6080	SD		6000    
-6090	WEB-DL		6000     
-     
-7000	Books	     
-7010	Mags		7000     
-7020	EBook		7000     
-7030	Comics		7000     
-7040	Technical	7000     
-7050	Other		7000     
-7060	Foreign		7000     
-    
-8000	Other	      
-8010	Misc		8000    
-8020	Hashed		8000     
-    
-100000-	Custom    
+---- --------------------
+id   title  
+---- --------------------
+1000 Console
+1010 Console/NDS
+1020 Console/PSP
+1030 Console/Wii
+1040 Console/XBox
+1050 Console/XBox 360
+1060 Console/Wiiware
+1070 Console/XBox 360 DLC
+1080 Console/PS3
+1090 Console/Other
+1110 Console/3DS
+1120 Console/PS Vita
+1130 Console/WiiU
+1140 Console/XBox One
+1180 Console/PS4
+ 
+2000 Movies 
+2010 Movies/Foreign
+2020 Movies/Other
+2030 Movies/SD
+2040 Movies/HD
+2045 Movies/UHD
+2050 Movies/BluRay
+2060 Movies/3D
+2070 Movies/DVD
+2080 Movies/WEB-DL
+ 
+3000 Audio 
+3010 Audio/MP3
+3020 Audio/Video
+3030 Audio/Audiobook
+3040 Audio/Lossless
+3050 Audio/Other
+3060 Audio/Foreign
+ 
+4000 PC 
+4010 PC/0day
+4020 PC/ISO
+4030 PC/Mac
+4040 PC/Mobile-Other
+4050 PC/Games
+4060 PC/Mobile-iOS
+4070 PC/Mobile-Android
+ 
+5000 TV 
+5010 TV/WEB-DL
+5020 TV/Foreign
+5030 TV/SD
+5040 TV/HD
+5045 TV/UHD
+5050 TV/Other
+5060 TV/Sport
+5070 TV/Anime
+5080 TV/Documentary
+ 
+6000 XXX 
+6010 XXX/DVD
+6020 XXX/WMV
+6030 XXX/XviD
+6040 XXX/x264
+6045 XXX/UHD
+6050 XXX/Pack
+6060 XXX/ImageSet
+6070 XXX/Other
+6080 XXX/SD
+6090 XXX/WEB-DL
+ 
+7000 Books 
+7010 Books/Mags
+7020 Books/EBook
+7030 Books/Comics
+7040 Books/Technical
+7050 Books/Other
+7060 Books/Foreign
+ 
+8000 Other 
+8010 Other/Misc 
+8020 Other/Hashed
+ 
+100000- Custom   
 ```
+***
+Note: 
+When adding cats to yml or C# remember that the classes are **case sensitive**
+```yml
+caps:
+  categorymappings:
+    # Anime
+    - {id: 8, cat: Books/EBook, desc: "Books (Epub, PDF, CBR)"}
+```
+```C#
+           AddCategoryMapping(8, TorznabCatType.BooksEBook, "Books (Epub, PDF, CBR)");
+```
+For example, `Books/Ebook` or `TorznabCatType.booksEbook` are not valid.
