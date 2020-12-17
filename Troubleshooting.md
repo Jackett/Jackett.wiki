@@ -154,11 +154,16 @@ If however, more than one indexer is reporting this error, then the next most li
 ***
 ## FlareSolverr was able to process the request, but a captcha was detected. Captcha detected but no automatic solver is configured.
 
-Install and configure a [Captcha Solver](https://github.com/FlareSolverr/FlareSolverr#captcha-solvers), or wait for the site to drop their captcha check.
+A Jackett indexer attempted to access a web site that is protected by an image captcha challenge.    
 
-If you are using hcaptcha-solver, this may not currently work - https://github.com/FlareSolverr/FlareSolverr/issues/31
+This error occurs because in most cases FlareSolverr cannot solve these kinds of challenges.     
+Review the FlareSolverr documentation to configure a captcha resolution service. Please do not report this issue on Jackett.    
 
-Support for other captcha solvers will be added in future - https://github.com/FlareSolverr/FlareSolverr/issues/24     
+Install and configure a [Captcha Solver](https://github.com/FlareSolverr/FlareSolverr#captcha-solvers), or wait for the site to drop their captcha challenge.
+
+If you are using hcaptcha-solver, this may not currently work, see issue [#31](https://github.com/FlareSolverr/FlareSolverr/issues/31)
+
+Support for other captcha solvers will be added in future, see issue [#24](https://github.com/FlareSolverr/FlareSolverr/issues/24)     
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
