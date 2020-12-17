@@ -116,13 +116,21 @@ For the rest of us, you will just have to do without the Jackett indexer for thi
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
 ## Challenge detected but FlareSolverr is not configured.
+**Also**
+## Error connecting to FlareSolverr server:
 
-Install and configure [FlareSolverr](https://github.com/Jackett/Jackett#configuring-flaresolverr), or wait for the site to drop their Cloudflare protection.
+A Jackett indexer attempted to access a web site that is protected by Cloudflare's DDoS protection.    
+This error can occur when either:
+ a) You have not installed and configured FlareSolverr     
+or      
+ b) you have set up Jackett to use FlareSolverr, but the FlareSolverr server is not running, or has not been configured yet, or has been incorrectly configured.    
 
-If you have FlareSolverr installed and are receiving this message, check that what you set as the FlareSolverr API URL in Jackett is correct, e.g. http://192.168.0.2:8191
+You can wait for the site to drop their Cloudflare protection, or    
+Install and configure [FlareSolverr](https://github.com/Jackett/Jackett#configuring-flaresolverr).
 
-If you access this URL in a browser, you should see:
-```
+If you have FlareSolverr installed and are receiving this message, check that the Jackett Dashboard **FlareSolverr API URL** is correctly set, e.g. http://192.168.0.2:8191    
+To testm access this URL in a browser, and you should see:
+```JSON
 {"status":"error","message":"Body must be in JSON format","startTimestamp":1608033136028,"endTimestamp":1608033136028,"version":"1.2.0"}
 ```
 
