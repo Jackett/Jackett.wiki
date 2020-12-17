@@ -7,10 +7,12 @@ Here is a list of common error messages that Jackett can generate when Indexers 
 [[An error occurred while sending the request: Error: TrustFailure (Ssl error:number:SSL routines:OPENSSL_internal:CERTIFICATE_VERIFY_FAILED)|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#an-error-occurred-while-sending-the-request-error-trustfailure-ssl-errorssl-routinesopenssl_internalcertificate_verify_failed]]    
 [[An existing connection was forcibly closed by the remote host.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#an-existing-connection-was-forcibly-closed-by-the-remote-host]]    
 [[Authentication failed because the remote party has closed the transport stream.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#authentication-failed-because-the-remote-party-has-closed-the-transport-stream]]    
+[[Challenge detected but FlareSolverr is not configured.|]]    
 [[Clearance failed after 10 attempt(s).|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#clearance-failed-after-10-attempts]]    
 [[Connection reset by peer: The SSL connection could not be established.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#connection-reset-by-peer-the-ssl-connection-could-not-be-established]]    
 [[Exception (indexer): No such host is known.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#exception-indexer-no-such-host-is-known]]    
 [[Exception (indexer): Ssl error:number:SSL routines:OPENSSL_internal:WRONG_VERSION_NUMBER|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#exception--ssl-errorssl-routinesopenssl_internalwrong_version_number]]    
+[[FlareSolverr was able to process the request, but a captcha was detected. Captcha detected but no automatic solver is configured.|]]    
 [[Got redirected to another domain.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#got-redirected-to-another-domain]]    
 [[Input string was not in a correct format.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#input-string-was-not-in-a-correct-format]]    
 [[Login Failed: Got redirected.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#login-failed-got-redirected]]    
@@ -22,6 +24,7 @@ Here is a list of common error messages that Jackett can generate when Indexers 
 [[Request to url failed (Error 522) - The tracker seems to be down.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#request-to-url-failed-error-522---the-tracker-seems-to-be-down]]   
 [[Request to url failed (Error Forbidden) - The page is protected by an Cloudflare reCaptcha.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#request-to-url-failed-error-forbidden---the-page-is-protected-by-an-cloudflare-recaptcha]]    
 [[Resource temporarily unavailable.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#resource-temporarily-unavailable]]   
+[[The cookies provided by FlareSolverr are not valid|]]    
 [[The operation was canceled.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#the-operation-was-canceled]]    
 [[Your cookie did not work.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#your-cookie-did-not-work]]   
 [[Your cookie did not work: The SSL connection could not be established.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#your-cookie-did-not-work-the-ssl-connection-could-not-be-established]]    
@@ -112,6 +115,12 @@ For the rest of us, you will just have to do without the Jackett indexer for thi
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
+## Challenge detected but FlareSolverr is not configured.
+
+tbd     
+
+[[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
+***
 ## Exception (indexer): No such host is known.
 If it is only this Indexer that is returning this error then the most likely reason is that the domain that this indexer is using for its **SiteLink** has been dropped by your DNS provider.
 - In which case:
@@ -123,6 +132,12 @@ If it is only this Indexer that is returning this error then the most likely rea
 If however, more than one indexer is reporting this error, then the next most likely explanation is that you are having some kind of issue with reaching your DNS provider, or perhaps your ISP provider is blocking your access to these sites.
 - Use a Browser on the same machine that is running Jackett, access the Site using the same address as the Indexer's config **SiteLink** and confirm that this is the case. A possible solution you can try is to stop using the DNS provided by your ISP and switch to one of the public ones from Google (8.8.8.8 and 8.8.4.4) or Cloudflare (1.1.1.1 and 1.0.0.1). 
 - An alternate approach is to use a VPN or proxy.     
+
+[[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
+***
+## FlareSolverr was able to process the request, but a captcha was detected. Captcha detected but no automatic solver is configured.
+
+tbd     
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
@@ -250,6 +265,12 @@ Almost always its a DNS issue.
 Most times the issue resolves itself, especially after a docker upgrade to the next release.      
 For when it does not go away, then usually following [Fix Docker's networking DNS config](https://development.robinwinslow.uk/2016/06/23/fix-docker-networking-dns/) helps to resolve.    
 Usually adding a Secondary DNS helps.     
+
+[[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
+***
+## The cookies provided by FlareSolverr are not valid.
+
+tbd     
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
