@@ -25,7 +25,7 @@ Here is a list of common error messages that Jackett can generate when Indexers 
 [[Request to url failed (Error 522) - The tracker seems to be down.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#request-to-url-failed-error-522---the-tracker-seems-to-be-down]]   
 [[Request to url failed (Error Forbidden) - The page is protected by an Cloudflare reCaptcha.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#request-to-url-failed-error-forbidden---the-page-is-protected-by-an-cloudflare-recaptcha]]    
 [[Resource temporarily unavailable.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#resource-temporarily-unavailable]]   
-[[The cookies provided by FlareSolverr are not valid|https://github.com/Jackett/Jackett/wiki/Troubleshooting#the-cookies-provided-by-flaresolverr-are-not-valid]]    
+[[The cookies provided by FlareSolverr are not valid.|https://github.com/Jackett/Jackett/wiki/Troubleshooting#the-cookies-provided-by-flaresolverr-are-not-valid]]    
 [[The operation was canceled.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#the-operation-was-canceled]]    
 [[Your cookie did not work.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#your-cookie-did-not-work]]   
 [[Your cookie did not work: The SSL connection could not be established.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#your-cookie-did-not-work-the-ssl-connection-could-not-be-established]]    
@@ -296,7 +296,7 @@ Usually adding a Secondary DNS helps.
 ***
 ## The cookies provided by FlareSolverr are not valid.
 
-In most cases this error is caused because Jackett and FlareSolverr are on different networks, or because you are using Proxy or VPN.     
+In most cases this error is caused when Jackett and FlareSolverr are on different networks, or because you are using Proxy or VPN.     
 Make sure both services are on the same network.     
 FlareSolverr does not support Proxy (link). If both services are on the same network and proxy is disabled, please open a new issue in FlareSolverr [here](https://github.com/FlareSolverr/FlareSolverr/issues/new) with include the affected web site the indexer was using.    
 
