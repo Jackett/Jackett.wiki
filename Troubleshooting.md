@@ -129,13 +129,12 @@ or
 You can wait for the site to drop their Cloudflare protection, or Install and configure [FlareSolverr](https://github.com/Jackett/Jackett#configuring-flaresolverr).     
 
 If you have FlareSolverr installed and are receiving this message, check that the Jackett Dashboard **FlareSolverr API URL** is correctly set, e.g. http://192.168.0.2:8191    
-To test, access this URL in a browser, and you should see:     
+To test, access the FlareSolverr API URL in a browser, and you should see something similar to:     
 ```JSON
 {"status":"error","message":"Body must be in JSON format","startTimestamp":1608033136028,"endTimestamp":1608033136028,"version":"1.2.0"}
 ```
 
-_[That won't work for those using internal Docker IPs - 172.*]_     
-_[Not sure if a comment about port forwarding for firewalled devices is needed]_     
+_[Note this won't work for those using internal Docker IPs - 172.*]_     
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
