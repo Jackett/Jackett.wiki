@@ -121,22 +121,21 @@ For the rest of us, you will just have to do without the Jackett indexer for thi
 ## Error connecting to FlareSolverr server:
 
 A Jackett indexer attempted to access a web site that is protected by Cloudflare's DDoS protection.    
-This error can occur when either:
+This error can occur when either:     
  a) You have not installed and configured FlareSolverr     
 or      
  b) you have set up Jackett to use FlareSolverr, but the FlareSolverr server is not running, or has not been configured yet, or has been incorrectly configured.    
 
-You can wait for the site to drop their Cloudflare protection, or    
-Install and configure [FlareSolverr](https://github.com/Jackett/Jackett#configuring-flaresolverr).
+You can wait for the site to drop their Cloudflare protection, or Install and configure [FlareSolverr](https://github.com/Jackett/Jackett#configuring-flaresolverr).     
 
 If you have FlareSolverr installed and are receiving this message, check that the Jackett Dashboard **FlareSolverr API URL** is correctly set, e.g. http://192.168.0.2:8191    
-To testm access this URL in a browser, and you should see:
+To test, access this URL in a browser, and you should see:     
 ```JSON
 {"status":"error","message":"Body must be in JSON format","startTimestamp":1608033136028,"endTimestamp":1608033136028,"version":"1.2.0"}
 ```
 
-_[That won't work for those using internal Docker IPs - 172.*]
-[Not sure if a comment about port forwarding for firewalled devices is needed]_     
+_[That won't work for those using internal Docker IPs - 172.*]_     
+_[Not sure if a comment about port forwarding for firewalled devices is needed]_     
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
