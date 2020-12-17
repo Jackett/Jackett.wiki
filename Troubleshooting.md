@@ -117,7 +117,17 @@ For the rest of us, you will just have to do without the Jackett indexer for thi
 ***
 ## Challenge detected but FlareSolverr is not configured.
 
-tbd     
+Install and configure [FlareSolverr](https://github.com/Jackett/Jackett#configuring-flaresolverr), or wait for the site to drop their Cloudflare protection.
+
+If you have FlareSolverr installed and are receiving this message, check that what you set as the FlareSolverr API URL in Jackett is correct, e.g. http://192.168.0.2:8191
+
+If you access this URL in a browser, you should see:
+```
+{"status":"error","message":"Body must be in JSON format","startTimestamp":1608033136028,"endTimestamp":1608033136028,"version":"1.2.0"}
+```
+
+_[That won't work for those using internal Docker IPs - 172.*]
+[Not sure if a comment about port forwarding for firewalled devices is needed]_     
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
@@ -137,7 +147,11 @@ If however, more than one indexer is reporting this error, then the next most li
 ***
 ## FlareSolverr was able to process the request, but a captcha was detected. Captcha detected but no automatic solver is configured.
 
-tbd     
+Install and configure a [Captcha Solver](https://github.com/FlareSolverr/FlareSolverr#captcha-solvers), or wait for the site to drop their captcha check.
+
+If you are using hcaptcha-solver, this may not currently work - https://github.com/FlareSolverr/FlareSolverr/issues/31
+
+Support for other captcha solvers will be added in future - https://github.com/FlareSolverr/FlareSolverr/issues/24     
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
@@ -270,7 +284,11 @@ Usually adding a Secondary DNS helps.
 ***
 ## The cookies provided by FlareSolverr are not valid.
 
-tbd     
+If you are using a proxy/VPN in Jackett, see https://github.com/FlareSolverr/FlareSolverr/issues/25 and https://github.com/FlareSolverr/FlareSolverr/issues/26 for updates.
+
+If not, ensure FlareSolverr and Jackett are on the same device, as the cookies may rely on IP address, screen resolution, and other identifiers.
+
+_[Not sure what the solution is for those having to use separate devices.]_   
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
