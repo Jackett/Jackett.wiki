@@ -296,11 +296,13 @@ Usually adding a Secondary DNS helps.
 ***
 ## The cookies provided by FlareSolverr are not valid.
 
-If you are using a proxy/VPN in Jackett, see https://github.com/FlareSolverr/FlareSolverr/issues/25 and https://github.com/FlareSolverr/FlareSolverr/issues/26 for updates.
+In most cases this error is caused because Jackett and FlareSolverr are on different networks, or because you are using Proxy or VPN.     
+Make sure both services are on the same network.     
+FlareSolverr does not support Proxy (link). If both services are on the same network and proxy is disabled, please open a new issue in FlareSolverr [here](https://github.com/FlareSolverr/FlareSolverr/issues/new) with include the affected web site the indexer was using.    
 
-If not, ensure FlareSolverr and Jackett are on the same device, as the cookies may rely on IP address, screen resolution, and other identifiers.
+If you are using a proxy/VPN in Jackett, see issue [#25](https://github.com/FlareSolverr/FlareSolverr/issues/25) and issue [#26](https://github.com/FlareSolverr/FlareSolverr/issues/26) for updates.     
 
-_[Not sure what the solution is for those having to use separate devices.]_   
+If not, ensure FlareSolverr and Jackett are on the same device, as the cookies may rely on the IP address, screen resolution, and other identifiers.     
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
