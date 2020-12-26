@@ -3,7 +3,7 @@ Here is a list of common error messages that Jackett can generate when Indexers 
 # Index
 [[401 Unauthorized, check your credentials.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#401-unauthorized-check-your-credentials]]    
 [[A connection attempt failed|https://github.com/Jackett/Jackett/wiki/TroubleShooting#a-connection-attempt-failed]]    
-[[A task was canceled.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#a-task-was-canceled]]    
+[[A task was cancelled.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#a-task-was-cancelled]]    
 [[An error occurred while sending the request: Error: TrustFailure (Ssl error:number:SSL routines:OPENSSL_internal:CERTIFICATE_VERIFY_FAILED)|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#an-error-occurred-while-sending-the-request-error-trustfailure-ssl-errorssl-routinesopenssl_internalcertificate_verify_failed]]    
 [[An existing connection was forcibly closed by the remote host.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#an-existing-connection-was-forcibly-closed-by-the-remote-host]]    
 [[Authentication failed because the remote party has closed the transport stream.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#authentication-failed-because-the-remote-party-has-closed-the-transport-stream]]    
@@ -26,7 +26,7 @@ Here is a list of common error messages that Jackett can generate when Indexers 
 [[Request to url failed (Error Forbidden) - The page is protected by an Cloudflare reCaptcha.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#request-to-url-failed-error-forbidden---the-page-is-protected-by-an-cloudflare-recaptcha]]    
 [[Resource temporarily unavailable.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#resource-temporarily-unavailable]]   
 [[The cookies provided by FlareSolverr are not valid.|https://github.com/Jackett/Jackett/wiki/Troubleshooting#the-cookies-provided-by-flaresolverr-are-not-valid]]    
-[[The operation was canceled.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#the-operation-was-canceled]]    
+[[The operation was cancelled.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#the-operation-was-cancelled]]    
 [[Your cookie did not work.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#your-cookie-did-not-work]]   
 [[Your cookie did not work: The SSL connection could not be established.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#your-cookie-did-not-work-the-ssl-connection-could-not-be-established]]    
 ***
