@@ -48,10 +48,10 @@ See [[How to provide a Jackett Enhanced log for a ticket|https://github.com/Jack
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
-## A task was canceled.
-**Also**
-## The operation was canceled.
-**Also**
+## A task was cancelled.
+**See below**
+## The operation was cancelled.
+**See below**
 ## A connection attempt failed.
 
 Cancelled tasks errors happen when Jackett gives up waiting for a response from a http GET when there is no reply within the default time limit.     
@@ -72,9 +72,9 @@ See [[How to provide a Jackett Enhanced log for a ticket|https://github.com/Jack
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
 ## An existing connection was forcibly closed by the remote host.
-**Also**
+**See below**
 ## No connection could be made because the target machine actively refused it
-**Also**
+**See below**
 ## Authentication failed because the remote party has closed the transport stream
 
 This type of error is almost always a problem outside of Jackett's control.     
@@ -90,7 +90,7 @@ See [[How to provide a Jackett Enhanced log for a ticket|https://github.com/Jack
 ***
 ## Clearance failed after 30 attempt(s).
 ## Clearance failed after 10 attempt(s).
-**Also**
+**See below**
 ## Request to url failed (Error Forbidden) - The page is protected by an Cloudflare reCaptcha.
 
 The Web site that the Indexer is trying to access is using Cloudflare as its server provider.     
@@ -117,7 +117,7 @@ For the rest of us, you will just have to do without the Jackett indexer for thi
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
 ## Challenge detected but FlareSolverr is not configured.
-**Also**
+**See below**
 ## Error connecting to FlareSolverr server:
 
 A Jackett indexer attempted to access a web site that is protected by Cloudflare's DDoS protection.    
@@ -215,9 +215,9 @@ See [[How to provide a Jackett Enhanced log for a ticket|https://github.com/Jack
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
 ## Login failed: No form found on url.
-**Also**
+**See below**
 ## Login Failed, got redirected.
-**Also**
+**See below**
 ## Login Failed: Selector.
 This is usually caused by the Web Site preventing access to the torrent browser page.    
 
@@ -305,13 +305,13 @@ If not, ensure FlareSolverr and Jackett are on the same device, as the cookies m
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
 ## An error occurred while sending the request: Error: TrustFailure (Ssl error:<number>:SSL routines:OPENSSL_internal:CERTIFICATE_VERIFY_FAILED)
-**Also**
+**See below**
 ## Connection reset by peer: The SSL connection could not be established.
-**Also**
+**See below**
 ## Exception (<indexer>): Ssl error:<number>:SSL routines:OPENSSL_internal:CERTIFICATE_VERIFY_FAILED
-**Also**
+**See below**
 ## Exception (<indexer>): Ssl error:<number>:SSL routines:OPENSSL_internal:WRONG_VERSION_NUMBER
-**Also**
+**See below**
 ## Your cookie did not work: The SSL connection could not be established.
 These errors occur mostly with users of the **Mono** dependent version of Jackett.     
 More rarely are users of certain VPN/proxy providers. For VPN/proxy users the solution is usually to switch to another provider.     
@@ -378,7 +378,7 @@ Notes:
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
 ## How to turn on Enhanced logging
-Also
+**See below**
 ## How to provide a Jackett Enhanced log for a ticket     
 1. scroll down to the bottom of the Jackett Dashboard and *tick* the *enhanced Logging* checkbox
 2. scroll up a bit and *click* on the *apply server settings* button
