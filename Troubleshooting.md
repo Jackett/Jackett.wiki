@@ -132,7 +132,7 @@ You can wait for the site to drop their Cloudflare protection, or Install and co
 If you have FlareSolverr installed and are receiving this message, check that the Jackett Dashboard **FlareSolverr API URL** is correctly set, e.g. http://192.168.0.2:8191    
 To test, access the FlareSolverr API URL in a browser, and you should see something similar to:     
 ```JSON
-{"status":"error","message":"Body must be in JSON format","startTimestamp":1608033136028,"endTimestamp":1608033136028,"version":"1.2.0"}
+{"status":"ok","message":"FlareSolverr is ready!","startTimestamp":1610010715280,"endTimestamp":1610010715588,"version":"v1.2.1"}
 ```
 
 _[Note this won't work for those using internal Docker IPs - 172.*]_     
