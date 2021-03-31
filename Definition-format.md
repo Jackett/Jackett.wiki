@@ -106,7 +106,7 @@ caps:
     music-search: [q, album, artist, label, year]
     book-search: [q, author, title]
 ```
-
+A list of the categories that Jackett can define are available [here](https://github.com/Jackett/Jackett/wiki/Jackett-Categories)
 ## Settings ##
 
 Optionally you can specify which config options should be available for the indexer. If the settings block is not specified, the defaults are used (username and password).
