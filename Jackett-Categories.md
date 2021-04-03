@@ -103,4 +103,6 @@ C# example:
 ```C#
            AddCategoryMapping(8, TorznabCatType.BooksEBook, "Books (Epub, PDF, CBR)");
 ```
-For example, `Books/Ebook` or `TorznabCatType.booksEbook` are not valid.
+For example, `Books/Ebook` or `TorznabCatType.booksEbook` are not valid.      
+ 
+Also for C# the CatType do not have spaces or dashed, eg `ConsoleXBox360DLC` or `MoviesWEBDL`
