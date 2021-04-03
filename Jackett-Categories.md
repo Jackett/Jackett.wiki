@@ -105,4 +105,4 @@ C# example:
 ```
 For example, `Books/Ebook` or `TorznabCatType.booksEbook` are not valid.      
  
-Also for C# the CatType do not have spaces or dashed, eg `ConsoleXBox360DLC` or `MoviesWEBDL`
+Also for C# the CatType do not have spaces, slashes  or dashes, eg `ConsoleXBox360DLC` or `MoviesWEBDL`
