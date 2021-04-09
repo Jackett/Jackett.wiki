@@ -124,10 +124,13 @@ For the rest of us, you will just have to do without the Jackett indexer for thi
 A Jackett indexer attempted to access a web site that is protected by Cloudflare's DDoS protection.    
 This error can occur when either:     
  a) You have not installed and configured FlareSolverr     
-or      
+ or      
  b) you have set up Jackett to use FlareSolverr, but the FlareSolverr server is not running, or has not been configured yet, or has been incorrectly configured.    
 
-You can wait for the site to drop their Cloudflare protection, or Install and configure [FlareSolverr](https://github.com/Jackett/Jackett#configuring-flaresolverr).     
+Use your Jackett Dashboard to edit that indexer's config. See if there are alternate site links available, and try them out. If all the alternates are using Cloudflare then either:       
+ a) Wait for the site to drop their Cloudflare protection,       
+ or      
+ b) Install and configure [FlareSolverr](https://github.com/Jackett/Jackett#configuring-flaresolverr).     
 
 If you have FlareSolverr installed and are receiving this message, check that the Jackett Dashboard **FlareSolverr API URL** is correctly set, e.g. http://192.168.0.2:8191    
 To test, access the FlareSolverr API URL in a browser, and you should see something similar to:     
