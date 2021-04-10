@@ -319,7 +319,7 @@ If not, ensure FlareSolverr and Jackett are on the same device, as the cookies m
 [[Click here|https://github.com/Jackett/Jackett/wiki/Troubleshooting#your-cookie-did-not-work-the-ssl-connection-could-not-be-established]]
 ## Your cookie did not work: The SSL connection could not be established.
 These errors occur mostly with users of the **Mono** dependent version of Jackett.     
-More rarely are users of certain VPN/proxy providers. For VPN/proxy users the solution is usually to switch to another provider.     
+More rarely for users of certain VPN/proxy providers. For VPN/proxy users the solution is usually to switch to another provider.     
 
 For Mono users, we recommend that if at all possible, you consider upgrading to one of the Jackett **.Net Core** versions.     
 For Linux check [supported OS](https://github.com/dotnet/core/blob/master/release-notes/3.1/3.1-supported-os.md#linux)     
