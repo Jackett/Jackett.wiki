@@ -290,9 +290,10 @@ You can:
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
 ## Resource temporarily unavailable.
+Almost always a DNS issue.    
 This seems to occur mostly to users of the Docker image of Jackett from [linuxserver.io](https://linuxserver.io/).     
-Almost always its a DNS issue.      
-Most times the issue resolves itself, especially after a docker upgrade to the next release.      
+Often, simply rebooting your computer will resolve the problem.    
+Most times the issue resolves after a docker upgrade to the next release.      
 For when it does not go away, then usually following [Fix Docker's networking DNS config](https://development.robinwinslow.uk/2016/06/23/fix-docker-networking-dns/) helps to resolve.    
 Usually adding a Secondary DNS helps.     
 
