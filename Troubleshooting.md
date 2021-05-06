@@ -63,7 +63,7 @@ Possible reasons:
 - Your computer's firewall or Anti-Malware software or Router is blocking Jacket from accessing the WAN or the Port (access your security app, check the logs and add the required exception rule to allow access).
 - Your VPN or Proxy is broken or disconnected your session (Access the site via a Browser on the same machine that is running Jackett, and through the same VPN or proxy as Jackett, and if it does not work then sort out your VPN / proxy problem). 
 - The Docker version of Jackett is unable to access your Network. Do all the other Jackett Indexer fail with the same problem? (Sometimes fetching the latest docker image will resolve this issue).
-- The web site is filtering out non-local IP addresses. Some site such a Zelka for example, block non-Bulgarian IP addresses. Use a VPN where you can specify a server using an IP that will pass the Web site's filter.
+- The web site is filtering out non-local IP addresses. Some site such a Zelka for example, block non-Bulgarian IP addresses. Use a VPN service where you can specify a server using an IP that will pass the Web site's filter.
 
 If all the above does not apply to you, then the next thing to do is to provide an **enhanced** log so that the Jackett team can investigate.    
 See [[How to provide a Jackett Enhanced log for a ticket|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#how-to-provide-a-jackett-enhanced-log-for-a-ticket]]
@@ -78,7 +78,7 @@ See [[How to provide a Jackett Enhanced log for a ticket|https://github.com/Jack
 
 This type of error is almost always a problem outside of Jackett's control.     
 Usually caused by one of the following:
-- The site is being blocked by an ISP provider. Use a Browser on the same machine that is running Jackett, access the Site using the same address as the Indexer's config **SiteLink** and confirm that this is the case. Try using any of the **Alternate Site Links** in the indexer config and see if they work for you.  Another possible solution you can try is to stop using the DNS provided by your ISP and switch to one of the public ones from [Cloudflare](https://developers.cloudflare.com/1.1.1.1/setting-up-1.1.1.1) (1.1.1.1 and 1.0.0.1) or [Google](https://developers.google.com/speed/public-dns/docs/using) (8.8.8.8 and 8.8.4.4) or [Quad9](https://www.quad9.net/) (9.9.9.9 and 149.112.112.112). An alternate approach is to use a VPN or proxy.     
+- The site is being blocked by an ISP provider. Use a Browser on the same machine that is running Jackett, access the Site using the same address as the Indexer's config **SiteLink** and confirm that this is the case. Try using any of the **Alternate Site Links** in the indexer config and see if they work for you.  Another possible solution you can try is to stop using the DNS provided by your ISP and switch to one of the public ones from [Cloudflare](https://developers.cloudflare.com/1.1.1.1/setting-up-1.1.1.1) (1.1.1.1 and 1.0.0.1) or [Google](https://developers.google.com/speed/public-dns/docs/using) (8.8.8.8 and 8.8.4.4) or [Quad9](https://www.quad9.net/) (9.9.9.9 and 149.112.112.112). An alternate approach is to use a VPN service or a proxy server.     
 - One of the following: Firewall, anti-malware, Ad-blocker, Accountability app. Review your security app and add the required rule to allow Jackett access to the WAN, and/or the port and/or the site's address, whichever is relevant.
 - The site is broken, their server is terminating the connection due to some internal error. Use a Browser on the same machine that is running Jackett, access the Site using the same address as the Indexer's config **SiteLink** and confirm that this is the case. Edit the indexer config and see if there is any alternate SiteLinks you can try instead. If there are none, then there is nothing you can do about this but wait for the provider to fix.
 
@@ -151,7 +151,7 @@ If it is only this Indexer that is returning this error then the most likely rea
 
 If however, more than one indexer is reporting this error, then the next most likely explanation is that you are having some kind of issue with reaching your DNS provider, or perhaps your ISP provider is blocking your access to these sites.
 - Use a Browser on the same machine that is running Jackett, access the Site using the same address as the Indexer's config **SiteLink** and confirm that this is the case. A possible solution you can try is to stop using the DNS provided by your ISP and switch to one of the public ones from [Cloudflare](https://developers.cloudflare.com/1.1.1.1/setting-up-1.1.1.1) (1.1.1.1 and 1.0.0.1) or [Google](https://developers.google.com/speed/public-dns/docs/using) (8.8.8.8 and 8.8.4.4) or [Quad9](https://www.quad9.net/) (9.9.9.9 and 149.112.112.112). 
-- An alternate approach is to use a VPN or proxy.     
+- An alternate approach is to use a VPN service or a proxy server.     
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
@@ -300,7 +300,7 @@ Usually adding a Secondary DNS helps.
 ***
 ## The cookies provided by FlareSolverr are not valid.
 
-In most cases this error is caused when Jackett and FlareSolverr are on different networks, or because you are using Proxy or VPN.     
+In most cases this error is caused when Jackett and FlareSolverr are on different networks, or because you are using a Proxy server or a VPN service.     
 Make sure both services are on the same network.     
 FlareSolverr does not currently support Proxy use, see issue [#26](https://github.com/FlareSolverr/FlareSolverr/issues/26) for updates. If both services are on the same network and proxy is disabled, please open a new issue in FlareSolverr [here](https://github.com/FlareSolverr/FlareSolverr/issues/new). Include the affected web site the indexer was using.
 
@@ -360,7 +360,7 @@ Notes:
 - Make sure that before fetching the cookie you can access the Site's torrent search page, as anything the site does to prevent this (alerts, unread notices or unread PM, or a low ratio warning) will stop Jackett frmo having a successful test after using the cookie.
 - If you are running Jackett on a headless server (such as a SeedBox) then if you have SSH access to the SeedBox you can try to configure a SSH tunnel.   
 **This is tricky to configure** but in simple words, it will open a port in the SeedBox and you can use that port as a proxy server. Take a look at [this (English)](https://www.systutorials.com/proxy-using-ssh-tunnel/) or [this (Spanish)](https://www.redeszone.net/tutoriales/servidores/ssh-tunneling/) 
-- Some web sites generate cookies that are IP locked to the users current IP address. If you are using a VPN then make sure that the VPN is allocating the same server for your Browser as it does for Jackett , otherwise your cookie will not work. 
+- Some web sites generate cookies that are IP locked to the users current IP address. If you are using a VPN service then make sure that the VPN is allocating the same server for your Browser as it does for Jackett , otherwise your cookie will not work. 
 
 ### Chrome
 ![Chrome cookies](https://raw.githubusercontent.com/Jackett/Jackett/master/.github/cookies-chrome.png) [Full Size Image](https://raw.githubusercontent.com/Jackett/Jackett/master/.github/cookies-chrome.png)
