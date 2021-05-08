@@ -376,9 +376,9 @@ Notes:
 
 When a web site's search engine provides an option to search for **freeleech** torrents, then if the indexer's config option **Search for Freeeleech** is enabled, the indexer will request from the web site that only freeleech torrents are to be returned.     
 
-When a web site has **freeleech** tags on their torrents but its search engine does not provide an option to search for freeleech, then if the indexer's config option **Filter for Freeleech** is enabled, the indexer will do a regular search on the web site, and once any results are returned, the indexer will show any torrents that have the freeleech tag.     
+When a web site has **freeleech** tags on their torrents but its search engine does not provide an option to search for freeleech, then if the indexer's config option **Filter for Freeleech** is enabled, the indexer will do a regular search on the web site, and once any results are returned, the indexer will only show torrents that have the freeleech tag.     
 
-Since this filtering occurs after results are fetched it is always possible that no results are displayed if none of the torrents have freeleech tags when using the **Filter** option.     
+Since this filtering occurs after results are fetched, it is always possible that no results are displayed if none of the torrents have a freeleech tag when using the config **Filter** option.     
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
