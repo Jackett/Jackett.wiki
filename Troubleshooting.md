@@ -27,6 +27,7 @@ Here is a list of common error messages that Jackett can generate when Indexers 
 [[Resource temporarily unavailable.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#resource-temporarily-unavailable]]   
 [[The cookies provided by FlareSolverr are not valid.|https://github.com/Jackett/Jackett/wiki/Troubleshooting#the-cookies-provided-by-flaresolverr-are-not-valid]]    
 [[The operation was cancelled.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#the-operation-was-cancelled]]    
+[[What is the difference between the config's Search for Freeleech and Filter for Freeleech?|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#what-is-the-difference-between-the-configs-search-for-freeleech-and-filter-for-freeleech]]    
 [[Your cookie did not work.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#your-cookie-did-not-work]]   
 [[Your cookie did not work: The SSL connection could not be established.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#your-cookie-did-not-work-the-ssl-connection-could-not-be-established]]    
 ***
@@ -368,6 +369,16 @@ Notes:
 ### Firefox
 
 ![Firefox cookies](https://raw.githubusercontent.com/Jackett/Jackett/master/.github/cookies-firefox.png) [Full Size Image](https://raw.githubusercontent.com/Jackett/Jackett/master/.github/cookies-firefox.png)
+
+[[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
+***
+## What is the difference between the config's Search for Freeleech and Filter for Freeleech?
+
+When a web site's search engine provides an option to search for **freeleech** torrents, then if the indexer's config option **Search for Freeeleech** is enabled, the indexer will request from the web site that only freeleech torrents are to be returned.     
+
+When a web site has **freeleech** tags on their torrents but its search engine does not provide an option to search for freeleech, then if the indexer's config option **Filter for Freeleech** is enabled, the indexer will do a regular search on the web site, and once any results are returned, the indexer will show any torrents that have the freeleech tag.     
+
+Since this filtering occurs after results are fetched it is always possible that no results are displayed if none of the torrents have freeleech tags when using the **Filter** option.     
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
