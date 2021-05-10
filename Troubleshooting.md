@@ -305,11 +305,11 @@ In most cases this error is caused when Jackett and FlareSolverr are on differen
 Make sure both services are on the same network.     
 FlareSolverr does not currently support Proxy use, see issue [#26](https://github.com/FlareSolverr/FlareSolverr/issues/26) for updates.      
 
-If both services are on the same network and proxy is disabled, then a remaining possibility is that the web site you are using is (semi-)private, it could have a new login page. In combination with a CloudFlare check this combo might return this error. Use your browser to look at the login page and if it appears different than before then report this in the ticket so the team can check it out.     
+Ensure FlareSolverr and Jackett are on the same device, as the cookies may rely on the IP address, screen resolution, and other identifiers.     
+
+If both services are on the same network and proxy is disabled, then another possibility is for (semi-)Private web site which have a new login page. This in combination with a CloudFlare check might return a cookie error. Use your browser to look at the login page and if it appears different than before then report this in the ticket so the team can check it out.     
 
 If none of the above applies, then please open a new issue in FlareSolverr [here](https://github.com/FlareSolverr/FlareSolverr/issues/new). Include the affected web site the indexer was using.
-
-If not, ensure FlareSolverr and Jackett are on the same device, as the cookies may rely on the IP address, screen resolution, and other identifiers.     
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
