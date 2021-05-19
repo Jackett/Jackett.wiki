@@ -132,7 +132,7 @@ Use your Jackett Dashboard to edit that indexer's config. See if there are alter
  or      
  b) Install and configure [FlareSolverr](https://github.com/Jackett/Jackett#configuring-flaresolverr).     
 
-If you have FlareSolverr installed and are receiving this message, check that the Jackett Dashboard **FlareSolverr API URL** is correctly set, e.g. http://192.168.0.2:8191    
+If you have FlareSolverr installed and are receiving this message, check that the Jackett Dashboard **FlareSolverr API URL** is correctly set, e.g. http://127.0.0.1:8191    
 To test, access the FlareSolverr API URL in a browser, and you should see something similar to:     
 ```JSON
 {"status":"ok","message":"FlareSolverr is ready!","startTimestamp":1610010715280,"endTimestamp":1610010715588,"version":"v1.2.1"}
