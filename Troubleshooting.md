@@ -368,7 +368,7 @@ Notes:
 - Some web sites generate cookies that are IP locked to the users current IP address. If you are using a VPN service then make sure that the VPN is allocating the same server for your Browser as it does for Jackett, otherwise your cookie will not work. If you are using a Docker container you may need to disable IPv6 in your run command with `--sysctl net.ipv6.conf.all.disable_ipv6=1`, or in your compose file with:
 ```
     sysctls:
-      net.ipv6.conf.all.disable_ipv6: 0
+      net.ipv6.conf.all.disable_ipv6: 1
 ```
 
 ### Chrome
