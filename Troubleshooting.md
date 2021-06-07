@@ -322,8 +322,17 @@ If none of the above applies, then please open a new issue in FlareSolverr [here
 ## Exception (<indexer>): Ssl error:<number>:SSL routines:OPENSSL_internal:WRONG_VERSION_NUMBER
 [[Click here|https://github.com/Jackett/Jackett/wiki/Troubleshooting#your-cookie-did-not-work-the-ssl-connection-could-not-be-established]]
 ## Your cookie did not work: The SSL connection could not be established.
-These errors occur mostly with users of the **Mono** dependent version of Jackett.     
-More rarely for users of certain VPN/proxy providers. For VPN/proxy users the solution is usually to switch to another provider.     
+For Docker users, there can be clashes between docker containers using different IP4/IP6 defaults.
+To ensure all your docker images use the same IPv you could try disabling IP6 on all by adding:
+sysctls:
+```
+  - net.ipv6.conf.all.disable_ipv6=1
+```
+to your Docker compose file, or:
+```
+--sysctl net.ipv6.conf.all.disable_ipv6=0 \
+```
+to the Docker run command (depending on which you're using), see if that makes a difference. 
 
 For Mono users, we recommend that if at all possible, you consider upgrading to one of the Jackett **.Net Core** versions.     
 For Linux check [supported OS](https://github.com/dotnet/core/blob/master/release-notes/3.1/3.1-supported-os.md#linux)     
