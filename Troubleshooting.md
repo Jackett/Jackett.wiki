@@ -324,8 +324,8 @@ If none of the above applies, then please open a new issue in FlareSolverr [here
 ## Your cookie did not work: The SSL connection could not be established.
 For Docker users, there can be clashes between docker containers using different IP4/IP6 defaults.
 To ensure all your docker images use the same IPv you could try disabling IP6 on all by adding:
-sysctls:
 ```
+sysctls:
   - net.ipv6.conf.all.disable_ipv6=1
 ```
 to your Docker compose file, or:
@@ -376,8 +376,8 @@ Notes:
 **This is tricky to configure** but in simple words, it will open a port in the SeedBox and you can use that port as a proxy server. Take a look at [this (English)](https://www.systutorials.com/proxy-using-ssh-tunnel/) or [this (Spanish)](https://www.redeszone.net/tutoriales/servidores/ssh-tunneling/) 
 - Some web sites generate cookies that are IP locked to the users current IP address. If you are using a VPN service then make sure that the VPN is allocating the same server for your Browser as it does for Jackett, otherwise your cookie will not work. If you are using a Docker container you may need to disable IPv6 in your run command with `--sysctl net.ipv6.conf.all.disable_ipv6=1`, or in your compose file with:
 ```
-    sysctls:
-      net.ipv6.conf.all.disable_ipv6: 1
+sysctls:
+  net.ipv6.conf.all.disable_ipv6: 1
 ```
 
 ### Chrome
