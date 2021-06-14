@@ -584,11 +584,11 @@ download:
     # The selector is then applied to get the actual download URL.
     - selector: a[href^="download.php?id="]
       attribute: href
-      # [OPTIONAL] a list of filters which should be applied to the result of the selector
-      filters:
-        - name: querystring
-          args: url
-        - name: urldecode
+  # [OPTIONAL] a list of filters which should be applied to the result of the selector
+  filters:
+    - name: querystring
+      args: url
+    - name: urldecode
 ```
 # Template engine #
 The template engine is very basic, and supports the following statements.
