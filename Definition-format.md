@@ -589,7 +589,7 @@ download:
     - selector: a[href^="magnet:?xt="]
       attribute: href
   # [OPTIONAL] a list of filters which should be applied to the result of the selector
-  # Note this would be applied to all the selectors so usually you would use filters only for a single selector defenition.
+  # Note this would be applied to all the selectors so usually you would use filters only for a single selector definition.
   filters:
     - name: querystring
       args: url
