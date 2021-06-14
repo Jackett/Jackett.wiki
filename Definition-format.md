@@ -580,11 +580,16 @@ download:
       infohash: "{{ .DownloadUri.Query.id }}"
       thanks: 1
   selectors:
-    # [OPTIONAL] If an selector is specified the search result download URL will be retrieved and parsed as HTML.
+    # [OPTIONAL] If a list of selectors is defined, the search result download URL will be retrieved and parsed as HTML.
     # The selector is then applied to get the actual download URL.
+    # Note: additional selectors will only be used if the former fails to generate a download.
     - selector: a[href^="download.php?id="]
       attribute: href
+    # [OPTIONAL] as many other selectors as you want, to use as a fallback for when the prior selector fails to download.
+    - selector: a[href^="magnet:?xt="]
+      attribute: href
   # [OPTIONAL] a list of filters which should be applied to the result of the selector
+  # Note this would be applied to all the selectors so usually you would use filters only for a single selector defenition.
   filters:
     - name: querystring
       args: url
