@@ -579,15 +579,16 @@ download:
       # extract the "id" parameter from the search result download URL query string
       infohash: "{{ .DownloadUri.Query.id }}"
       thanks: 1
-  # [OPTIONAL] If an selector is specified the search result download URL will be retrieved and parsed as HTML.
-  # The selector is then applied to get the actual download URL.
-  selector: a[href^="download.php?id="]
-  attribute: href
-  # [OPTIONAL] a list of filters which should be applied to the result of the selector
-  filters:
-    - name: querystring
-      args: url
-     - name: urldecode
+  selectors:
+    # [OPTIONAL] If an selector is specified the search result download URL will be retrieved and parsed as HTML.
+    # The selector is then applied to get the actual download URL.
+    - selector: a[href^="download.php?id="]
+      attribute: href
+      # [OPTIONAL] a list of filters which should be applied to the result of the selector
+      filters:
+        - name: querystring
+          args: url
+        - name: urldecode
 ```
 # Template engine #
 The template engine is very basic, and supports the following statements.
