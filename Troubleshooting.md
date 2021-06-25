@@ -330,7 +330,7 @@ sysctls:
 ```
 to your Docker compose file, or:
 ```
---sysctl net.ipv6.conf.all.disable_ipv6=0 \
+--sysctl net.ipv6.conf.all.disable_ipv6=1 \
 ```
 to the Docker run command (depending on which you're using), see if that makes a difference. 
 
