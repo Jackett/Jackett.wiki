@@ -379,7 +379,7 @@ Notes:
 sysctls:
   net.ipv6.conf.all.disable_ipv6: 1
 ```
-Additional tip: When using your browser to access the site for the cookie, first access the torrent search page on the web site, to ensure the web site is not blocking your access by requiring you to first read PM, or respond to site alerts or anything else like that.     
+
 
 ### Chrome
 ![Chrome cookies](https://raw.githubusercontent.com/Jackett/Jackett/master/.github/cookies-chrome.png) [Full Size Image](https://raw.githubusercontent.com/Jackett/Jackett/master/.github/cookies-chrome.png)
