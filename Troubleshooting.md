@@ -224,6 +224,7 @@ See [[How to provide a Jackett Enhanced log for a ticket|https://github.com/Jack
 [[Click here|https://github.com/Jackett/Jackett/wiki/Troubleshooting#login-failed-selector]]
 ## Login Failed: Selector.
 This is usually caused by the Web Site preventing access to the torrent browser page.    
+The other most likely possibility is that your ISP is blocking your access.     
 
 If the indexer is using the **Cookie** method to access the Web Site (this is where you get the cookie box instead of username and password boxes in the config when you use the wrench icon to edit the indexer from the dashboard), then the **Login Failed, got redirected** error usually means that the Site has expired the Session Cookie, and you need to fetch a fresh one and save it anew.    
 
@@ -241,6 +242,15 @@ If you cannot find issues with your account at the Web site, then
 If that does not get it working, then
 - access your Jackett Dashboard, scroll to the bottom for the Jackett version and compare it to the version [here](https://github.com/Jackett/Jackett/releases/latest)
 - if you are out of date then upgrade
+
+If none of the above has helped, then its time to look at some of these possible reasons:
+- The site is being blocked by an ISP provider. Use a Browser on the same machine that is running Jackett, access the Site using the same address as the Indexer's config **SiteLink** and confirm that this is the case. Try using any of the **Alternate** Site Links in the indexer config and see if they work for you. Another possible solution you can try is to stop using the DNS provided by your ISP and switch to one of the public ones from [Cloudflare](https://developers.cloudflare.com/1.1.1.1/setting-up-1.1.1.1) (1.1.1.1 and 1.0.0.1) or [Google](https://developers.google.com/speed/public-dns/docs/using) (8.8.8.8 and 8.8.4.4) or [Quad9](https://www.quad9.net/) (9.9.9.9 and 149.112.112.112). An alternate approach is to use a VPN service or a proxy server.     
+- The site is using an Anti-DDoS protection challenge that Jackett cannot solve (usually you can check this with your browser, and if you see a challenge then take a look [here](https://github.com/Jackett/Jackett/wiki/Troubleshooting#error-connecting-to-flaresolverr-server) and see if a FlareSolverr server can help).
+- The Web Site is not responding, or is going too slow (perhaps due to a current DDoS attack) and it is taking too long to respond within the default allocated wait time (Use you browser to access the site and time how long it takes to do a torrent search. If it exceeds 30 seconds then Jackett will most likely not be able to use the site).
+- Your computer's firewall or Anti-Malware software or Router is blocking Jacket from accessing the WAN or the Port (access your security app, check the logs and add the required exception rule to allow access).
+- Your VPN or Proxy is broken or disconnected your session (Access the site via a Browser on the same machine that is running Jackett, and through the same VPN or proxy as Jackett, and if it does not work then sort out your VPN / proxy problem). 
+- The Docker version of Jackett is unable to access your Network. Do all the other Jackett Indexer fail with the same problem? (Sometimes fetching the latest docker image will resolve this issue).
+- The web site is filtering out non-local IP addresses. Some site such a Zelka for example, block non-Bulgarian IP addresses. Use a VPN service where you can specify a server using an IP that will pass the Web site's filter.
 
 If you still have this issue afterwards, then the next thing to do is to provide an **enhanced** log so that the Jackett team can investigate.    
 See [[How to provide a Jackett Enhanced log for a ticket|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#how-to-provide-a-jackett-enhanced-log-for-a-ticket]]
