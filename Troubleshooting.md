@@ -139,6 +139,7 @@ To test, access the FlareSolverr API URL in a browser, and you should see someth
 ```
 
 _[Note this won't work for those using internal Docker IPs - 172.*]_     
+Also, FlareSolverr is not a cure-all for all of cloudflare's challenges. There is currently no solution for the HCaptcha challenge.      
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
