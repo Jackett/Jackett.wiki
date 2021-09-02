@@ -477,6 +477,7 @@ search:
           args: "2006-01-02 15:04:05 -07:00"
     # [OPTIONAL] size of the torrent (units are handled automatically). if the site does not provide a size for all
     # results then a default of "512 MB" is preferred. If the site occasionally has a missing size then "0 B" is usual.
+    # Side note: For Sites using European numbering schemes (1,024.4MB or 1.024,4MB etc.) there is no need to remove commas or extra dots as these are automatically dealt with.
     size:
       selector: td:nth-child(7)
     # [OPTIONAL] number of files
