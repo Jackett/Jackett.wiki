@@ -626,7 +626,6 @@ download:
     title:
       # [REQUIRED] The selector used to find the title
       selector: meta[property="og:title"]
-      # [OPTIONAL] 
       attribute: content
       # [OPTIONAL] a list of filters which should be applied to the result of this selector
       filters:
