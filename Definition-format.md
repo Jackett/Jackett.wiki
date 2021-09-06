@@ -613,6 +613,7 @@ download:
     before: true
     # [REQUIRED] Use this selector to provide the file hash for the &xt parameter of the magnet URI
     hash:
+      # [REQUIRED] the selector to use to find the file hash
       selector: a[href^="magnet:?xt="]
       attribute: href
       # [OPTIONAL] a list of filters which should be applied to the result of this selector
@@ -623,7 +624,9 @@ download:
           args: ["urn:btih:", ""]
     # [REQUIRED] Use this selector to provide the title for the &dn parameter of the magnet URI 
     title:
+      # [REQUIRED] The selector used to find the title
       selector: meta[property="og:title"]
+      # [OPTIONAL] 
       attribute: content
       # [OPTIONAL] a list of filters which should be applied to the result of this selector
       filters:
