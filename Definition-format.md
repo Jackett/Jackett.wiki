@@ -31,7 +31,7 @@ description: "Pirate Bay (TPB) is the galaxy’s most resilient Public BitTorren
 # [REQUIRED] Language code of the main language used on the tracker
 # See http://www.lingoes.net/en/translator/langcode.htm
 # usually you load this with the value from the sites <html lang="en_US"> tag.
-language: en-us 
+language: en-US 
 
 # [REQUIRED] Indexer type:
 # public (no registration required)
