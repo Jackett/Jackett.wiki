@@ -631,6 +631,19 @@ download:
       filters:
         - name: trim
 ```
+example of a download block using the before pathselector
+```yaml
+download:
+  # if you need to do a http GET using a href in the details page in order to make a download link available then use this method
+  before:
+    # thankyou link: ./viewtopic.php?f=52&p=65417&thanks=65417&to_id=54&from_id=3950
+    pathselector:
+      selector: a[id^="lnk_thanks_post"]
+      attribute: href
+  selectors:
+    - selector: a[href^="magnet:?xt="]
+      attribute: href
+```
 # Template engine #
 The template engine is very basic, and supports the following statements.
 
