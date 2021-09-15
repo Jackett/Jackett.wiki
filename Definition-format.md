@@ -47,6 +47,11 @@ encoding: UTF-8
 # Enable/Disable automatic update of the URL in case of a redirect to a different domain
 followredirect: false
 
+# [OPTIONAL] Can be true or false (default is true)
+# Enable/Disable the pre-testing of the .torrent files when attempting a download (indexers that support fallback downloading need true)
+# some web sites do not allow performing two GET requests for the same .torrent in sequence so setting this to false will avoid an error.
+testlinktorrent: false
+
 # [REQUIRED] List of known domains
 # (the first one is the default, must end with /)
 links: 
