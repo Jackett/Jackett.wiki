@@ -471,7 +471,7 @@ search:
     tvdbid:
       selector: a[href*="thetvdb.com/"]
       attribute: href
-    # [OPTIONAL] publish date (if the site does not provide a date for all results, then a default of "now" is preferred)
+    # [OPTIONAL] publish date (if the site does not provide a date for all results then "now" is preferred)
     date:
       selector: td:nth-child(4) > span[title]
       attribute: title
@@ -483,7 +483,8 @@ search:
           args: "2006-01-02 15:04:05 -07:00"
     # [OPTIONAL] size of the torrent (units are handled automatically). if the site does not provide a size for all
     # results then a default of "512 MB" is preferred. If the site occasionally has a missing size then "0 B" is usual.
-    # Side note: For Sites using European numbering schemes (1,024.4MB or 1.024,4MB etc.) there is no need to remove commas or extra dots as these are automatically dealt with.
+    # Side note: For Sites using European numbering schemes (1,024.4MB or 1.024,4MB etc.) there is no need to remove
+    # commas or extra dots as these are automatically dealt with.
     size:
       selector: td:nth-child(7)
     # [OPTIONAL] number of files
@@ -530,7 +531,7 @@ search:
       # 1 day (as seconds = 24 x 60 x 60)
       text: 86400
     # [OPTIONAL] description (any other available/relevant information)
-    #            This will show up (on the Jacket dashboard search page) as info on a tooltip when you hover over the title
+    # This will show up (on the Jacket dashboard search page) as info on a tooltip when you hover over the title
     description:
       selector: td:nth-child(2)
       # remove a and img elements to get rid of spurious text
