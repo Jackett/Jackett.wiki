@@ -590,6 +590,8 @@ download:
     # The first selector is then applied to get the actual download URL.
     - selector: a[href^="download.php?id="]
       attribute: href
+      # [OPTIONAL] switch to make use of the response from the before block when looking for the following selector. Default: false
+      usebeforeresponse: false
       # [OPTIONAL] a list of filters which should be applied to the result of this selector
       filters:
         - name: querystring
