@@ -11,6 +11,7 @@ Here is a list of common error messages that Jackett can generate when Indexers 
 [[Clearance failed after 10 attempt(s).|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#clearance-failed-after-10-attempts]]    
 [[Connection reset by peer: The SSL connection could not be established.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#connection-reset-by-peer-the-ssl-connection-could-not-be-established]]  
 [[Error connecting to FlareSolverr server:|https://github.com/Jackett/Jackett/wiki/Troubleshooting#error-connecting-to-flaresolverr-server]]    
+[[Exception (indexer): Connection refused|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#exception-indexer-connection-refused]]    
 [[Exception (indexer): No such host is known.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#exception-indexer-no-such-host-is-known]]    
 [[Exception (indexer): Ssl error:number:SSL routines:OPENSSL_internal:WRONG_VERSION_NUMBER|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#exception--ssl-errorssl-routinesopenssl_internalwrong_version_number]]    
 [[FlareSolverr was able to process the request, but a captcha was detected. Captcha detected but no automatic solver is configured.|https://github.com/Jackett/Jackett/wiki/Troubleshooting#flaresolverr-was-able-to-process-the-request-but-a-captcha-was-detected-captcha-detected-but-no-automatic-solver-is-configured]]    
@@ -73,6 +74,8 @@ See [[How to provide a Jackett Enhanced log for a ticket|https://github.com/Jack
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
 ## An existing connection was forcibly closed by the remote host.
+[[Click here|https://github.com/Jackett/Jackett/wiki/Troubleshooting#authentication-failed-because-the-remote-party-has-closed-the-transport-stream]]
+## Exception (indexer): Connection refused
 [[Click here|https://github.com/Jackett/Jackett/wiki/Troubleshooting#authentication-failed-because-the-remote-party-has-closed-the-transport-stream]]
 ## No connection could be made because the target machine actively refused it
 [[Click here|https://github.com/Jackett/Jackett/wiki/Troubleshooting#authentication-failed-because-the-remote-party-has-closed-the-transport-stream]]
