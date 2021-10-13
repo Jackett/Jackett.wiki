@@ -630,10 +630,8 @@ download:
       attribute: href
       # [OPTIONAL] a list of filters which should be applied to the result of this selector
       filters:
-        - name: querystring
-          args: xt
-        - name: replace
-          args: ["urn:btih:", ""]
+        - name: regexp
+          args: ([A-F|a-f|0-9]{40})
     # [REQUIRED] Use this selector to provide the title for the &dn parameter of the magnet URI 
     title:
       # [REQUIRED] The selector used to find the title
@@ -642,6 +640,7 @@ download:
       # [OPTIONAL] a list of filters which should be applied to the result of this selector
       filters:
         - name: trim
+        - name: validfilename
 ```
 example of a download block using the before pathselector
 ```yaml
