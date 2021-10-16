@@ -738,13 +738,13 @@ Special variables .True and .False are available
 ## join
 A simple loop over a list variable building a concatenated string with items joined by a delimiter.  
 
-Syntax: `{{ join .Variable "<delimiter>"}}{{end}}`
+Syntax: `{{ join .Variable "<delimiter>"}}`
 
 Example:
 ```
 # build a query string by concatenating all the categories with a comma
 # input: [101,201,301]
-"{{join .Categories \",\"}}{{end}}"
+"{{join .Categories \",\"}}"
 # output: "101,201,301"
 ```
 
