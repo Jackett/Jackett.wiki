@@ -53,6 +53,10 @@ followredirect: false
 # GET requests for the same .torrent in sequence so setting this to false will avoid an error.
 testlinktorrent: false
 
+# [OPTIONAL] The number of seconds in between requests to a site
+# Mainly used for JSON API that limit the number of requests per period.
+requestDelay: 2.5
+
 # [REQUIRED] List of known domains
 # (the first one is the default, must end with /)
 links: 
@@ -304,8 +308,12 @@ login:
 
 ## Search ##
 
-The search block contains all the information on how to search and how to extract the necessary information from the various trackers.
+The search block contains all the information on how to search and how to extract the necessary information from the various trackers.    
+There are two search method available, which are based on the response type from the web site.    
+[[Search HTML|https://github.com/Jackett/Jackett/wiki/Definition-format#search-html]] which is the default, and    
+[[Search JSON|https://github.com/Jackett/Jackett/wiki/Definition-format#search-json]]
 
+### Search HTML
 It's possible to do some optional pre-processing of the search keywords first using the `keywordsfilters` list (e.g. to remove short search words or replace special characters with wildcards. After that the search URLs will be constructed based on the provided `paths` and `inputs`. All resulting paths will be requested. Each result is checked for error messages based on the `error` selector list. After that the rows are extracted based on the selector, etc. provided in the `rows` block. Finally each row is parsed based on the `fields` list.
 
 Example of a complex search block explaining all available options:
@@ -559,6 +567,8 @@ In the event that you need to provide a default category due to the possibility 
       optional: true
       selector: a.label[href*="type="]
 ```
+
+### Search JSON
 
 ## Download ## 
 
