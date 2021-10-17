@@ -11,10 +11,10 @@ Many sites often have a `Powered by` logo at a footer on their pages, and we try
 
 In general using cardigann definitions is the preferred way of adding new indexers. there's just one exception: Gazelle based trackers can be easily added by inheriting the GazelleTracker C# class.
 
-# Format #
+# Format
 Cardigann is quite fussy about indentation. Ensure you maintain the 2 space indentation per level as shown in the examples here. Getting it wrong could lead to errors during a run, or perhaps worse, a silent ignore of the clause altogether!      
 Text following a `#` (Hash) is a comment, and the ones in the examples below do not have to be included in your code.    
-## Header ##
+## Header
 Each definition must start with a header like this:
 ```yaml
 ---
@@ -77,7 +77,7 @@ certificates:
 ```
 
 
-## Caps ##
+## Caps
 
 Next you've to specify the capabilities of the indexer.
 
@@ -117,7 +117,7 @@ caps:
     book-search: [q, author, title]
 ```
 A list of the categories that Jackett can define are available [here](https://github.com/Jackett/Jackett/wiki/Jackett-Categories)
-## Settings ##
+## Settings
 
 Optionally you can specify which config options should be available for the indexer. If the settings block is not specified, the defaults are used (username and password).
 Some examples:
@@ -175,7 +175,7 @@ settings:
 
 If it's a public tracker and no config settings are needed then set `settings: []` to disable all options.
 
-## Login ## 
+## Login
 
 If the tracker requires a login you've to include a login block. First you've to pick one of the following login methods:
 - post: The input values are transmitted as a HTTP POST request. This will work for many trackers which require only static login information (username, password, ...).
@@ -187,7 +187,7 @@ After sending the actual login request the resulting HTML document is checked fo
 
 After checking for error messages a login test is performed (`test` section). The specified path will be requested. If a redirect is returned the login is considered as failed. Optionally it's possible to specify an selector which must match for a successful login. Typically the `path` is set to the same path as the torrent search path. Most trackers will redirect users to the login page if a login is required. If a tracker will just show the login form (no redirect) you'll have to specify a selector too.
 
-Example for a simple POST login:
+### Example for a simple POST login:
 ```yaml
   # use simple post login
   method: post
@@ -208,7 +208,7 @@ Example for a simple POST login:
     path: browse.php
 ```
 
-Example for a very complex form based login (Real world form logins won't need most of the options):
+### Example for a very complex form based login (Real world form logins won't need most of the options):
 ```yaml 
 login:
   # Using a form based login
@@ -286,7 +286,7 @@ login:
 If the FORM or POST method does not work for the web site you can resort to using the cookie method,
 which uses the session cookie when accessing the web site's pages
 
-Example for a typical COOKIE definition:
+### Example for a typical COOKIE definition:
 ```yaml
 settings:
   - name: cookie
@@ -306,7 +306,7 @@ login:
     selector: a[href="logout.php"]
 ```
 
-## Search ##
+## Search
 
 The search block contains all the information on how to search and how to extract the necessary information from the various trackers.    
 There are two search method available, which are based on the response type from the web site.    
@@ -570,7 +570,9 @@ In the event that you need to provide a default category due to the possibility 
 
 ### Search JSON
 
-## Download ## 
+TBA
+
+## Download 
 
 The download block is needed in the following cases:
 * The torrent download link can't be extracted from the search results (e.g. if it's only available from the details page of the torrent)
@@ -618,7 +620,7 @@ download:
       filters:
         - name: toupper
 ```
-example of a download block using the infohash method
+### example of a download block using the infohash method
 ```yaml
 download:
   # [OPTIONAL] HTTP request which needs to be done before downloading the file
@@ -652,7 +654,7 @@ download:
         - name: trim
         - name: validfilename
 ```
-example of a download block using the before pathselector
+### example of a download block using the before pathselector
 ```yaml
 download:
   # Use this method if you need to do a http GET using a href in the details page in order to make a download link available
@@ -665,7 +667,7 @@ download:
     - selector: a[href^="magnet:?xt="]
       attribute: href
 ```
-# Template engine #
+# Template engine
 The template engine is very basic, and supports the following statements.
 
 ## re_replace
@@ -776,7 +778,7 @@ The basic variable substitution operation.
 
 Syntax: `{{ .Variable }}`
 
-# Variables #
+# Variables
 TODO: more explanation
 ## Config variables (always available)
 Generated based on the settings section
@@ -856,8 +858,8 @@ would generate the following two variables:
 `.DownloadUri.Query.hit` with the value `yes`.      
 
 
-# Filters #
-## querystring ##
+# Filters
+## querystring
 Extract values from URL arguments.
 
 Example:
@@ -873,7 +875,7 @@ filters:
 ```
 
 
-## prepend ##
+## prepend
 Inserts a *string* by appending additional characters to the beginning of its current value.    
 The single parameter in the argument is the *string* to be prefixed.    
 
@@ -890,7 +892,7 @@ filters:
 ```
 
 
-## append ##
+## append
 Extends a *string* by appending additional characters to the end.     
 The single parameter in the argument is the *string* to be appended.     
 
@@ -907,7 +909,7 @@ filters:
 ```
 
 
-## tolower ##
+## tolower
 Converts a *string* to lowercase letters.    
 Does not require any parameters.     
 
@@ -922,7 +924,7 @@ filters:
 ```
 
 
-## toupper ##
+## toupper
 Converts a *string* to uppercase letters.    
 Does not require any parameters.     
 
@@ -937,7 +939,7 @@ filters:
 ```
 
 
-## replace ##
+## replace
 If the *pattern string* is matched, then the *pattern* is replaced by a *replacement string*.    
 The first parameter in the argument is the *pattern string*, and the second is the *replacement string*.    
 
@@ -953,7 +955,7 @@ filters:
 ```
 
 
-## split ##
+## split
 Divides a *string* into an array of *substrings*, and return the selected *substring*.     
 The first parameter in the argument is the single character *pattern* used to split the *string*, and the second parameter is the array element *number* of the wanted *substring*, counting from zero for the first element.     
 
@@ -970,7 +972,7 @@ filters:
 ```
 
 
-## trim ##
+## trim
 Removes all leading and trailing occurrences of a set of specified *characters*.    
 Used without an argument removes all leading and trailing *white-space characters*.    
 If a set of *characters* are supplied in an argument then those will be removed from all leading and trailing occurrences.    
@@ -997,7 +999,7 @@ filters:
 ```
 
 
-## regexp ##
+## regexp
 Perform pattern-matching and "search-and-replace" functions on a *string* using a [[Regular Expression|https://docs.microsoft.com/en-us/dotnet/standard/base-types/regular-expression-language-quick-reference]].
 
 Example:
@@ -1012,7 +1014,7 @@ filters:
 ```
 
 
-## re_replace ##
+## re_replace
 Similar to [[replace|https://github.com/Jackett/Jackett/wiki/Definition-format#replace]], but the parameters in the argument are [[Regular Expressions|https://docs.microsoft.com/en-us/dotnet/standard/base-types/regular-expression-language-quick-reference]].
 
 Example:
@@ -1028,7 +1030,7 @@ filters:
 ```
 
 
-## dateparse ##
+## dateparse
 Converts a date/time *string* into a DateTime object ("ddd, dd MMM yyyy HH:mm:ss z") using a GoLang layout.    
 Requires two parameters in its argument, the first is the *string* to be processed into the DateTime, and the second is the *layout* to use for the conversion.    
 The GoLang layout converts as follows:
@@ -1091,10 +1093,10 @@ filters:
 ```
 
 
-## timeparse ##
+## timeparse
 Alias for [[dateparse|https://github.com/Jackett/Jackett/wiki/Definition-format#dateparse]]
 
-## timeago ##
+## timeago
 Converts a time-ago *string* into a DateTime object ("ddd, dd MMM yyyy HH:mm:ss z").    
 Does not require an argument.    
 Timeago can handle a time-ago *string* such as:
@@ -1118,10 +1120,10 @@ filters:
   # result: Sun, 17 Sep 2017 17:17:24 GMT
 ```
 
-## reltime ##
+## reltime
 Alias for [[timeago|https://github.com/Jackett/Jackett/wiki/Definition-format#dateparse]]
 
-## fuzzytime ##
+## fuzzytime
 Converts a fuzzy-time *string* into a DateTime object ("ddd, dd MMM yyyy HH:mm:ss z").    
 By default fuzzytime renders a USA_Date. But if you supply an argument containing "UK" then it will return a UK_Date.    
 Fuzzytime can handle a fuzzy-time *string* such as:
@@ -1148,7 +1150,7 @@ filters:
 ```
 
 
-## urldecode ##
+## urldecode
 Converts a *string* that has been encoded for transmission in a URL into a decoded *string*.
 
 Example:
@@ -1162,7 +1164,7 @@ filters:
   # result: https://zooqle.com/search?q=preacher s01e10
 ```
 
-## urlencode ##
+## urlencode
 Encodes a URL *string*.
 
 Example:
@@ -1177,7 +1179,7 @@ magfile:
 ```
 
 
-## validfilename ##
+## validfilename
 Ensures that a *string* comprises only characters that are valid for use in filenames.
 
 Example:
@@ -1190,7 +1192,7 @@ filters:
   # result: aFileNameWithInvalidSymbols
 ```
 
-## diacritics ##
+## diacritics
 Replace diacritics characters with their base character.
 
 Example:
@@ -1203,7 +1205,7 @@ keywordsfilters:
   # result: SĐCZsđccz
 ```
 
-## jsonjoinarray ##
+## jsonjoinarray
 Parse the input string as JSON, apply a JSONPath expression and join the resulting array using the specified separator.
 
 args: [JSONPathExpression, separator]
@@ -1216,7 +1218,7 @@ Example:
       args: ["$.result", ""]
 ```
 
-## hexdump ##
+## hexdump
 Dump the HTML of each row to the log in HEX format (for debugging purposes).    
 You will need to have *Enhanced Logging* enabled to view the results.    
 
@@ -1231,7 +1233,7 @@ filters:
 ```
 
 
-## strdump ##
+## strdump
 Dump the HTML of each row or field to the log (for debugging purposes).    
 You will need to have *Enhanced Logging* enabled to view the results.    
 If you are using strdump to debug multiple field selectors, you can use the Optional args so that you can uniquely tag the results in the enhanced log.    
@@ -1268,6 +1270,6 @@ fields:
       # result in the log: mm-dd hh:mm:ss Debug CardigannIndexer (trackername): strdump(dl_href_out): http://tracker.btnext.com/download.php/?id=123456
 ```
 
-# Proposed changes #
+# Proposed changes
 * Add support for a more powerful and cross platform template engine (JavaScript?)
 * Add support for multi row parsing as described in https://github.com/cardigann/cardigann/pull/336#issuecomment-277645749
