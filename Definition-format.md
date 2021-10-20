@@ -572,7 +572,179 @@ In the event that you need to provide a default category due to the possibility 
 
 ### Search JSON
 
-TBA
+Example of a complex search block explaining all available options:
+
+```yaml
+search:
+  # [OPTIONAL] extra headers which should be included in search requests
+  headers:
+    x-milkie-auth: ["{{ .Config.apikey }}"]
+
+  paths:
+    # [REQUIRED] If the API has different paths for some queries you can use conditionals to define them
+    - path: "{{ if .Keywords }}api/v2/torrent/search{{ else }}api/torrent/latest{{ end }}"
+      # [OPTIONAL] The default is to send the query as a http get, the other choice is http post
+      #            You can use conditionals to select the method for different path requirements 
+      method: "{{ if .Keywords }}post{{ else }}get{{ end }}"
+      # [REQUIRED] The response block is necessary to define parsing of a JSON response
+      response:
+        # [REQUIRED] indicates that a JSON response is expected (A future update may support XML)
+        type: json
+        # [OPTIONAL] If the torrents are in separate subset
+        attribute: torrents
+        # [OPTIONAL] If there are multiple torrents per title
+        multiple: true
+
+  inputs:
+    # Specify whichever query parameters the API is prepared to accept as valid. Some examples below.
+    query_term: "{{ if .Query.IMDBID }}{{ .Query.IMDBID }}{{ else }}{{ re_replace .Keywords \"[']\" \"\" }}{{ end }}"
+    limit: 50
+    sort: date_added
+
+  rows:
+    # [REQUIRED] This is the where you define how to find the row sets that contain the torrent fields
+    selector: data.movies
+    # [OPTIONAL] You can explicitly provide the number of rows if the response contains this field
+    # So if the response had a count of 0 this would indicate a results not found condition.
+    # If the response is simply an empty set [] then that also signifies no results found.
+    count:
+      # [REQUIRED] IF you have defined the Count block then you need to provide the field that has the count.
+      selector: data.movie_count
+
+  # [REQUIRED] list of attributes which are extracted for each row
+  fields:
+    # All the regular filters are available as described elsewhere in the Wiki. I've included some examples.
+    #
+    # If you have defined an attribute in the response block above, then a prefix of .. means that this field
+    # is extracted directly from the rows set, and without a .. prefix you are indicating that the field is 
+    # to be extracted from the attribute subset.
+    # If you have not defined an attribute then do not use a .. prefix; all the fields are extracted from the rows set.
+    #
+    # Any fields below that do not have either [OPTIONAL] or [REQUIRED] are working fields that you define 
+    # to use as you need, so that you can use them in conditionals, or as values for concatenating strings. 
+    #
+    # [OPTIONAL] tracker category id (id field from from caps/categorymappings)
+    # While not required, it is usual to return a category for Torznab apps to use,
+    # so if the site does not provide one in its results then use category Other.     
+    category:
+      selector: quality
+    quality:
+      selector: quality
+    type:
+      selector: type
+    year:
+      selector: ..year
+    # [REQUIRED] the title of the torrent
+    title:
+      selector: ..title
+      # filters are currently not actioned
+      filters:
+        - name: replace
+          args: [":", ""]
+        - name: replace
+          args: [" ", "."]
+        - name: append
+          args: ".{{ .Result.year }}.{{ .Result.quality }}.{{ if eq .Result.type \"web\" }}WEBRip{{ else }}BRRip{{ end }}-YTS"
+    id:
+      selector: id
+    # [REQUIRED] link to the site's details page for the torrent
+    # If not available from the response then its usual to use the .Config.sitelink as a default.
+    details:
+      text: "{{ .Config.sitelink }}browse/{{ .Result.id }}"
+    apikey:
+      text: "{{ .Config.apikey }}"
+      filters:
+        - name: urlencode
+    # [OPTIONAL] download link for the torrent file.
+    # if a download link is not available you should provide a magnet URI, or if neither is available an infohash.
+    download:
+      text: "{{ .Config.sitelink }}api/v1/torrents/{{ .Result.id }}/torrent?key={{ .Result.apikey }}"
+    # [OPTIONAL] magnet link
+    magnet:
+      selector: hash
+    # [OPTIONAL] auto-generated magnet URI using the infohash
+    # When neither the .torrent link or a magnet URI is available, use the infohash statement to auto-generate a
+    # magnet URI from an infohash. The magnet's &dn= will be loaded from the .Result.title, and a set of ten of
+    # the currently most useful trackers will be added for the &tr= sequence.
+    infohash:
+      selector: hash
+    # [OPTIONAL] link to a poster image (cover, banner, etc.)
+    # This will show up (on the Jackett dashboard search page) as a tooltip when you hover over the title
+    # If the selector does not match it is ignored.
+    poster:
+      selector: ..large_cover_image
+    # [OPTIONAL] description (any other available/relevant information)
+    # This will show up (on the Jacket dashboard search page) as info on a tooltip when you hover over the title
+    # If the selector does not match it is ignored.
+    description:
+      selector: "{{ .Result.year }} - {{ .Result.quality }} - {{ .Result.type }}"
+    # [OPTIONAL] id for imdb.com if e.g. a link is returned then the number is extracted automatically
+    # An alias named imdb is also valid here.
+    # If the selector does not match it is ignored.
+    imdbid:
+      selector: imdb_id
+    # [OPTIONAL] id for themoviedb.org if a link is returned then the number is extracted automatically
+    # If the selector does not match it is ignored.
+    tmdbid:
+      selector: tmdb_id
+    # [OPTIONAL] id for thetvdb.com if a link is returned then the number is extracted automatically
+    # If the selector does not match it is ignored.
+    tvdbid:
+      selector: tvdb_id
+    # [OPTIONAL] id for tvrage.com if a link is returned then the number is extracted automatically
+    # If the selector does not match it is ignored.
+    rageid:
+      selector: rage_id
+    # [OPTIONAL] publish date (if the site does not provide a date for all results then "now" is preferred)
+    date:
+      selector: date_uploaded_unix
+    # [OPTIONAL] size of the torrent (units are handled automatically). if the site does not provide a size for all
+    # results then a default of "512 MB" is preferred. If the site occasionally has a missing size then "0 B" is usual.
+    # Side note: For Sites using European numbering schemes (1,024.4MB or 1.024,4MB etc.) there is no need to remove
+    # commas or extra dots as these are automatically dealt with.
+    size:
+      selector: size_bytes
+    # [OPTIONAL] number of files
+    files:
+      selector: num_file
+    # [OPTIONAL] number of completed downloads
+    grabs:
+      selector: completed
+    # [OPTIONAL] number of seeders (if the site does not provide seeders for all results,
+    # then a default of "1" is preferred). 
+    seeders:
+      selector: seeds
+    # [OPTIONAL] number of leechers (if the site does not provide leechers for all results,
+    # then a default of "1" is preferred).
+    leechers:
+      selector: peers
+    # [OPTIONAL] Factor for the download volume. In most cases it should be set to "1"
+    # Set to "0" if a torrent is freeleech, "0.5" if only 50% is counted, "0.75" if only 75% is counted.
+    # if a site states that the download is 75% free then the DLVF is 0.25 (only 25% is counted). 
+    downloadvolumefactor:
+      selector: freeleech
+      # in this example the freeleech provided by the API is 0=false, 1=true
+      # so we use a case block to provide the expected DLVF values
+      case:
+        0: 1 # not free
+        1: 0 # freeleech
+    # [OPTIONAL] Factor for the upload volume, in most cases it should be set to "1"
+    # Set it to "0" for a torrent that is a neutral leech (upload is not counted), set to "2" for a double upload
+    uploadvolumefactor:
+      selector: double_upload
+      # in this example the double_upload provided by the API is 0=false, 1=true
+      # so we use a case block to provide the expected ULVF values
+      case:
+        0: 1 # normal
+        1: 2 # double
+    # [OPTIONAL] minimum ratio the torrent client must seed
+    minimumratio:
+      text: 0.4
+    # [OPTIONAL] minimum number of seconds the client must seed
+    minimumseedtime:
+      # 7 day (as seconds = 7 x 24 x 60 x 60)
+      text: 604800
+```
 
 ## Download 
 
