@@ -620,24 +620,25 @@ search:
     # to be extracted from the attribute subset.
     # If you have not defined an attribute then do not use a .. prefix; all the fields are extracted from the rows set.
     #
-    # Any fields below that do not have either [OPTIONAL] or [REQUIRED] are working fields that you define 
-    # to use as you need, so that you can use them in conditionals, or as values for concatenating strings. 
+    # Any fields below that do not have either [OPTIONAL] or [REQUIRED] are working fields.
+    # You give them a name and use them to extract additional data from the row sets, which you can use in conditionals for
+    # setting strings for other fields, or as direct values for concatenating into strings. 
     #
     # [OPTIONAL] tracker category id (id field from from caps/categorymappings)
     # While not required, it is usual to return a category for Torznab apps to use,
     # so if the site does not provide one in its results then use category Other.     
     category:
       selector: category
+    year:
+      selector: ..year
     quality:
       selector: quality
     type:
       selector: type
-    year:
-      selector: ..year
     # [REQUIRED] the title of the torrent
     title:
       selector: ..title
-      # filters are currently not actioned
+      # [OPTIONAL] any filters as described elsewhere in the Wiki
       filters:
         - name: replace
           args: [":", ""]
@@ -677,27 +678,27 @@ search:
     # This will show up (on the Jacket dashboard search page) as info on a tooltip when you hover over the title
     # If the selector does not match it is ignored.
     description:
-      selector: "{{ .Result.year }} - {{ .Result.quality }} - {{ .Result.type }}"
+      text: "{{ .Result.year }} - {{ .Result.quality }} - {{ .Result.type }}"
     # [OPTIONAL] id for imdb.com if e.g. a link is returned then the number is extracted automatically
     # An alias named imdb is also valid here.
     # If the selector does not match it is ignored.
     imdbid:
-      selector: imdb_id
+      selector: ..imdb_id
     # [OPTIONAL] id for themoviedb.org if a link is returned then the number is extracted automatically
     # If the selector does not match it is ignored.
     tmdbid:
-      selector: tmdb_id
+      selector: ..tmdb_id
     # [OPTIONAL] id for thetvdb.com if a link is returned then the number is extracted automatically
     # If the selector does not match it is ignored.
     tvdbid:
-      selector: tvdb_id
+      selector: ..tvdb_id
     # [OPTIONAL] id for tvrage.com if a link is returned then the number is extracted automatically
     # If the selector does not match it is ignored.
     rageid:
-      selector: rage_id
+      selector: ..rage_id
     # [OPTIONAL] publish date (if the site does not provide a date for all results then "now" is preferred)
     date:
-      selector: date_uploaded_unix
+      selector: ..date_uploaded_unix
     # [OPTIONAL] size of the torrent (units are handled automatically). if the site does not provide a size for all
     # results then a default of "512 MB" is preferred. If the site occasionally has a missing size then "0 B" is usual.
     # Side note: For Sites using European numbering schemes (1,024.4MB or 1.024,4MB etc.) there is no need to remove
