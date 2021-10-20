@@ -627,7 +627,7 @@ search:
     # While not required, it is usual to return a category for Torznab apps to use,
     # so if the site does not provide one in its results then use category Other.     
     category:
-      selector: quality
+      selector: category
     quality:
       selector: quality
     type:
