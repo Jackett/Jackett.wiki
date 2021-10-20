@@ -460,8 +460,9 @@ search:
         - name: replace
           args: ["./pic/noposter.jpg", ""]
     # [OPTIONAL] id for imdb.com if e.g. a link is returned then the number is extracted automatically
+    # An alias named imdb is also valid here.
     # If the selector does not match it is ignored.
-    imdb:
+    imdbid:
       selector: a[href*="imdb.com/title/tt"]
       attribute: href
     # [OPTIONAL] id for tvrage.com if a link is returned then the number is extracted automatically
@@ -540,6 +541,7 @@ search:
       text: 86400
     # [OPTIONAL] description (any other available/relevant information)
     # This will show up (on the Jacket dashboard search page) as info on a tooltip when you hover over the title
+    # If the selector does not match it is ignored.
     description:
       selector: td:nth-child(2)
       # remove a and img elements to get rid of spurious text
