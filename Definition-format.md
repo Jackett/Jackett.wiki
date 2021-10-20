@@ -615,10 +615,10 @@ search:
   fields:
     # All the regular filters are available as described elsewhere in the Wiki. I've included some examples.
     #
+    # If you have not defined an attribute in the response block above, then all the fields are extracted from the rows set.
     # If you have defined an attribute in the response block above, then a prefix of .. means that this field
     # is extracted directly from the rows set, and without a .. prefix you are indicating that the field is 
     # to be extracted from the attribute subset.
-    # If you have not defined an attribute then do not use a .. prefix; all the fields are extracted from the rows set.
     #
     # Any fields below that do not have either [OPTIONAL] or [REQUIRED] are working fields.
     # You give them a name and use them to extract additional data from the row sets, which you can use in conditionals for
