@@ -532,15 +532,15 @@ search:
         img.pro_2up: 2
         # default to 1
         "*": 1
-    # [OPTIONAL] minimum ratio the torrent client must seed
+    # [OPTIONAL] minimum ratio the torrent client must seed to avoid Hit & Run penalties
     minimumratio:
       text: 1.0
-    # [OPTIONAL] minimum number of seconds the client must seed
+    # [OPTIONAL] minimum number of seconds the client must seed to negate the MR requirement
     minimumseedtime:
       # 1 day (as seconds = 24 x 60 x 60)
       text: 86400
     # [OPTIONAL] description (any other available/relevant information)
-    # This will show up (on the Jacket dashboard search page) as info on a tooltip when you hover over the title
+    # This will show up (on the Jackett dashboard search page) as info on a tooltip when you hover over the title
     # If the selector does not match it is ignored.
     description:
       selector: td:nth-child(2)
@@ -671,11 +671,11 @@ search:
       text: "{{ .Config.sitelink }}api/v1/torrents/{{ .Result.id }}/torrent?key={{ .Result.apikey }}"
     # [OPTIONAL] magnet link
     magnet:
-      selector: hash
+      selector: magnet_uri
     # [OPTIONAL] auto-generated magnet URI using the infohash
     # When neither the .torrent link or a magnet URI is available, use the infohash statement to auto-generate a
-    # magnet URI from an infohash. The magnet's &dn= will be loaded from the .Result.title, and a set of ten of
-    # the currently most useful trackers will be added for the &tr= sequence.
+    # magnet URI from an infohash. The magnet's &dn= will be loaded from the .Result.title, and a set of ten
+    # currently most useful trackers will be added for the &tr= sequence.
     infohash:
       selector: hash
     # [OPTIONAL] link to a poster image (cover, banner, etc.)
@@ -684,7 +684,7 @@ search:
     poster:
       selector: ..large_cover_image
     # [OPTIONAL] description (any other available/relevant information)
-    # This will show up (on the Jacket dashboard search page) as info on a tooltip when you hover over the title
+    # This will show up (on the Jackett dashboard search page) as info on a tooltip when you hover over the title
     # If the selector does not match it is ignored.
     description:
       text: "{{ .Result.year }} - {{ .Result.quality }} - {{ .Result.type }}"
@@ -747,10 +747,10 @@ search:
       case:
         0: 1 # normal
         1: 2 # double
-    # [OPTIONAL] minimum ratio the torrent client must seed
+    # [OPTIONAL] minimum ratio the torrent client must seed to avoind Hit & Run penalties
     minimumratio:
       text: 0.4
-    # [OPTIONAL] minimum number of seconds the client must seed
+    # [OPTIONAL] minimum number of seconds the client must seed which will negate the MR requirement
     minimumseedtime:
       # 7 day (as seconds = 7 x 24 x 60 x 60)
       text: 604800
