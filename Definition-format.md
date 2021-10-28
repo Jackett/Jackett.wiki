@@ -535,7 +535,7 @@ search:
     # [OPTIONAL] minimum ratio the torrent client must seed to avoid Hit & Run penalties
     minimumratio:
       text: 1.0
-    # [OPTIONAL] minimum number of seconds the client must seed to negate the MR requirement
+    # [OPTIONAL] minimum number of seconds the client must seed to release the MR requirement
     minimumseedtime:
       # 1 day (as seconds = 24 x 60 x 60)
       text: 86400
@@ -747,10 +747,10 @@ search:
       case:
         0: 1 # normal
         1: 2 # double
-    # [OPTIONAL] minimum ratio the torrent client must seed to avoind Hit & Run penalties
+    # [OPTIONAL] minimum ratio the torrent client must seed to avoid Hit & Run penalties
     minimumratio:
       text: 0.4
-    # [OPTIONAL] minimum number of seconds the client must seed which will negate the MR requirement
+    # [OPTIONAL] minimum number of seconds the client must seed to release  the MR requirement
     minimumseedtime:
       # 7 day (as seconds = 7 x 24 x 60 x 60)
       text: 604800
