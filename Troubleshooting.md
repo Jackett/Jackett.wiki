@@ -137,14 +137,17 @@ Use your Jackett Dashboard to edit that indexer's config. See if there are alter
  or      
  b) Install and configure [FlareSolverr](https://github.com/Jackett/Jackett#configuring-flaresolverr).     
 
-If you have FlareSolverr installed and are receiving this message, check that the Jackett Dashboard **FlareSolverr API URL** is correctly set, e.g. http://127.0.0.1:8191    
+If you have FlareSolverr installed and are receiving this message, check that the Jackett Dashboard **FlareSolverr API URL** is correctly set, e.g. http://127.0.0.1:8191 or http://192.168.0.2:8191       
+
 To test, access the FlareSolverr API URL in a browser, and you should see something similar to:     
 ```JSON
 {"msg":"FlareSolverr is ready!","version":"v2.0.1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:95.0) Gecko/20100101 Firefox/95.0"}
 ```
 
-_[Note this won't work for those using internal Docker IPs - 172.*]_     
-Also, FlareSolverr is not a cure-all for all of cloudflare's challenges. There is currently no solution for the HCaptcha challenge.      
+For those using internal Docker container IPs (e.g. http://172.17.0.2:8191) or the container name (e.g. http://flaresolverr:8191) you can **curl** this address using the Jackett container's console.       
+Note that when using Docker, _127.0.0.1_ and _localhost_ will not work for the FlareSolverr API URL in Jackett.       
+
+Also, FlareSolverr is not a cure-all for all of Cloudflare's challenges. There is currently no solution for the HCaptcha challenge.      
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
