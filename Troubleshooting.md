@@ -442,6 +442,7 @@ Since this filtering occurs after results are fetched, it is always possible tha
 2. scroll up a bit and *click* on the *apply server settings* button
 3. perform the test with the relevant indexer (avoid using any other indexers to prevent log clutter)
 4. find the *log.txt* file (linux `~/.config/Jackett/`, windows `%ProgramData%\Jackett`)
+   for Docker, check your `App config/log directory:` message at the start of your log, usually points to `/config/Jackett`
 5. edit it with a plain text editor, redacting any personal details, username, password, passkey, hashes, IP address etc.
 6. save, then drag-drop the text file into the body of the ticket for us to take a look at.
 7. when finished, *untick* the *enhanced Logging* checkbox, *tick* the *Cache enabled* checkbox, and *click* on the *apply server settings* button
