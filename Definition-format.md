@@ -6,16 +6,20 @@ Using definitions files it's possible to support most trackers without having to
 All you need is a little knowledge about HTML and CSS selectors.
 In order to add support for a new tracker just create a corresponding definition file in one of the corresponding folders (See the Jackett log output during startup for the exact folder locations).
 
-The best way to get started is to look at existing definitions files (https://github.com/Jackett/Jackett/tree/master/src/Jackett.Common/Definitions). If you know a tracker which is similar to the one you want to add and is already supported just use it's definition as a base for your new definition file.    
-Many sites often have a `Powered by` logo at a footer on their pages, and we try to tag our yaml indexers with a comment at the bottom to make finding similar engines a little easier. If you find a matching engine then you can use that indexer as a base for your new site, which will save you a lot of time and effort.     
+The best way to get started is to look at existing definitions files (<https://github.com/Jackett/Jackett/tree/master/src/Jackett.Common/Definitions>). If you know a tracker which is similar to the one you want to add and is already supported just use it's definition as a base for your new definition file.
+Many sites often have a `Powered by` logo at a footer on their pages, and we try to tag our yaml indexers with a comment at the bottom to make finding similar engines a little easier. If you find a matching engine then you can use that indexer as a base for your new site, which will save you a lot of time and effort.
 
 In general using cardigann definitions is the preferred way of adding new indexers. there's just one exception: Gazelle based trackers can be easily added by inheriting the GazelleTracker C# class.
 
 # Format
-Cardigann is quite fussy about indentation. Ensure you maintain the 2 space indentation per level as shown in the examples here. Getting it wrong could lead to errors during a run, or perhaps worse, a silent ignore of the clause altogether!      
-Text following a `#` (Hash) is a comment, and the ones in the examples below do not have to be included in your code.    
+
+Cardigann is quite fussy about indentation. Ensure you maintain the 2 space indentation per level as shown in the examples here. Getting it wrong could lead to errors during a run, or perhaps worse, a silent ignore of the clause altogether!
+Text following a `#` (Hash) is a comment, and the ones in the examples below do not have to be included in your code.
+
 ## Header
+
 Each definition must start with a header like this:
+
 ```yaml
 ---
 # [REQUIRED] Internal name of the indexer, must be unique. Usually its the name of the
@@ -76,7 +80,6 @@ certificates:
   - D40789207A75EA36B02E255BF7162C8DF9637751
 ```
 
-
 ## Caps
 
 Next you've to specify the capabilities of the indexer.
@@ -116,11 +119,14 @@ caps:
     music-search: [q, album, artist, label, year]
     book-search: [q, author, title]
 ```
+
 A list of the categories that Jackett can define are available [here](https://github.com/Jackett/Jackett/wiki/Jackett-Categories)
+
 ## Settings
 
 Optionally you can specify which config options should be available for the indexer. If the settings block is not specified, the defaults are used (username and password).
 Some examples:
+
 ```yaml
 settings:
   # internal variable name
@@ -178,6 +184,7 @@ If it's a public tracker and no config settings are needed then set `settings: [
 ## Login
 
 If the tracker requires a login you've to include a login block. First you've to pick one of the following login methods:
+
 - post: The input values are transmitted as a HTTP POST request. This will work for many trackers which require only static login information (username, password, ...).
 - get: Same as post but HTTP GET is used
 - form: The input values are transmitted as a HTTP POST request. But instead of sending them directly, the specified path is retrieved first and the corresponding HTML form is extracted. This allows login to most trackers which require dynamic login information (e.g. CAPTCHAS or CSRF tokens). For google ReCaptchas no special configuration is required, they're detected automatically. In case the the tracker is using "simplecaptcha" (Messages like "click on the Bug" and "Click on the "X") it's automatically solved.
@@ -187,7 +194,8 @@ After sending the actual login request the resulting HTML document is checked fo
 
 After checking for error messages a login test is performed (`test` section). The specified path will be requested. If a redirect is returned the login is considered as failed. Optionally it's possible to specify an selector which must match for a successful login. Typically the `path` is set to the same path as the torrent search path. Most trackers will redirect users to the login page if a login is required. If a tracker will just show the login form (no redirect) you'll have to specify a selector too.
 
-### Example for a simple POST login:
+### Example for a simple POST login
+
 ```yaml
   # use simple post login
   method: post
@@ -208,8 +216,9 @@ After checking for error messages a login test is performed (`test` section). Th
     path: browse.php
 ```
 
-### Example for a very complex form based login (Real world form logins won't need most of the options):
-```yaml 
+### Example for a very complex form based login (Real world form logins won't need most of the options)
+
+```yaml
 login:
   # Using a form based login
   method: form
@@ -286,7 +295,8 @@ login:
 If the FORM or POST method does not work for the web site you can resort to using the cookie method,
 which uses the session cookie when accessing the web site's pages
 
-### Example for a typical COOKIE definition:
+### Example for a typical COOKIE definition
+
 ```yaml
 settings:
   - name: cookie
@@ -308,16 +318,18 @@ login:
 
 ## Search
 
-The search block contains all the information on how to search and how to extract the necessary information from the various trackers.    
-There are two search method available, which are based on the response type from the web site.    
-[[Search HTML|https://github.com/Jackett/Jackett/wiki/Definition-format#search-html]] which is the default, and    
-[[Search JSON|https://github.com/Jackett/Jackett/wiki/Definition-format#search-json]]
+The search block contains all the information on how to search and how to extract the necessary information from the various trackers.
+There are two search method available, which are based on the response type from the web site.
+[Search HTML](https://github.com/Jackett/Jackett/wiki/Definition-format#search-html) which is the default, and
+[Search JSON](https://github.com/Jackett/Jackett/wiki/Definition-format#search-json)
 
 ### Search HTML
+
 It's possible to do some optional pre-processing of the search keywords first using the `keywordsfilters` list (e.g. to remove short search words or replace special characters with wildcards. After that the search URLs will be constructed based on the provided `paths` and `inputs`. All resulting paths will be requested. Each result is checked for error messages based on the `error` selector list. After that the rows are extracted based on the selector, etc. provided in the `rows` block. Finally each row is parsed based on the `fields` list.
 
 Example of a complex search block explaining all available options:
-```yaml 
+
+```yaml
 search:
   # list of paths which should be searched
   # For the most trackers just a single path is needed. But some trackers use
@@ -548,15 +560,17 @@ search:
       remove: a, img
 ```
 
-Each field starts with the HTML row as value.    
-If the `text` keyword is specified the keys value is used. This can be used for fixed values (e.g. minimumratio and minimumseedtime).     
-If a fixed text value is not specified then the presence of the selector keyword is checked. If it's found then it's applied to the row. This allows you to extract more specific details such as the title or download link using CSS selectors.   
-After that the selector specified in the `remove` keyword is applied. With this, it's possible to remove unwanted elements (See the `description` example above). Any removed elements will be removed for good, they won't be available to following fields. Due to that you should put fields using the remove keyword at the end of the list.     
-Now it's possible to set the value based on the existence of elements using the `case` keyword. If the corresponding selector matches the field value is set to the specified case value. Processing ends after the first case selector matches. This is commonly used for `downloadvolumefactor` and `uploadvolumefactor`.     
-Finally the resulting value will be processed by the template engine and filter engine (see below).     
+Each field starts with the HTML row as value.
+If the `text` keyword is specified the keys value is used. This can be used for fixed values (e.g. minimumratio and minimumseedtime).
+If a fixed text value is not specified then the presence of the selector keyword is checked. If it's found then it's applied to the row. This allows you to extract more specific details such as the title or download link using CSS selectors.
+After that the selector specified in the `remove` keyword is applied. With this, it's possible to remove unwanted elements (See the `description` example above). Any removed elements will be removed for good, they won't be available to following fields. Due to that you should put fields using the remove keyword at the end of the list.
+Now it's possible to set the value based on the existence of elements using the `case` keyword. If the corresponding selector matches the field value is set to the specified case value. Processing ends after the first case selector matches. This is commonly used for `downloadvolumefactor` and `uploadvolumefactor`.
+Finally the resulting value will be processed by the template engine and filter engine (see below).
 
 #### Providing the category field with a default value
+
 In the event that you need to provide a default category due to the possibility that a site may not provide one consistently, you can use the `noappend` modifier, as shown in this example:
+
 ```yaml
     category:
       text: "Other"
@@ -756,16 +770,18 @@ search:
       text: 604800
 ```
 
-## Download 
+## Download
 
 The download block is needed in the following cases:
-* The torrent download link can't be extracted from the search results (e.g. if it's only available from the details page of the torrent)
-* The download request must be done via HTTP POST instead of GET
-* You've to access another page first before downloading the file (e.g. you've to click on the "Thank you" button first).
+
+- The torrent download link can't be extracted from the search results (e.g. if it's only available from the details page of the torrent)
+- The download request must be done via HTTP POST instead of GET
+- You've to access another page first before downloading the file (e.g. you've to click on the "Thank you" button first).
 
 Note: Some trackers just omit the download link from the search results but it still can be easily generated from the available information (e.g. use the details link and replace "details.php" with "download.php"). In this case the download block isn't needed.
 
 Example of the download block explaining all options:
+
 ```yaml
 download:
   # [OPTIONAL] use HTTP POST instead of GET to download the torrent file (default is get)
@@ -804,7 +820,9 @@ download:
       filters:
         - name: toupper
 ```
+
 ### example of a download block using the infohash method
+
 ```yaml
 download:
   # [OPTIONAL] HTTP request which needs to be done before downloading the file
@@ -815,7 +833,7 @@ download:
       id: "{{ .DownloadUri.Query.id }}"
   # [OPTIONAL] If you only have a magnet hash then this method will allow you to automatically generate a magnet URI
   infohash:
-    # [OPTIONAL] Can be true or false (defailt is fase)
+    # [OPTIONAL] Can be true or false (default is false)
     # Set to true if you want the infohash and title to come from the page generated by the previous BEFORE block.
     # The default causes the infohash and title to come from the page of the link in the search download block.
     usebeforeresponse: true
@@ -838,7 +856,9 @@ download:
         - name: trim
         - name: validfilename
 ```
+
 ### example of a download block using the before pathselector
+
 ```yaml
 download:
   # Use this method if you need to do a http GET using a href in the details page in order to make a download link available
@@ -851,26 +871,32 @@ download:
     - selector: a[href^="magnet:?xt="]
       attribute: href
 ```
+
 # Template engine
+
 The template engine is very basic, and supports the following statements.
 
 ## re_replace
+
 A simple regex replace operation.
 
 Syntax: `{{ re_replace .Variable "regex-term" "replace-term"}}`
 
 Example:
-```
+
+```none
 # Replace any non alphanumeric character in the keywords with the wildcard character
 "{{ re_replace .Keywords \"[^a-zA-Z0-9]+\" \"*\" }}"
 ```
 
 ## if ... else ... end
+
 A basic if/else condition. Only boolean true (non empty)/false (empty) operations on variables are supported.
 
 Syntax: `{{ if .Variable }}on true result{{ else }}on false result{{ end }}`
 
 Example:
+
 ```yaml
 search:
   paths:
@@ -881,10 +907,12 @@ search:
 ```
 
 ## if or/and ... else ... end
-The implementation is based on: https://golang.org/pkg/text/template/#hdr-Functions    
-These are not true logical OR and AND operators in that they operate on variables that contain a value or are empty.     
+
+The implementation is based on: <https://golang.org/pkg/text/template/#hdr-Functions>
+These are not true logical OR and AND operators in that they operate on variables that contain a value or are empty.
 
 Example of: if or ... else ... end
+
 ```yaml
 search:
   paths:
@@ -898,7 +926,9 @@ search:
     # and when neither var has a value then load the value from .Keywords to the string
     q: "{{ if or (.Query.Album) (.Query.Artist) }}{{ or (.Query.Album) (.Query.Artist) }}{{ else }}{{ .Keywords }}{{ end }}"
 ```
+
 Example of: if and ... else ... end
+
 ```yaml
     title:
       # when both the vars in brackets have a value 
@@ -907,12 +937,15 @@ Example of: if and ... else ... end
       # then load the value from title_phase1 to the string
       text: "{{ if and (.Config.lang) (.Result.is_polish) }}{{ .Result.title_polish }}{{ else }}{{ .Result.title_phase1 }}{{ end }}"
 ```
+
 ## if eq/ne ... else ... end
-The implementation is based on: https://golang.org/pkg/text/template/#hdr-Functions     
-This is a string comparison only.      
-Supports the use of both variables and strings.      
+
+The implementation is based on: <https://golang.org/pkg/text/template/#hdr-Functions>
+This is a string comparison only.
+Supports the use of both variables and strings.
 
 Example of: if eq ... else ... end
+
 ```yaml
     size:
       # when the variable .Result.cat contains the string "series"
@@ -920,7 +953,9 @@ Example of: if eq ... else ... end
       # otherwise it will be set to "2 GB"
       text: "{{ if eq .Result.cat \"series\" }}512 MB{{ else }}2 GB{{ end }}"
 ```
+
 Nesting is supported.
+
 ```yaml
     size:
       # when the variable .Result.cat contains any of the strings "movie", "movie_etc", "movie_eng"
@@ -928,16 +963,20 @@ Nesting is supported.
       # otherwise it will be set to "512 MB"
       text: "{{ if or (eq .Result.cat \"movie\") (or (eq .Result.cat \"movie_etc\") (eq .Result.cat \"movie_eng\")) }}2 GB{{ else }}512 MB{{ end }}"
 ```
-Special variables .True and .False are available     
-.True contains "True" (which represents a non-empty variable) and     
-.False contains null (which represents an empty variable). 
+
+Special variables .True and .False are available
+.True contains "True" (which represents a non-empty variable) and
+.False contains null (which represents an empty variable).
+
 ## join
+
 A simple loop over a list variable building a concatenated string with items joined by a delimiter.  
 
 Syntax: `{{ join .Variable "<delimiter>"}}`
 
 Example:
-```
+
+```none
 # build a query string by concatenating all the categories with a comma
 # input: [101,201,301]
 "{{join .Categories \",\"}}"
@@ -945,12 +984,14 @@ Example:
 ```
 
 ## range
+
 A simple loop over a list variable building a concatenated string.  
 
 Syntax: `{{ range .Variable }}<prefix>{{.}}<suffix>{{end}}`
 
 Example:
-```
+
+```none
 # build a query string argument list for the selected categories
 # input: [101,201,301]
 "{{range .Categories}}&cat{{.}}=1{{end}}"
@@ -958,24 +999,33 @@ Example:
 ```
 
 ## Variable substitution
+
 The basic variable substitution operation.  
 
 Syntax: `{{ .Variable }}`
 
 # Variables
+
 TODO: more explanation
+
 ## Config variables (always available)
+
 Generated based on the settings section
-```
+
+```none
 .Config.$Name # for example .Config.username , .Config.password , .Config.sitelink
 ```
+
 ## Special variables (always available)
-```
+
+```none
 .True contains "True" (which represents a non-empty variable)
 .False contains null (which represents an empty variable)
 .Today.Year contains "2020" (or whatever the current year is)
 ```
+
 ## Variables available during search queries
+
 ```yaml
 .Query.Type
 .Query.Q
@@ -1007,10 +1057,12 @@ Generated based on the settings section
 .Query.Keywords    # original keywords
 .Keywords          # keywords after applying the keywordsfilters
 ```
-note: variables that are not supported are provided by Cardigann for compatibility with the Torznab specifications. These variables will always return null.    
 
-All field results are available to the following fields via the `.Result.$FieldName` variables too.    
-For example:    
+note: variables that are not supported are provided by Cardigann for compatibility with the Torznab specifications. These variables will always return null.
+
+All field results are available to the following fields via the `.Result.$FieldName` variables too.
+For example:
+
 ```yaml
   fields:
     title:
@@ -1024,9 +1076,12 @@ For example:
     description:
       text: "{{ .Result.subcat }} {{ .Result.year }} {{ .Result.quality }}"
 ```
+
 ## Variables available in the download block
+
 Based on the download search field result the following variables are available:
-```
+
+```none
 .DownloadUri.AbsoluteUri
 .DownloadUri.AbsolutePath
 .DownloadUri.Scheme
@@ -1035,18 +1090,21 @@ Based on the download search field result the following variables are available:
 .DownloadUri.PathAndQuery
 .DownloadUri.Query
 ```
-For each query string argument of the URI a corresponding `.DownloadUri.Query.$Key` variable is generated.     
-for example, a URI like `https://amigos-share.club/torrents-details.php?id=37346&hit=yes`    
-would generate the following two variables:     
-`.DownloadUri.Query.id` with the value `37346` and       
-`.DownloadUri.Query.hit` with the value `yes`.      
 
+For each query string argument of the URI a corresponding `.DownloadUri.Query.$Key` variable is generated.
+for example, a URI like `https://amigos-share.club/torrents-details.php?id=37346&hit=yes`
+would generate the following two variables:
+`.DownloadUri.Query.id` with the value `37346` and
+`.DownloadUri.Query.hit` with the value `yes`.
 
 # Filters
+
 ## querystring
+
 Extract values from URL arguments.
 
 Example:
+
 ```yaml
 # extract the category ID from a category link
 selector: a[href^="browse.php?cat="]
@@ -1058,12 +1116,13 @@ filters:
   # result: 123
 ```
 
-
 ## prepend
-Inserts a *string* by appending additional characters to the beginning of its current value.    
-The single parameter in the argument is the *string* to be prefixed.    
+
+Inserts a *string* by appending additional characters to the beginning of its current value.
+The single parameter in the argument is the *string* to be prefixed.
 
 Example:
+
 ```yaml
 # prefix InfoHash with a magnet URI header
 selector: span > a
@@ -1075,12 +1134,13 @@ filters:
   # result: magnet:?xt=urn:btih:B21F2A6DB07A8F4F76E2C5E15D28235D356B8D41
 ```
 
-
 ## append
-Extends a *string* by appending additional characters to the end.     
-The single parameter in the argument is the *string* to be appended.     
+
+Extends a *string* by appending additional characters to the end.
+The single parameter in the argument is the *string* to be appended.
 
 Example:
+
 ```yaml
 # add a tracker to complete the magnet URI
 selector: span > a
@@ -1092,12 +1152,13 @@ filters:
   # result: magnet:?xt=urn:btih:B21F2A6DB07A8F4F76E2C5E15D28235D356B8D41&dn=I.Am.A.Magnet&tr=udp://tracker.coppersurfer.tk:6969
 ```
 
-
 ## tolower
-Converts a *string* to lowercase letters.    
-Does not require any parameters.     
+
+Converts a *string* to lowercase letters.
+Does not require any parameters.
 
 Example:
+
 ```yaml
 # make the title lowercase
 selector: dt a
@@ -1107,12 +1168,13 @@ filters:
   # result: my movie title 1080p
 ```
 
-
 ## toupper
-Converts a *string* to uppercase letters.    
-Does not require any parameters.     
+
+Converts a *string* to uppercase letters.
+Does not require any parameters.
 
 Example:
+
 ```yaml
 # make the title uppercase
 selector: dt a
@@ -1122,12 +1184,13 @@ filters:
   # result: MY MOVIE TITLE 1080P
 ```
 
-
 ## replace
-If the *pattern string* is matched, then the *pattern* is replaced by a *replacement string*.    
-The first parameter in the argument is the *pattern string*, and the second is the *replacement string*.    
+
+If the *pattern string* is matched, then the *pattern* is replaced by a *replacement string*.
+The first parameter in the argument is the *pattern string*, and the second is the *replacement string*.
 
 Example:
+
 ```yaml
 # fix the date field when it contains Y-day
 selector: td:nth-child(2)
@@ -1138,12 +1201,13 @@ filters:
   # result: yesterday 12:27
 ```
 
-
 ## split
-Divides a *string* into an array of *substrings*, and return the selected *substring*.     
-The first parameter in the argument is the single character *pattern* used to split the *string*, and the second parameter is the array element *number* of the wanted *substring*, counting from zero for the first element.     
+
+Divides a *string* into an array of *substrings*, and return the selected *substring*.
+The first parameter in the argument is the single character *pattern* used to split the *string*, and the second parameter is the array element *number* of the wanted *substring*, counting from zero for the first element.
 
 Example:
+
 ```yaml
 # extract the category id
 selector:  td[class^="coll-1"] a[href^="sub/"]
@@ -1155,13 +1219,14 @@ filters:
   # result: 45
 ```
 
-
 ## trim
-Removes all leading and trailing occurrences of a set of specified *characters*.    
-Used without an argument removes all leading and trailing *white-space characters*.    
-If a set of *characters* are supplied in an argument then those will be removed from all leading and trailing occurrences.    
+
+Removes all leading and trailing occurrences of a set of specified *characters*.
+Used without an argument removes all leading and trailing *white-space characters*.
+If a set of *characters* are supplied in an argument then those will be removed from all leading and trailing occurrences.
 
 Example:
+
 ```yaml
 # fetch the title
 selector: td:nth-child(2) a
@@ -1171,6 +1236,7 @@ filters:
   - name: trim
   # result: This Is My Title
 ```
+
 ```yaml
 # extract the title
 selector: td:nth-child(2) a
@@ -1182,11 +1248,12 @@ filters:
   # result: This Is My Title
 ```
 
-
 ## regexp
-Perform pattern-matching and "search-and-replace" functions on a *string* using a [[Regular Expression|https://docs.microsoft.com/en-us/dotnet/standard/base-types/regular-expression-language-quick-reference]].
+
+Perform pattern-matching and "search-and-replace" functions on a *string* using a [Regular Expression](https://docs.microsoft.com/en-us/dotnet/standard/base-types/regular-expression-language-quick-reference).
 
 Example:
+
 ```yaml
 # extract the uploaded date and time
 selector: td:nth-child(2) font.detDesc
@@ -1197,11 +1264,12 @@ filters:
   # result: 09-14 02:31
 ```
 
-
 ## re_replace
-Similar to [[replace|https://github.com/Jackett/Jackett/wiki/Definition-format#replace]], but the parameters in the argument are [[Regular Expressions|https://docs.microsoft.com/en-us/dotnet/standard/base-types/regular-expression-language-quick-reference]].
+
+Similar to [replace](https://github.com/Jackett/Jackett/wiki/Definition-format#replace), but the parameters in the argument are [Regular Expressions](https://docs.microsoft.com/en-us/dotnet/standard/base-types/regular-expression-language-quick-reference).
 
 Example:
+
 ```yaml
 # normalize to SXXEYY format
 selector: td:nth-child(2) a.tab
@@ -1213,12 +1281,13 @@ filters:
   # result: S12E45
 ```
 
-
 ## dateparse
-Converts a date/time *string* into a DateTime object ("ddd, dd MMM yyyy HH:mm:ss z") using a GoLang layout.    
-Requires two parameters in its argument, the first is the *string* to be processed into the DateTime, and the second is the *layout* to use for the conversion.    
+
+Converts a date/time *string* into a DateTime object ("ddd, dd MMM yyyy HH:mm:ss z") using a GoLang layout.
+Requires two parameters in its argument, the first is the *string* to be processed into the DateTime, and the second is the *layout* to use for the conversion.
 The GoLang layout converts as follows:
-```
+
+```none
 // year
 Replace("2006", "yyyy")
 Replace("06", "yy")
@@ -1266,6 +1335,7 @@ Replace("-07", "zz")
 ```
 
 Example:
+
 ```yaml
 # get the DateTime
 selector: td.torrent_table_dateAdded
@@ -1276,15 +1346,17 @@ filters:
   # result: Mon, 18 Sep 2017 19:17:24 GMT
 ```
 
-
 ## timeparse
-Alias for [[dateparse|https://github.com/Jackett/Jackett/wiki/Definition-format#dateparse]]
+
+Alias for [dateparse](https://github.com/Jackett/Jackett/wiki/Definition-format#dateparse)
 
 ## timeago
-Converts a time-ago *string* into a DateTime object ("ddd, dd MMM yyyy HH:mm:ss z").    
-Does not require an argument.    
+
+Converts a time-ago *string* into a DateTime object ("ddd, dd MMM yyyy HH:mm:ss z").
+Does not require an argument.
 Timeago can handle a time-ago *string* such as:
-```
+
+```none
 now
 2 hours and 1 day
 4 years ago
@@ -1295,6 +1367,7 @@ now
 ```
 
 Example:
+
 ```yaml
 # get the DateTime (assuming the current time is Mon, 18 Sep 2017 19:17:24 GMT)
 selector: td.torrent_table_dateAdded
@@ -1305,13 +1378,16 @@ filters:
 ```
 
 ## reltime
-Alias for [[timeago|https://github.com/Jackett/Jackett/wiki/Definition-format#dateparse]]
+
+Alias for [timeago](https://github.com/Jackett/Jackett/wiki/Definition-format#dateparse)
 
 ## fuzzytime
-Converts a fuzzy-time *string* into a DateTime object ("ddd, dd MMM yyyy HH:mm:ss z").    
-By default fuzzytime renders a USA_Date. But if you supply an argument containing "UK" then it will return a UK_Date.    
+
+Converts a fuzzy-time *string* into a DateTime object ("ddd, dd MMM yyyy HH:mm:ss z").
+By default fuzzytime renders a USA_Date. But if you supply an argument containing "UK" then it will return a UK_Date.
 Fuzzytime can handle a fuzzy-time *string* such as:
-```
+
+```none
 now
 4 years ago (or any other timeago values)
 Today
@@ -1324,6 +1400,7 @@ Wednesday at 15:30
 ```
 
 Example:
+
 ```yaml
 # get the DateTime (assuming the current time is Mon, 18 Sep 2017 19:17:24 GMT)
 selector: td.torrent_table_dateAdded
@@ -1333,11 +1410,12 @@ filters:
   # result: Sun, 17 Sep 2017 19:17:24 GMT
 ```
 
-
 ## urldecode
+
 Converts a *string* that has been encoded for transmission in a URL into a decoded *string*.
 
 Example:
+
 ```yaml
 # decode the url
 selector: td:nth-child(2) a.tab
@@ -1349,9 +1427,11 @@ filters:
 ```
 
 ## urlencode
+
 Encodes a URL *string*.
 
 Example:
+
 ```yaml
 # encode the url
 magfile:
@@ -1362,11 +1442,12 @@ magfile:
     # result: https://zooqle.com/search?q=preacher+s01e10
 ```
 
-
 ## validfilename
+
 Ensures that a *string* comprises only characters that are valid for use in filenames.
 
 Example:
+
 ```yaml
 # get the filename
 text: "{{ .Result.title }}"
@@ -1377,9 +1458,11 @@ filters:
 ```
 
 ## diacritics
+
 Replace diacritics characters with their base character.
 
 Example:
+
 ```yaml
 # replace any diacritics
 keywordsfilters:
@@ -1390,11 +1473,13 @@ keywordsfilters:
 ```
 
 ## jsonjoinarray
+
 Parse the input string as JSON, apply a JSONPath expression and join the resulting array using the specified separator.
 
 args: [JSONPathExpression, separator]
 
 Example:
+
 ```yaml
   # extract HTML code from a JSON response
   preprocessingfilters:
@@ -1403,10 +1488,12 @@ Example:
 ```
 
 ## hexdump
-Dump the HTML of each row to the log in HEX format (for debugging purposes).    
-You will need to have *Enhanced Logging* enabled to view the results.    
+
+Dump the HTML of each row to the log in HEX format (for debugging purposes).
+You will need to have *Enhanced Logging* enabled to view the results.
 
 Example:
+
 ```yaml
 date:
 selector: div[class="resultdivbotton"] div[class="resulttime"] div[class="resultdivbottontime"]
@@ -1416,13 +1503,14 @@ filters:
   # result in the log: mm-dd hh:mm:ss Debug CardigannIndexer (trackername): strdump: T(54)u(75)e(65),(2C) (20)1(31)9(39) (20)S(53)e(65)p(70) (20)2(32)0(30)1(31)7(37) (20)2(32)1(31):(3A)2(32)1(31):(3A)5(35)2(32) (20)+(2B)1(31)2(32) 
 ```
 
-
 ## strdump
-Dump the HTML of each row or field to the log (for debugging purposes).    
-You will need to have *Enhanced Logging* enabled to view the results.    
-If you are using strdump to debug multiple field selectors, you can use the Optional args so that you can uniquely tag the results in the enhanced log.    
+
+Dump the HTML of each row or field to the log (for debugging purposes).
+You will need to have *Enhanced Logging* enabled to view the results.
+If you are using strdump to debug multiple field selectors, you can use the Optional args so that you can uniquely tag the results in the enhanced log.
 
 Example:
+
 ```yaml
 selector: div[class="resultdivbotton"] div[id^="hideinfohash"]
 filters:
@@ -1430,6 +1518,7 @@ filters:
   - name: strdump
   # result in the log: mm-dd hh:mm:ss Debug CardigannIndexer (trackername): strdump: dbbde2fc0c299c1d1aa43280b57dafc3fbf0bd39
 ```
+
 ```yaml
 fields:
   title:
@@ -1455,5 +1544,6 @@ fields:
 ```
 
 # Proposed changes
-* Add support for a more powerful and cross platform template engine (JavaScript?)
-* Add support for multi row parsing as described in https://github.com/cardigann/cardigann/pull/336#issuecomment-277645749
+
+- Add support for a more powerful and cross platform template engine (JavaScript?)
+- Add support for multi row parsing as described in <https://github.com/cardigann/cardigann/pull/336#issuecomment-277645749>
