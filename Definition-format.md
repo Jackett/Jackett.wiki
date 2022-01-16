@@ -425,7 +425,7 @@ search:
   fields:
     # [OPTIONAL] tracker category id (id field from from caps/categorymappings)
     # While not required, it is usual to return a category for Torznab apps to use,
-    # so if the site does not provide one in its results then use category Other. 
+    # so if the site does not provide one in its results then use category Other.
     category:
       selector: a[href^="browse.php?cat="]
       attribute: href
@@ -433,6 +433,10 @@ search:
         # extract the "cat" parameter from the query string
         - name: querystring
            args: cat
+    # [ALTERNATIVE] if the site does not provide a category id for results,
+    # but it does provide the category name we use for descriptions, use categorydesc instead of category
+    categorydesc:
+      selector: div.kat_cat_pic
     # [REQUIRED] the title of the torrent
     title:
       selector: a[href^="details.php?id="]
@@ -651,6 +655,10 @@ search:
     # While not required, it is usual to return a category for Torznab apps to use,
     # so if the site does not provide one in its results then use category Other.     
     category:
+      selector: category
+    # [ALTERNATIVE] if the site does not provide a category id for results,
+    # but it does provide the category name we use for descriptions, use categorydesc instead of category
+    categorydesc:
       selector: category
     year:
       selector: ..year
