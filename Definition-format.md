@@ -432,7 +432,7 @@ search:
       filters:
         # extract the "cat" parameter from the query string
         - name: querystring
-           args: cat
+          args: cat
     # [ALTERNATIVE] if the site does not provide a category id for results,
     # but it does provide the category name we use for descriptions, use categorydesc instead of category
     categorydesc:
