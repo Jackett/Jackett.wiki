@@ -783,7 +783,7 @@ search:
 This is similar to the JSON method except you code type xml:
 ```
       response:
-        # [REQUIRED] indicates that a XMLresponse is expected
+        # [REQUIRED] indicates that an XML response is expected
         type: xml
 ```
 
