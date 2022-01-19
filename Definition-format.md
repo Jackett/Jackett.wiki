@@ -320,9 +320,9 @@ login:
 
 The search block contains all the information on how to search and how to extract the necessary information from the various trackers.
 There are three search method available, which are based on the response type from the web site.
-[Search HTML](https://github.com/Jackett/Jackett/wiki/Definition-format#search-html) which is the default, and
-[Search JSON](https://github.com/Jackett/Jackett/wiki/Definition-format#search-json)
-[Search XML](https://github.com/Jackett/Jackett/wiki/Definition-format#search-xml)
+[Search HTML](https://github.com/Jackett/Jackett/wiki/Definition-format#search-html) which is the default, 
+[Search JSON](https://github.com/Jackett/Jackett/wiki/Definition-format#search-json) and 
+[Search XML](https://github.com/Jackett/Jackett/wiki/Definition-format#search-xml).
 
 ### Search HTML
 
