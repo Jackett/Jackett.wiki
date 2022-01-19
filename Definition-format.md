@@ -319,9 +319,10 @@ login:
 ## Search
 
 The search block contains all the information on how to search and how to extract the necessary information from the various trackers.
-There are two search method available, which are based on the response type from the web site.
+There are three search method available, which are based on the response type from the web site.
 [Search HTML](https://github.com/Jackett/Jackett/wiki/Definition-format#search-html) which is the default, and
 [Search JSON](https://github.com/Jackett/Jackett/wiki/Definition-format#search-json)
+[Search XML](https://github.com/Jackett/Jackett/wiki/Definition-format#search-xml)
 
 ### Search HTML
 
@@ -606,7 +607,7 @@ search:
       method: "{{ if .Keywords }}post{{ else }}get{{ end }}"
       # [REQUIRED] The response block is necessary to define parsing of a JSON response
       response:
-        # [REQUIRED] indicates that a JSON response is expected (A future update may support XML)
+        # [REQUIRED] indicates that a JSON response is expected
         type: json
         # [OPTIONAL] If the torrents are in separate subset
         attribute: torrents
@@ -776,6 +777,14 @@ search:
     minimumseedtime:
       # 7 day (as seconds = 7 x 24 x 60 x 60)
       text: 604800
+```
+### Search XML
+
+This is similar to the JSON method except you code type xml:
+```
+      response:
+        # [REQUIRED] indicates that a XMLresponse is expected
+        type: xml
 ```
 
 ## Download
