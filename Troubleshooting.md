@@ -141,7 +141,7 @@ If you have FlareSolverr installed and are receiving this message, check that th
 
 To test (on native) access the FlareSolverr API URL in a browser, and you should see something similar to:     
 ```JSON
-{"msg":"FlareSolverr is ready!","version":"v2.0.1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:95.0) Gecko/20100101 Firefox/95.0"}
+{"msg":"FlareSolverr is ready!","version":"v2.2.1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:98.0) Gecko/20100101 Firefox/98.0"}
 ```
 
 For those using internal Docker container IPs (e.g. http://172.17.0.2:8191) or the container name (e.g. http://flaresolverr:8191) you can **curl** this address using the Jackett container's console.       
