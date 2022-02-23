@@ -391,7 +391,7 @@ Try following these instructions (using a Chrome Browser) for getting the cookie
 
 Notes: 
 - Be sure to use the Browser from the same machine that is running Jackett, as cookies will rarely work from other platforms.   
-- On the login page for the Web site do not tick any options that your restrict your session to one IP address, or logout after a short time. If there is a Remember me option, use it.
+- On the login page for the Web site do not tick any options that restrict your session to one IP address, or logout after a short time. If there is a Remember me option, use it.
 - Make sure that before fetching the cookie you can access the Site's torrent search page, as anything the site does to prevent this (alerts, unread notices or unread PM, or a low ratio warning) will stop Jackett from having a successful test after using the cookie.     
 - if you are using a Docker container, some users appear to have success using the cookie from a firefox browser !?!     
 - Another Docker user had success by setting up chrome as a service container, see https://hub.docker.com/r/browserless/chrome      
