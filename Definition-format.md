@@ -627,6 +627,8 @@ search:
     selector: data.movies
     # [OPTIONAL] If the torrents are in separate subset
     attribute: torrents
+    # [OPTIONAL] When the attribute is missing, this option allows you to suppress the error and return a no-results-found
+    missingAttributeEquals0Results: true
     # [OPTIONAL] If there are multiple torrents per title
     multiple: true
     # [OPTIONAL] If the response contains a field that indicates the number of hits returned,
