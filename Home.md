@@ -7,3 +7,12 @@ Welcome to the Jackett wiki!
 [Jackett Categories](https://github.com/Jackett/Jackett/wiki/Jackett-Categories)
 
 [Troubleshooting](https://github.com/Jackett/Jackett/wiki/Troubleshooting)
+
+Installations:
+- [Windows](https://github.com/Jackett/Jackett#installation-on-windows)
+- [Linux (AMDx64)](https://github.com/Jackett/Jackett#install-on-linux-amdx64)
+- [Linux (ARMv7 or above)](https://github.com/Jackett/Jackett#install-on-linux-armv7-or-above)
+- [Linux (ARMv6 or below)](https://github.com/Jackett/Jackett#installation-on-linux-armv6-or-below)
+- [macOS](https://github.com/Jackett/Jackett#installation-on-macos)
+- [Docker](https://github.com/Jackett/Jackett#installation-using-docker)
+- [Synology](https://github.com/Jackett/Jackett#installation-on-synology)
