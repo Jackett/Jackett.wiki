@@ -4,6 +4,7 @@ Notes:
 - If the site is private and subscriptions are closed, we will need an invite to be able to work.
 So please, get an invite and be ready to invite the staff member who will implement it.
 - If the Private site has open registration, then include this info in the ticket.
+- The site must have a search page.
 - The site must provide .torrent and/or magnet.
 
 #### What makes a Site suitable (or not suitable) for Indexing:
