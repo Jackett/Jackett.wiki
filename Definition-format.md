@@ -2,14 +2,14 @@ Here you'll find details on the yaml indexer definition format. It's very incomp
 
 # General
 
-Using definitions files it's possible to support most trackers without having to write native C# code.
+Using definitions files, it's possible to support most trackers without having to write native C# code.
 All you need is a little knowledge about HTML and CSS selectors.
 In order to add support for a new tracker just create a corresponding definition file in one of the corresponding folders (See the Jackett log output during startup for the exact folder locations).
 
-The best way to get started is to look at existing definitions files (<https://github.com/Jackett/Jackett/tree/master/src/Jackett.Common/Definitions>). If you know a tracker which is similar to the one you want to add and is already supported just use it's definition as a base for your new definition file.
+The best way to get started is to look at existing definitions files (<https://github.com/Jackett/Jackett/tree/master/src/Jackett.Common/Definitions>). If you know a tracker which is similar to the one you want to add and is already supported just use its definition as a base for your new definition file.
 Many sites often have a `Powered by` logo at a footer on their pages, and we try to tag our yaml indexers with a comment at the bottom to make finding similar engines a little easier. If you find a matching engine then you can use that indexer as a base for your new site, which will save you a lot of time and effort.
 
-In general using cardigann definitions is the preferred way of adding new indexers. there's just one exception: Gazelle based trackers can be easily added by inheriting the GazelleTracker C# class.
+In general, using cardigann definitions is the preferred way of adding new indexers. there's just one exception: Gazelle based trackers can be easily added by inheriting the GazelleTracker C# class.
 
 # Format
 
@@ -22,7 +22,7 @@ Each definition must start with a header like this:
 
 ```yaml
 ---
-# [REQUIRED] Internal name of the indexer, must be unique. Usually its the name of the
+# [REQUIRED] Internal name of the indexer, must be unique. Usually it's the name of the
 # web site, in lower case, stripped of any special characters and space
 id: thepiratebay
   
@@ -73,7 +73,7 @@ links:
 legacylinks: 
   - https://thepiratebay.sw/
 
-# [OPTIONAL] If the tracker uses untrusted HTTPS certificates (self signed, expired, etc)
+# [OPTIONAL] If the tracker uses untrusted HTTPS certificates (self-signed, expired, etc)
 # you can specify a list of thumbprint hashes which should be accepted as valid anyway.
 # This shouldn't be needed in most cases.
 certificates:
@@ -82,7 +82,7 @@ certificates:
 
 ## Caps
 
-Next you've to specify the capabilities of the indexer.
+Next, you've to specify the capabilities of the indexer.
 
 ```yaml
 # Capabilities of the indexer:
@@ -183,7 +183,7 @@ If it's a public tracker and no config settings are needed then set `settings: [
 
 ## Login
 
-If the tracker requires a login you've to include a login block. First you've to pick one of the following login methods:
+If the tracker requires a login, you've to include a login block. First, you've to pick one of the following login methods:
 
 - post: The input values are transmitted as a HTTP POST request. This will work for many trackers which require only static login information (username, password, ...).
 - get: Same as post but HTTP GET is used
@@ -192,7 +192,7 @@ If the tracker requires a login you've to include a login block. First you've to
 
 After sending the actual login request the resulting HTML document is checked for error messages (`error` section). If one of the specified selectors matches the login is considered as failed and the matching text is returned as error message.
 
-After checking for error messages a login test is performed (`test` section). The specified path will be requested. If a redirect is returned the login is considered as failed. Optionally it's possible to specify an selector which must match for a successful login. Typically the `path` is set to the same path as the torrent search path. Most trackers will redirect users to the login page if a login is required. If a tracker will just show the login form (no redirect) you'll have to specify a selector too.
+After checking for error messages, a login test is performed (`test` section). The specified path will be requested. If a redirect is returned the login is considered as failed. Optionally it's possible to specify a selector which must match for a successful login. Typically, the `path` is set to the same path as the torrent search path. Most trackers will redirect users to the login page if a login is required. If a tracker will just show the login form (no redirect) you'll have to specify a selector too.
 
 ### Example for a simple POST login
 
@@ -216,11 +216,11 @@ After checking for error messages a login test is performed (`test` section). Th
     path: browse.php
 ```
 
-### Example for a very complex form based login (Real world form logins won't need most of the options)
+### Example for a very complex form-based login (real world form logins won't need most of the options)
 
 ```yaml
 login:
-  # Using a form based login
+  # Using a form-based login
   method: form
   # Location of the document containing the form
   path: login.php
@@ -326,7 +326,7 @@ There are three search method available, which are based on the response type fr
 
 ### Search HTML
 
-It's possible to do some optional pre-processing of the search keywords first using the `keywordsfilters` list (e.g. to remove short search words or replace special characters with wildcards. After that the search URLs will be constructed based on the provided `paths` and `inputs`. All resulting paths will be requested. Each result is checked for error messages based on the `error` selector list. After that the rows are extracted based on the selector, etc. provided in the `rows` block. Finally each row is parsed based on the `fields` list.
+It's possible to do some optional pre-processing of the search keywords first using the `keywordsfilters` list (e.g. to remove short search words or replace special characters with wildcards. After that the search URLs will be constructed based on the provided `paths` and `inputs`. All resulting paths will be requested. Each result is checked for error messages based on the `error` selector list. After that the rows are extracted based on the selector, etc. provided in the `rows` block. Finally, each row is parsed based on the `fields` list.
 
 Example of a complex search block explaining all available options:
 
@@ -334,7 +334,7 @@ Example of a complex search block explaining all available options:
 search:
   # list of paths which should be searched
   # For the most trackers just a single path is needed. But some trackers use
-  # different pages for e.g. porn or scene and non scene releases.
+  # different pages for e.g. porn or scene and non-scene releases.
   paths:
     - path: torrents.php
       # [OPTIONAL] HTTP method (get or post) (default is get)
@@ -424,9 +424,9 @@ search:
 
   # [REQUIRED] list of attributes which are extracted for each row
   fields:
-    # [OPTIONAL] tracker category id (id field from from caps/categorymappings)
+    # [OPTIONAL] tracker category id (id field from caps/categorymappings)
     # While not required, it is usual to return a category for Torznab apps to use,
-    # so if the site does not provide one in its results then use category Other.
+    # so if the site does not provide one in its results, then use category Other.
     category:
       selector: a[href^="browse.php?cat="]
       attribute: href
@@ -502,7 +502,7 @@ search:
     doubanid:
       selector: a[href*="movie.douban.com/subject/"]
       attribute: href
-    # [OPTIONAL] publish date (if the site does not provide a date for all results then "now" is preferred)
+    # [OPTIONAL] publish date (if the site does not provide a date for all results, then "now" is preferred)
     date:
       selector: td:nth-child(4) > span[title]
       attribute: title
@@ -513,7 +513,7 @@ search:
         - name: dateparse 
           args: "2006-01-02 15:04:05 -07:00"
     # [OPTIONAL] size of the torrent (units are handled automatically). if the site does not provide a size for all
-    # results then a default of "512 MB" is preferred. If the site occasionally has a missing size then "0 B" is usual.
+    # results, then a default of "512 MB" is preferred. If the site occasionally has a missing size then "0 B" is usual.
     # Side note: For Sites using European numbering schemes (1,024.4MB or 1.024,4MB etc.) there is no need to remove
     # commas or extra dots as these are automatically dealt with.
     size:
@@ -575,7 +575,7 @@ If the `text` keyword is specified the keys value is used. This can be used for 
 If a fixed text value is not specified then the presence of the selector keyword is checked. If it's found then it's applied to the row. This allows you to extract more specific details such as the title or download link using CSS selectors.
 After that the selector specified in the `remove` keyword is applied. With this, it's possible to remove unwanted elements (See the `description` example above). Any removed elements will be removed for good, they won't be available to following fields. Due to that you should put fields using the remove keyword at the end of the list.
 Now it's possible to set the value based on the existence of elements using the `case` keyword. If the corresponding selector matches the field value is set to the specified case value. Processing ends after the first case selector matches. This is commonly used for `downloadvolumefactor` and `uploadvolumefactor`.
-Finally the resulting value will be processed by the template engine and filter engine (see below).
+Finally, the resulting value will be processed by the template engine and filter engine (see below).
 
 #### Providing the category field with a default value
 
@@ -605,7 +605,7 @@ search:
     x-milkie-auth: ["{{ .Config.apikey }}"]
 
   paths:
-    # [REQUIRED] If the API has different paths for some queries you can use conditionals to define them
+    # [REQUIRED] If the API has different paths for some queries, you can use conditionals to define them
     - path: "{{ if .Keywords }}api/v2/torrent/search{{ else }}api/torrent/latest{{ end }}"
       # [OPTIONAL] The default is to send the query as a http get, the other choice is http post
       #            You can use conditionals to select the method for different path requirements 
@@ -659,9 +659,9 @@ search:
     # You give them a name and use them to extract additional data from the row sets, which you can use in
     # conditionals for setting strings for other fields, or as direct values for concatenating into strings. 
     #
-    # [OPTIONAL] tracker category id (id field from from caps/categorymappings)
+    # [OPTIONAL] tracker category id (id field from caps/categorymappings)
     # While not required, it is usual to return a category for Torznab apps to use,
-    # so if the site does not provide one in its results then use category Other.     
+    # so if the site does not provide one in its results, then use category Other.     
     category:
       selector: category
     # [ALTERNATIVE] if the site does not provide a category id for results,
@@ -735,11 +735,11 @@ search:
     # If the selector does not match it is ignored.
     rageid:
       selector: ..rage_id
-    # [OPTIONAL] publish date (if the site does not provide a date for all results then "now" is preferred)
+    # [OPTIONAL] publish date (if the site does not provide a date for all results, then "now" is preferred)
     date:
       selector: ..date_uploaded_unix
     # [OPTIONAL] size of the torrent (units are handled automatically). if the site does not provide a size for all
-    # results then a default of "512 MB" is preferred. If the site occasionally has a missing size then "0 B" is usual.
+    # results, then a default of "512 MB" is preferred. If the site occasionally has a missing size then "0 B" is usual.
     # Side note: For Sites using European numbering schemes (1,024.4MB or 1.024,4MB etc.) there is no need to remove
     # commas or extra dots as these are automatically dealt with.
     size:
@@ -780,7 +780,7 @@ search:
     # [OPTIONAL] minimum ratio the torrent client must seed to avoid Hit & Run penalties
     minimumratio:
       text: 0.4
-    # [OPTIONAL] minimum number of seconds the client must seed to release  the MR requirement
+    # [OPTIONAL] minimum number of seconds the client must seed to release the MR requirement
     minimumseedtime:
       # 7 day (as seconds = 7 x 24 x 60 x 60)
       text: 604800
@@ -823,7 +823,7 @@ The download block is needed in the following cases:
 - The download request must be done via HTTP POST instead of GET
 - You've to access another page first before downloading the file (e.g. you've to click on the "Thank you" button first).
 
-Note: Some trackers just omit the download link from the search results but it still can be easily generated from the available information (e.g. use the details link and replace "details.php" with "download.php"). In this case the download block isn't needed.
+Note: Some trackers just omit the download link from the search results, but it still can be easily generated from the available information (e.g. use the details link and replace "details.php" with "download.php"). In this case the download block isn't needed.
 
 Example of the download block explaining all options:
 
@@ -930,13 +930,13 @@ Syntax: `{{ re_replace .Variable "regex-term" "replace-term"}}`
 Example:
 
 ```none
-# Replace any non alphanumeric character in the keywords with the wildcard character
+# Replace any non-alphanumeric character in the keywords with the wildcard character
 "{{ re_replace .Keywords \"[^a-zA-Z0-9]+\" \"*\" }}"
 ```
 
 ## if ... else ... end
 
-A basic if/else condition. Only boolean true (non empty)/false (empty) operations on variables are supported.
+A basic if/else condition. Only boolean true (non-empty)/false (empty) operations on variables are supported.
 
 Syntax: `{{ if .Variable }}on true result{{ else }}on false result{{ end }}`
 
@@ -1269,7 +1269,7 @@ filters:
 
 Removes all leading and trailing occurrences of a set of specified *characters*.
 Used without an argument removes all leading and trailing *white-space characters*.
-If a set of *characters* are supplied in an argument then those will be removed from all leading and trailing occurrences.
+If a set of *characters* are supplied in an argument, then those will be removed from all leading and trailing occurrences.
 
 Example:
 
