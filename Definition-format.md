@@ -476,7 +476,7 @@ search:
         # replace dummy image with empty string
         - name: replace
           args: ["./pic/noposter.jpg", ""]
-    # [OPTIONAL] id for imdb.com if e.g. a link is returned then the number is extracted automatically
+    # [OPTIONAL] id for imdb.com if a link is returned then the number is extracted automatically
     # An alias named imdb is also valid here.
     # If the selector does not match it is ignored.
     imdbid:
