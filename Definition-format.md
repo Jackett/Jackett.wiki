@@ -1040,8 +1040,23 @@ Example:
 ```none
 # build a query string argument list for the selected categories
 # input: [101,201,301]
-"{{range .Categories}}&cat{{.}}=1{{end}}"
+"{{ range .Categories }}&cat{{.}}=1{{end}}"
 # output: "&cat101=1&cat201=1&cat301=1"
+```
+
+## range (with indexing)
+
+If a parameter required indexing then by coding an asterix between the brackets will generate an incremental index starting with zero.  
+
+Syntax: `{{ range .Variable }}<prefix>[*]{{.}}<suffix>{{end}}`
+
+Example:
+
+```none
+# build a query string argument list for the selected categories
+# input: [101,201,301]
+"{{ range .Categories }}&categories[*]={{.}}{{end}}"
+# output: "&categories[0]=101&categories[1]=201&categories[2]=301"
 ```
 
 ## Variable substitution
