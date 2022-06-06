@@ -1046,7 +1046,7 @@ Example:
 
 ## range (with indexing)
 
-If a parameter required indexing then by coding an asterix between the brackets will generate an incremental index starting with zero.  
+If a parameter requires indexing then by coding an Asterix between the brackets you can generate an incremental index starting with zero.  
 
 Syntax: `{{ range .Variable }}<prefix>[*]{{.}}<suffix>{{end}}`
 
