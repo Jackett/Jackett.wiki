@@ -615,10 +615,11 @@ search:
       response:
         # [REQUIRED] indicates that a JSON response is expected
         type: json
-        # [OPTIONAL] In the event that a server responds to a query-not-found with a message instead of
-        # the more common empty json object or a Count set to 0, you can code the message here and prevent
-        # the "Exception (indexer): Object reference not set to an instance of an object." error and have 
-        # the more traditional "Found 0 releases" state instead.
+        # [OPTIONAL] In the event that a server does not return an empty JSON object or a Count set to 0
+        # in response to a query-no-found state, you can code the exception here.
+        # If the string you provide is contained in the response, or the server returns an empty response
+        # and you coded an empty string here, then this will return the traditional "Found 0 releases" instead
+        # of the default "Exception (indexer): Object reference not set to an instance of an object." error.
         noResultsMessage: "nothing found message from server"
 
   inputs:
