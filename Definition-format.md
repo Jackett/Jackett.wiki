@@ -703,7 +703,7 @@ search:
     # [OPTIONAL] magnet link
     magnet:
       selector: magnet_uri
-    # [OPTIONAL] Loads the infohash, and for Public and Semi-Private Indexers auto-generated magnet URI
+    # [OPTIONAL] Loads the infohash, and for Public and Semi-Private Indexers auto-generates a magnet URI
     # When neither the .torrent link or a magnet URI is available, use the infohash statement to auto-generate a
     # magnet URI from an infohash. The magnet's &dn= will be loaded from the .Result.title, and a set of ten
     # currently most useful trackers will be added for the &tr= sequence.
