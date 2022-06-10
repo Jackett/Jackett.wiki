@@ -705,11 +705,11 @@ search:
     magnet:
       selector: magnet_uri
     # [OPTIONAL] auto-generated magnet URI using the infohash
-    # When neither the .torrent link or a magnet URI is available, use the infohash statement to auto-generate a
+    # For Private Indexers this loads the infohash to the torznab infohash output.
+    # For Public indexers, this loads the infohash to the torznab infohash output AND then when neither the
+    # .torrent link or a magnet URI is available, use the infohash statement to auto-generate a
     # magnet URI from an infohash. The magnet's &dn= will be loaded from the .Result.title, and a set of ten
     # currently most useful trackers will be added for the &tr= sequence.
-    # Note that this option is not suitable for Private sites which may require ONLY the use of their own tracker and 
-    # have DHT DISABLED and no other PUBLIC trackers on the magnet.
     infohash:
       selector: hash
     # [OPTIONAL] link to a poster image (cover, banner, etc.)
