@@ -1052,16 +1052,16 @@ Example:
 
 ## range (with indexing)
 
-If a parameter requires indexing then by coding an Asterix between the brackets you can generate an incremental index starting with zero.  
+If a parameter requires indexing then use the following to generate an incremental index starting with zero.  
 
-Syntax: `{{ range .Variable }}<prefix>[*]{{.}}<suffix>{{end}}`
+Syntax: `{{ range $i, $e := .Variable }}<prefix>[{{$i}}]{{.}}<suffix>{{end}}`
 
 Example:
 
 ```none
 # build a query string argument list for the selected categories
 # input: [101,201,301]
-"{{ range .Categories }}&categories[*]={{.}}{{end}}"
+"{{ range $i, $e := .Categories }}&categories[{{$i}}]={{.}}{{end}}"
 # output: "&categories[0]=101&categories[1]=201&categories[2]=301"
 ```
 
