@@ -8,7 +8,6 @@ Here is a list of common error messages that Jackett can generate when Indexers 
 [[An existing connection was forcibly closed by the remote host.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#an-existing-connection-was-forcibly-closed-by-the-remote-host]]    
 [[Authentication failed because the remote party has closed the transport stream.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#authentication-failed-because-the-remote-party-has-closed-the-transport-stream]]    
 [[Challenge detected but FlareSolverr is not configured.|https://github.com/Jackett/Jackett/wiki/Troubleshooting#challenge-detected-but-flaresolverr-is-not-configured]]    
-[[Clearance failed after 10 attempt(s).|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#clearance-failed-after-10-attempts]]    
 [[Connection reset by peer: The SSL connection could not be established.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#connection-reset-by-peer-the-ssl-connection-could-not-be-established]]  
 [[Error connecting to FlareSolverr server:|https://github.com/Jackett/Jackett/wiki/Troubleshooting#error-connecting-to-flaresolverr-server]]    
 [[Exception (indexer): Connection refused|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#exception-indexer-connection-refused]]    
@@ -24,7 +23,6 @@ Here is a list of common error messages that Jackett can generate when Indexers 
 [[Object reference not set to an instance of an object: Parse error.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#object-reference-not-set-to-an-instance-of-an-object-parse-error]]   
 [[Relogin failed: Parse error.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#relogin-failed-parse-error]]   
 [[Request to url failed (Error 522) - The tracker seems to be down.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#request-to-url-failed-error-522---the-tracker-seems-to-be-down]]   
-[[Request to url failed (Error Forbidden) - The page is protected by an Cloudflare reCaptcha.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#request-to-url-failed-error-forbidden---the-page-is-protected-by-an-cloudflare-recaptcha]]    
 [[Resource temporarily unavailable.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#resource-temporarily-unavailable]]   
 [[The cookies provided by FlareSolverr are not valid.|https://github.com/Jackett/Jackett/wiki/Troubleshooting#the-cookies-provided-by-flaresolverr-are-not-valid]]    
 [[The operation was cancelled.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#the-operation-was-cancelled]]    
@@ -90,35 +88,6 @@ Usually caused by one of the following:
 
 In the rare event none of the above applies, then the next thing to do is to provide an **enhanced** log so that the Jackett team can investigate.    
 See [[How to provide a Jackett Enhanced log for a ticket|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#how-to-provide-a-jackett-enhanced-log-for-a-ticket]]
-
-[[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
-***
-## Clearance failed after 30 attempt(s).
-[[Click here|https://github.com/Jackett/Jackett/wiki/Troubleshooting#request-to-url-failed-error-forbidden---the-page-is-protected-by-an-cloudflare-recaptcha]]
-## Clearance failed after 10 attempt(s).
-[[Click here|https://github.com/Jackett/Jackett/wiki/Troubleshooting#request-to-url-failed-error-forbidden---the-page-is-protected-by-an-cloudflare-recaptcha]]
-## Request to url failed (Error Forbidden) - The page is protected by an Cloudflare reCaptcha.
-
-The Web site that the Indexer is trying to access is using Cloudflare as its server provider.     
-Cloudflare for that Web site is currently filtering out DDoS robots and has determined that your IP address falls within a block of IP addresses that have been blacklisted for having recently generated an attack on this site.    
-Hence Cloudflare issues the ReCaptcha challenge to prove you are human.     
-Jackett cannot currently solve that particular version of the ReCaptcha challenge.     
-
-Until Cloudflare lift the blacklist, you could try one or more of the following: 
-1. Assuming you are on the latest version of Jackett (access your Jackett Dashboard, scroll to the bottom for the version and compare it to the version [here](https://github.com/Jackett/Jackett/releases/latest) ), then
-- If your indexer config uses the cookie method for access to the Web site, then refresh your cookie (edit the config from your dashboard, and if it requires a cookie then follow the instructions in the config to fetch your new cookie)
-- Use one of the alternate domains (edit the config from your dashboard, any alternate domain links are listed there, click one to load it into the sitelink box)
-- Find a mirror site or proxy site (note this only works for true mirrors or faithful proxies, so do not be surprised if the indexer cannot use them as the HTML that these sites may be using may not be identical to the original)
-- Use a proxy/VPN to get a different IP address that is not blacklisted (if you cannot find any servers on your current proxy/VPN that work then consider trying a different proxy/VPN, but note that some Web site have this protection enabled for all IP addresses, MejorTorrent is one such site) 
-- Wait for the blacklist to be revoked (blacklists do not normally last for ever, usually they are lifted within a fortnight or a month at most, however some site do have this protection enabled permanently for all IP addresses)
-- Use your browser to access the site instead of Jackett
-2. If you are **not** on the latest version of Jackett then **upgrade** to see if additional alternate domains are available.
-      
-If none of the above helps you bypass the issue, then we are sorry, but there is nothing more the Jackett team can do for you.     
-
-It is currently not possible to solve the new Cloudflare challenge with the existing automation library in Jackett.
-An experimental solution is being trailed with [#9029](https://github.com/Jackett/Jackett/issues/9029) (involving a headless browser proxy server) for users with the knowledge and skills to implement it, and not available for all platforms and unlikely to be published in its current form.
-For the rest of us, you will just have to do without the Jackett indexer for this web site until they drop that DDoS protection. 
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
