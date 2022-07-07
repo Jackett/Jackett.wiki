@@ -121,7 +121,8 @@ Also, FlareSolverr is not a cure-all for all of Cloudflare's challenges. There i
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
 ## Exception (indexer): No such host is known.
-If it is only this Indexer that is returning this error then the most likely reason is that the domain that this indexer is using for its **SiteLink** has been dropped by your DNS provider.
+If only this Indexer is returning this error then the most likely reason is that the domain that this indexer is using for its **SiteLink** has been dropped by your DNS provider.
+Check this by using the [Uptime](https://www.uptrends.com/tools/uptime) web site to see if the sitelink address is returning **DNS Lookup Error** on all the checkpoints around the world.
 - In which case:
   - edit the Jackett Indexer Config from your Dashboard using the **wrench** icon
   - change the **SiteLink** to any of the alternate domains available
