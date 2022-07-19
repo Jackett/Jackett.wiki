@@ -27,7 +27,7 @@ The Prowlarr team
 
 # Format
 
-Cardigann is quite fussy about indentation. Ensure you maintain the 2 space indentation per level as shown in the examples here. Getting it wrong could lead to errors during a run, or perhaps worse, a silent ignore of the clause altogether!
+Jackett's Cardigann is quite fussy about indentation. Ensure you maintain the 2 space indentation per level as shown in the examples here. Getting it wrong could lead to errors during a run, or perhaps worse, a silent ignore of the clause altogether!
 Text following a `#` (Hash) is a comment, and the ones in the examples below do not have to be included in your code.
 
 ## Header
