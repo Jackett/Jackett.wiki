@@ -23,7 +23,7 @@ These can be installed globally on your system with `npm install -g ajv-cli-serv
 `ajv test -d "src\Jackett.Common\Definitions\<indexer>.yml" -s "src\Jackett.Common\Definitions/schema.json" --valid -c ajv-formats`
 
 ## Credit
-The Prowlerr team
+The Prowlarr team
 
 # Format
 
