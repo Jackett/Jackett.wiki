@@ -11,6 +11,20 @@ Many sites often have a `Powered by` logo at a footer on their pages, and we try
 
 In general, using cardigann definitions is the preferred way of adding new indexers. there's just one exception: Gazelle based trackers can be easily added by inheriting the GazelleTracker C# class.
 
+# Schema
+
+To help you conform to YML coding standards, (and maintain compatibility parity with the v6 Prowlerr yml indexers), you can validate your Jackett yml Indexer by using the npm ajv tool.
+
+## Installation
+The following npm packages are required `ajv-cli-servarr ajv-formats`.
+These can be installed globally on your system with `npm install -g ajv-cli-servarr ajv-formats`.
+
+## Usage
+`ajv test -d "src\Jackett.Common\Definitions\<indexer>.yml" -s "src\Jackett.Common\Definitions/schema.json" --valid -c ajv-formats`
+
+## Credit
+The Prowlerr team
+
 # Format
 
 Cardigann is quite fussy about indentation. Ensure you maintain the 2 space indentation per level as shown in the examples here. Getting it wrong could lead to errors during a run, or perhaps worse, a silent ignore of the clause altogether!
