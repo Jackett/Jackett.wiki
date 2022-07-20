@@ -684,9 +684,9 @@ search:
     # but it does provide the category name we use for descriptions, use categorydesc instead of category
     categorydesc:
       selector: category
-    year:
+    _year:
       selector: ..year
-    quality:
+    _quality:
       selector: quality
     type:
       selector: type
@@ -700,13 +700,13 @@ search:
         - name: replace
           args: [" ", "."]
         - name: append
-          args: ".{{ .Result.year }}.{{ .Result.quality }}.{{ if eq .Result.type \"web\" }}WEBRip{{ else }}BRRip{{ end }}-YTS"
-    id:
+          args: ".{{ .Result._year }}.{{ .Result._quality }}.{{ if eq .Result._type \"web\" }}WEBRip{{ else }}BRRip{{ end }}-YTS"
+    _id:
       selector: id
     # [REQUIRED] link to the site's details page for the torrent
     # If not available from the response then its usual to use the .Config.sitelink as a default.
     details:
-      text: "{{ .Config.sitelink }}browse/{{ .Result.id }}"
+      text: "{{ .Config.sitelink }}browse/{{ .Result._id }}"
     apikey:
       text: "{{ .Config.apikey }}"
       filters:
@@ -714,7 +714,7 @@ search:
     # [OPTIONAL] download link for the torrent file.
     # if a download link is not available you should provide a magnet URI, or if neither is available an infohash.
     download:
-      text: "{{ .Config.sitelink }}api/v1/torrents/{{ .Result.id }}/torrent?key={{ .Result.apikey }}"
+      text: "{{ .Config.sitelink }}api/v1/torrents/{{ .Result._id }}/torrent?key={{ .Result.apikey }}"
     # [OPTIONAL] magnet link
     magnet:
       selector: magnet_uri
@@ -734,7 +734,7 @@ search:
     # This will show up (on the Jackett dashboard search page) as info on a tooltip when you hover over the title
     # If the selector does not match it is ignored.
     description:
-      text: "{{ .Result.year }} - {{ .Result.quality }} - {{ .Result.type }}"
+      text: "{{ .Result._year }} - {{ .Result._quality }} - {{ .Result._type }}"
     # [OPTIONAL] id for imdb.com if e.g. a link is returned then the number is extracted automatically
     # An alias named imdb is also valid here.
     # If the selector does not match it is ignored.
@@ -1014,20 +1014,20 @@ Example of: if eq ... else ... end
 
 ```yaml
     size:
-      # when the variable .Result.cat contains the string "series"
+      # when the variable .Result._cat contains the string "series"
       # then the text string will be set to "512 MB"
       # otherwise it will be set to "2 GB"
-      text: "{{ if eq .Result.cat \"series\" }}512 MB{{ else }}2 GB{{ end }}"
+      text: "{{ if eq .Result._cat \"series\" }}512 MB{{ else }}2 GB{{ end }}"
 ```
 
 Nesting is supported.
 
 ```yaml
     size:
-      # when the variable .Result.cat contains any of the strings "movie", "movie_etc", "movie_eng"
+      # when the variable .Result._cat contains any of the strings "movie", "movie_etc", "movie_eng"
       # then the text string will be set to "2 GB"
       # otherwise it will be set to "512 MB"
-      text: "{{ if or (eq .Result.cat \"movie\") (or (eq .Result.cat \"movie_etc\") (eq .Result.cat \"movie_eng\")) }}2 GB{{ else }}512 MB{{ end }}"
+      text: "{{ if or (eq .Result._cat \"movie\") (or (eq .Result._cat \"movie_etc\") (eq .Result._cat \"movie_eng\")) }}2 GB{{ else }}512 MB{{ end }}"
 ```
 
 Special variables .True and .False are available
@@ -1148,14 +1148,14 @@ For example:
   fields:
     title:
       selector: h3 a
-    subcat:
+    _subcat:
       selector: div.box ul li:first-child
-    year:
+    _year:
       selector: div.box ul li:contains("Year:")
-    quality:
+    _quality:
       selector: div.box ul li:contains("Quality:")
     description:
-      text: "{{ .Result.subcat }} {{ .Result.year }} {{ .Result.quality }}"
+      text: "{{ .Result._subcat }} {{ .Result._year }} {{ .Result._quality }}"
 ```
 
 ## Variables available in the download block
