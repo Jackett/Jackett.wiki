@@ -1157,7 +1157,7 @@ For example:
     description:
       text: "{{ .Result._subcat }} {{ .Result._year }} {{ .Result._quality }}"
 ```
-
+Temporary variables used to help build release results should contain an underscore in their variable names, such as `title_phase1` or `_quality`.
 ## Variables available in the download block
 
 Based on the download search field result the following variables are available:
