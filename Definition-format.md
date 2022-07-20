@@ -688,7 +688,7 @@ search:
       selector: ..year
     _quality:
       selector: quality
-    type:
+    _type:
       selector: type
     # [REQUIRED] the title of the torrent
     title:
