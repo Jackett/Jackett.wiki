@@ -684,7 +684,7 @@ search:
     # but it does provide the category name we use for descriptions, use categorydesc instead of category
     categorydesc:
       selector: category
-    _year:
+    year:
       selector: ..year
     _quality:
       selector: quality
@@ -700,7 +700,7 @@ search:
         - name: replace
           args: [" ", "."]
         - name: append
-          args: ".{{ .Result._year }}.{{ .Result._quality }}.{{ if eq .Result._type \"web\" }}WEBRip{{ else }}BRRip{{ end }}-YTS"
+          args: ".{{ .Result.year }}.{{ .Result._quality }}.{{ if eq .Result._type \"web\" }}WEBRip{{ else }}BRRip{{ end }}-YTS"
     _id:
       selector: id
     # [REQUIRED] link to the site's details page for the torrent
@@ -734,7 +734,7 @@ search:
     # This will show up (on the Jackett dashboard search page) as info on a tooltip when you hover over the title
     # If the selector does not match it is ignored.
     description:
-      text: "{{ .Result._year }} - {{ .Result._quality }} - {{ .Result._type }}"
+      text: "{{ .Result.year }} - {{ .Result._quality }} - {{ .Result._type }}"
     # [OPTIONAL] id for imdb.com if e.g. a link is returned then the number is extracted automatically
     # An alias named imdb is also valid here.
     # If the selector does not match it is ignored.
@@ -1150,12 +1150,12 @@ For example:
       selector: h3 a
     _subcat:
       selector: div.box ul li:first-child
-    _year:
+    year:
       selector: div.box ul li:contains("Year:")
     _quality:
       selector: div.box ul li:contains("Quality:")
     description:
-      text: "{{ .Result._subcat }} {{ .Result._year }} {{ .Result._quality }}"
+      text: "{{ .Result._subcat }} {{ .Result.year }} {{ .Result._quality }}"
 ```
 Temporary variables used to help build release results should contain an underscore in their variable names, such as `title_phase1` or `_quality`.
 ## Variables available in the download block
