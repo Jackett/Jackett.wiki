@@ -125,11 +125,11 @@ caps:
   # Implementation note: Jackett doesn't care very much about this, but you should still
   # specify the correct modes, as most apps calling Jackett via the Torznab API depend on them.
   # The q attribute is the absolute minimum default, and you should only add the others if
-  # the tracker supports searching with them, especially imdbid, tvdbid, tmdbid and rid (TVRage).
+  # the tracker supports searching with them, especially imdbid, tvdbid, tmdbid, rid (TVRage), traktid, and doubanid.
   modes:
     search: [q]
-    tv-search: [q, season, ep, imdbid, tvdbid, rid]
-    movie-search: [q, imdbid, tmdbid]
+    tv-search: [q, season, ep, imdbid, tvdbid, rid, traktid]
+    movie-search: [q, imdbid, tmdbid, traktid, doubanid]
     music-search: [q, album, artist, label, year]
     book-search: [q, author, title]
 ```
@@ -511,6 +511,11 @@ search:
     # If the selector does not match it is ignored.
     tvdbid:
       selector: a[href*="thetvdb.com/"]
+      attribute: href
+    # [OPTIONAL] id for trakt.tv if a link is returned then the number is extracted automatically
+    # If the selector does not match it is ignored.
+    traktid:
+      selector: a[href*="trakt.tv/"]
       attribute: href
     # [OPTIONAL] id for movie.douban.com if a link is returned then the number is extracted automatically
     # If the selector does not match it is ignored.
@@ -1126,7 +1131,8 @@ Generated based on the settings section
 .Query.IMDBIDShort # e.g. 12345678
 .Query.TMDBID
 .Query.TVMazeID    # not supported (Cardigann compatibility)
-.Query.TraktID     # not supported (Cardigann compatibility)
+.Query.TraktID
+.Query.DoubanID
 .Query.Album 
 .Query.Artist
 .Query.Label
