@@ -1133,7 +1133,7 @@ Generated based on the settings section
 .Query.Track
 .Query.Episode     # EpisodeSearchString, such as S00E00 or S00 or yyyy.MM.dd
 .Query.Author
-.Query.BookTitle
+.Query.Title
 .Categories        # MappedCategories
 .Query.Keywords    # original keywords
 .Keywords          # keywords after applying the keywordsfilters
