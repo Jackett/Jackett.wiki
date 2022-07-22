@@ -128,7 +128,7 @@ caps:
   # the tracker supports searching with them, especially imdbid, tvdbid, tmdbid, rid (TVRage), tvmaze, traktid, and doubanid.
   modes:
     search: [q]
-    tv-search: [q, season, ep, imdbid, tvdbid, rid, tvmaze, traktid]
+    tv-search: [q, season, ep, imdbid, tvdbid, rid, tvmaze, traktid, doubanid]
     movie-search: [q, imdbid, tmdbid, traktid, doubanid]
     music-search: [q, album, artist, label, year]
     book-search: [q, author, title]
