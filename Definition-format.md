@@ -130,7 +130,7 @@ caps:
     search: [q]
     tv-search: [q, season, ep, imdbid, tvdbid, rid, tvmaze, traktid, doubanid]
     movie-search: [q, imdbid, tmdbid, traktid, doubanid]
-    music-search: [q, album, artist, label, year]
+    music-search: [q, album, artist, label, track, year]
     book-search: [q, author, title]
 ```
 
