@@ -1402,7 +1402,7 @@ filters:
 ## validate
 
 Given a list of words, delimited by any one of `,()/ .` this filter will return a comma delimited list of only the words that 
-are in the args. Useful for removing non-genre types from a open tag list.
+are in the args. Useful for removing non-genre types from an open tag list.
 
 Example:
 
