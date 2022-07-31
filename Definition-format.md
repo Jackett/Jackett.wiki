@@ -1399,6 +1399,23 @@ filters:
   # result: S12E45
 ```
 
+## validate
+
+Given a list of words, delimited by any one of `,()/ .` this filter will return a comma delimited list of only the words that 
+are in the args. Useful for removing non-genre types from a open tag list.
+
+Example:
+
+```yaml
+# remove any tags that are not standard genre types
+selector: div.tags
+filters:
+  # input: crime, x264, 1080p, (music), pack, comedy, dd5.1, Hip/Hop
+  - name: validate
+    args: "Action, Adventure, Crime, Comedy, War"
+  # result: crime, comedy
+```
+
 ## dateparse
 
 Converts a date/time *string* into a DateTime object ("ddd, dd MMM yyyy HH:mm:ss z") using a GoLang layout.
