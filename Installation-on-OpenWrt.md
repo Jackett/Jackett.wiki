@@ -1,5 +1,7 @@
 ## Installation on OpenWrt
-### Install required dependencies: icu, libstdcpp6, libintl, whoami, pgrep:
+### Install required dependencies:
+You need to install the following dependencies: icu, libstdcpp6, libintl, whoami, pgrep
+
 `opkg update && opkg install icu70 icu-full-data70 libstdcpp6 libintl-full8 procps-ng procps-ng-pgrep coreutils-whoami`
 
 ### Install as service
