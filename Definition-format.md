@@ -565,6 +565,7 @@ search:
     # [OPTIONAL] genre. A list of one or more genre categories.
     # You should aim to load genre with a comma delimited list, for example: "Action, Drama, Thriller"
     # and use filters to massage the list into the requisite layout if required.
+    # If the selector does not match it is ignored.
     genre:
       selector: div i
       filters:
@@ -809,6 +810,7 @@ search:
     # [OPTIONAL] genre. A list of one or more genre categories.
     # You should aim to load genre with a comma delimited list, for example: "Action, Drama, Thriller"
     # and use filters to massage the list into the requisite layout if required.
+    # If the selector does not match it is ignored.
     genre:
       selector: genres
     # [OPTIONAL] Factor for the download volume. In most cases it should be set to "1"
