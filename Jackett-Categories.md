@@ -4,8 +4,12 @@ The Categories that Jackett provides are made up as follows:
 - Then the categories from [Newznab](https://newznab.readthedocs.io/en/latest/misc/api/#predefined-categories) override the list
 - And finally we add our own _Other_ subcategories in the gaps left from both lists.
 ***
-The current list for yml is as follows (see [[Notes|https://github.com/Jackett/Jackett/wiki/Jackett-Categories#notes]] for C#)     
-```
+The current YAML Category Name List can be found in the `IndexerCategories` section of the [YAML schema](https://github.com/Jackett/Jackett/blob/master/src/Jackett.Common/Definitions/schema.json)
+  - See [Notes](#notes) for C#     
+
+- The standard Category ID and Names are noted below
+
+```none
 ---- --------------------
 id   title  
 ---- --------------------
@@ -90,19 +94,25 @@ id   title
  
 100000- Custom   
 ```
+
 ***
-#### Notes:     
+
+#### Notes 
 When adding cats to yml or C# remember that the classes are **case sensitive**    
 YML example:     
+
 ```yml
 caps:
   categorymappings:
     - {id: 8, cat: Books/EBook, desc: "Books (Epub, PDF, CBR)"}
 ```
+
 C# example:     
+
 ```C#
            AddCategoryMapping(8, TorznabCatType.BooksEBook, "Books (Epub, PDF, CBR)");
 ```
+
 For example, `Books/Ebook` or `TorznabCatType.booksEbook` are not valid. (_Can you spot why? Take a closer look at the examples above._)      
  
 Also for C# the CatType do not have spaces, slashes  or dashes, eg `ConsoleXBox360DLC` or `MoviesWEBDL`
