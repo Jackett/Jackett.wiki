@@ -1403,8 +1403,10 @@ filters:
 
 ## validate
 
-Given a list of words, delimited by any one of `,()/ .` this filter will return a comma delimited list of only the words that 
+Given a list of words, delimited by any one of `, /.)(;[]"|:` this filter will return a comma delimited list of only the words that 
 are in the args. Useful for removing non-genre types from an open tag list.
+
+Note: to preserve a double word (for example `Science Fiction` or `Sci-Fi & Fantasy`) replace the spaces with underscores. These will be auto-restored in results.
 
 Example:
 
@@ -1412,10 +1414,12 @@ Example:
 # remove any tags that are not standard genre types
 selector: div.tags
 filters:
-  # input: crime, x264, 1080p, (music), pack, comedy, dd5.1, Hip/Hop
+  - name: re_replace
+    args: ["(?i)(Science Fiction)", "Science_Fiction"]
+  # input: crime, x264, 1080p, (music), pack, comedy, Science_Fiction, dd5.1, Hip/Hop
   - name: validate
-    args: "Action, Adventure, Crime, Comedy, War"
-  # result: crime, comedy
+    args: "Action, Adventure, Crime, Comedy, Science_Fiction, War"
+  # result: crime, comedy, scence fiction
 ```
 
 ## dateparse
