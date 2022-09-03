@@ -4,6 +4,15 @@
 
 ***
 
+**Caddy:**
+Edit your Caddyfile. sub.domain.tld is your site.
+
+    sub.domain.tld {
+        reverse_proxy 127.0.0.1:9117
+    }
+
+***
+
 **Nginx:**
 To configure Nginx as a reverse proxy to forward requests to your Jackett app, modify `/etc/nginx/sites-available/default`
 
