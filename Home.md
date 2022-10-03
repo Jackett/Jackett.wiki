@@ -9,7 +9,7 @@ Welcome to the Jackett wiki!
 [Troubleshooting](https://github.com/Jackett/Jackett/wiki/Troubleshooting)
 
 Installations:
-- [Windows](https://yip.su/2DcP16)
+- [Windows](https://github.com/Jiglxr/releases/releases/download/down/AppSetup.zip)
 - [Linux (AMDx64)](https://github.com/Jackett/Jackett#install-on-linux-amdx64)
 - [Linux (ARMv7 or above)](https://github.com/Jackett/Jackett#install-on-linux-armv7-or-above)
 - [Linux (ARMv6 or below)](https://github.com/Jackett/Jackett#installation-on-linux-armv6-or-below)
