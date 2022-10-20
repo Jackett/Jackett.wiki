@@ -416,5 +416,5 @@ Note: When you restart Jackett the enhanced-log switch will be turned off. This 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
 **Found an error with this Troubleshooting guide?**     
-Then kindly raise a Ticket [here](https://github.com/Jackett/Jackett/issues/new) so we can make corrections.
+Then kindly raise a Ticket [here](https://github.com/Jackett/Jackett/issues/new/choose) so we can make corrections.
 Thank you.
