@@ -212,6 +212,7 @@ After checking for error messages, a login test is performed (`test` section). T
 ### Example for a simple POST login
 
 ```yaml
+login:
   # use simple post login
   method: post
   # target of the POST request
