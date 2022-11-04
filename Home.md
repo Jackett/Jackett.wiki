@@ -6,9 +6,9 @@ Note: Wiki is closed to public edit due to bad actors. If you want to contribute
 
 [Details on the yaml indexer definition format](https://github.com/Jackett/Jackett/wiki/Definition-format)
 
-[Jackett Categories](https://github.com/Jackett/Jackett/wiki/Jackett-Categories)
+[Details on the Jackett Categories (for yaml and C# indexers)](https://github.com/Jackett/Jackett/wiki/Jackett-Categories)
 
-[Troubleshooting](https://github.com/Jackett/Jackett/wiki/Troubleshooting)
+[Troubleshooting help based on common error messages](https://github.com/Jackett/Jackett/wiki/Troubleshooting)
 
 Installations:
 - [Windows](https://github.com/Jackett/Jackett#installation-on-windows)
