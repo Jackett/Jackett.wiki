@@ -8,6 +8,8 @@ Note: Wiki is closed to public edit due to bad actors. If you want to contribute
 
 [Details on the Jackett Categories (for yaml and C# indexers)](https://github.com/Jackett/Jackett/wiki/Jackett-Categories)
 
+[Notes on what makes a site suitable (or not suitable) for indexing](https://github.com/Jackett/Jackett/wiki/How-to-request-a-new-tracker#what-makes-a-site-suitable-or-not-suitable-for-indexing)
+
 [Troubleshooting help based on common error messages](https://github.com/Jackett/Jackett/wiki/Troubleshooting)
 
 Installations:
