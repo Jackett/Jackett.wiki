@@ -5,7 +5,7 @@ Notes:
 So please, get an invite and be ready to invite the staff member who will implement it.
 - If the Private site has open registration, then include this info in the ticket.
 - The site must have a search page.
-- The site must provide .torrent and/or magnet URI.
+- The site must provide a .torrent URL and/or a magnet URI.
 
 #### What makes a Site suitable (or not suitable) for Indexing:
 - Sites that only provide direct downloads to browser, or direct play/view, or redirection links to file storage sites or paywall services, are not suitable for use with a Jackett indexer.
