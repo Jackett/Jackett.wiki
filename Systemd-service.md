@@ -87,7 +87,7 @@ After=network.target
 
 [Service]
 SyslogIdentifier=jackett
-Restart=on-failure
+Restart=always
 Type=simple
 User=jackett
 Group=jackett
