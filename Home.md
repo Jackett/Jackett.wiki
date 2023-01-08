@@ -1,7 +1,5 @@
 Welcome to the Jackett wiki!
 
-Note: Wiki is closed to public edit due to bad actors. If you want to contribute please raise an [enhancement ticket here](https://github.com/Jackett/Jackett/issues/new?assignees=&labels=&template=feature_request.yml&title=%5Breq%5D%3A+), sorry for the inconvenience.
-
 [How to request a new tracker](https://github.com/Jackett/Jackett/wiki/How-to-request-a-new-tracker)
 
 [Details on the yaml indexer definition format](https://github.com/Jackett/Jackett/wiki/Definition-format)
