@@ -1554,7 +1554,7 @@ filters:
 
 ## htmldecode
 
-Converts a *string* that has been HTML-encoded for HTTP transmission in a decoded *string*.
+Converts a *string* that has been HTML-encoded for HTTP transmission into a decoded *string*.
 
 Example:
 
@@ -1563,6 +1563,8 @@ Example:
 selector: td:nth-child(2) a
 attribute: href
 filters:
+  - name: querystring
+    args: f
   # input: Anne+Rice%26%23039%3Bs+Mayfair+Witches+S01E01+1080p+WEB-DL+DD%2B+5.1+H.264-GGEZ
   - name: htmldecode
   # result: Anne Rice's Mayfair Witches S01E01 1080p WEB-DL DD+ 5.1 H.264-GGEZ
