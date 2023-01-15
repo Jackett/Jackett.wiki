@@ -1552,6 +1552,22 @@ filters:
   # result: Sun, 17 Sep 2017 19:17:24 GMT
 ```
 
+## htmldecode
+
+Converts a *string* that has been HTML-encoded for HTTP transmission in a decoded *string*.
+
+Example:
+
+```yaml
+# decode the HTML
+selector: td:nth-child(2) a
+attribute: href
+filters:
+  # input: Anne+Rice%26%23039%3Bs+Mayfair+Witches+S01E01+1080p+WEB-DL+DD%2B+5.1+H.264-GGEZ
+  - name: htmldecode
+  # result: Anne Rice's Mayfair Witches S01E01 1080p WEB-DL DD+ 5.1 H.264-GGEZ
+```
+
 ## urldecode
 
 Converts a *string* that has been encoded for transmission in a URL into a decoded *string*.
