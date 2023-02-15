@@ -9,7 +9,7 @@ So please, get an invite and be ready to invite the staff member who will implem
 
 #### What makes a Site suitable (or not suitable) for Indexing:
 - At the very minimum, a site should be able to search for a movie name, or a tv series, and for the latest releases.
-- Sites that only provide direct downloads to browser, or direct play/view, or redirection links to file storage sites or paywall services, are not suitable for use with a Jackett indexer.
+- Sites that only provide direct downloads (DDL) to browser, or direct play/view, or redirection links to file storage sites or paywall services, are not suitable for use with a Jackett indexer.
 - On the site's search results page:
   - If there are titles (or posters) for each torrent/magnet, then we can usually code an indexer in yaml using the Cardigann processor.
   - If there are titles (or posters) with groups of related torrents/magnets, then the indexer can usually be coded in C#.
