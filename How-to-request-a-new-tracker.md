@@ -1,6 +1,11 @@
 If you want to request a new Indexer for a web site just use the indexer-request issue template [here](https://github.com/Jackett/Jackett/issues/new?template=indexer-request.yml) and fill in the requested details on the form.
 
-Notes:      
+#### Definitions:
+- a web site where you can download torrents without registering (signup) an account is **Public**
+- a web site where you must have an account to download torrents, and has an open registration (signup) is **Semi-Private**
+- a website which does not allow access without an account and the registration (signup) is closed (registration is by invitation only) is **Private**.
+
+#### Notes:      
 - If the site is private and subscriptions are closed, we will need an invite to be able to work.
 So please, get an invite and be ready to invite the staff member who will implement it.
 - If the Private site has open registration, then include this info in the ticket.
