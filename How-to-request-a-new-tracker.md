@@ -8,7 +8,7 @@ If you want to request a new Indexer for a web site just use the indexer-request
 #### Notes:      
 - If the site is private and subscriptions are closed, we will need an invite to be able to work.
 So please, get an invite and be ready to invite the staff member who will implement it.
-- If the Private site has open registration, then include this info in the ticket.
+- If the Private site is currently open for registration, then include this info in the ticket.
 - The site must have a search page.
 - The site must provide a .torrent URL and/or a magnet URI.
 
