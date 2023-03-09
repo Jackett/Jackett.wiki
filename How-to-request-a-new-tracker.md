@@ -2,8 +2,8 @@ If you want to request a new Indexer for a web site just use the indexer-request
 
 #### Definitions:
 - a web site where you can download torrents without registering (signup) an account is **Public**
-- a web site where you must have an account to download torrents, and has an open registration (signup) is **Semi-Private**
-- a website which does not allow access without an account and the registration (signup) is closed (registration is by invitation only) is **Private**.
+- a web site where you must have an account to download torrents, and always has an open registration (signup) is **Semi-Private**
+- a website which does not allow access without an account and the registration (signup) is currently closed (registration is by invitation only) or is open for short intervals (for example one week a year) is **Private**. 
 
 #### Notes:      
 - If the site is private and subscriptions are closed, we will need an invite to be able to work.
