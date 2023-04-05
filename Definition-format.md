@@ -621,11 +621,21 @@ Finally, the resulting value will be processed by the template engine and filter
 
 #### Providing the category field with a default value
 
-In the event that you need to provide a default category due to the possibility that a site may not provide one consistently, you can use the `noappend` modifier, as shown in this example:
+In the event that you need to provide a default category due to the possibility that a site may not provide one consistently, you have several options you can use, either the `default` statement or the `noappend` modifier, as shown in these examples:
 
 ```yaml
     category:
-      text: "Other"
+      selector: a[href^="browse.php?cat="]
+      attribute: href
+      optional: true
+      default: 38
+      filters:
+        - name: querystring
+          args: cat
+```
+```yaml
+    category:
+      text: Other
     category|noappend:
       # try category=
       optional: true
