@@ -1256,13 +1256,13 @@ Temporary variables used to help build release results should contain an undersc
 Based on the download search field result the following variables are available:
 
 ```none
-.DownloadUri.AbsoluteUri
-.DownloadUri.AbsolutePath
-.DownloadUri.Scheme
-.DownloadUri.Host
-.DownloadUri.Port
-.DownloadUri.PathAndQuery
-.DownloadUri.Query
+.DownloadUri.AbsoluteUri        example: https://domain.to/torrent/1234567/A-Torrent-Name-1080p/
+.DownloadUri.AbsolutePath       example: /torrent/1234567/A-Torrent-Name-1080p/
+.DownloadUri.Scheme             example: https
+.DownloadUri.Host               example: domain.to
+.DownloadUri.Port               example: 443
+.DownloadUri.PathAndQuery       example: /torrent/1234567/A-Torrent-Name-1080p/
+.DownloadUri.Query              example: 
 ```
 
 For each query string argument of the URI a corresponding `.DownloadUri.Query.$Key` variable is generated.
