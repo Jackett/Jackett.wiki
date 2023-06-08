@@ -423,7 +423,6 @@ Since this filtering occurs after results are fetched, it is always possible tha
 7. When finished, *untick* the *Enhanced logging* checkbox, *tick* the *Cache enabled* checkbox, and *click* on the *Apply server settings* button
 
 Note: When you restart Jackett the enhanced-log switch will be turned off. This prevents performance hits during normal operations.     
-      Also, do not copy/paste the log from the Jackett dashboard log viewer, as this has not been redacted by Jackett for your security.
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
