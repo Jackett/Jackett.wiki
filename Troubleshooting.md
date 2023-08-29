@@ -297,7 +297,7 @@ Usually adding a Secondary DNS helps.
 
 In most cases this error is caused when Jackett and FlareSolverr are on different networks, or because you are using a Proxy server or a VPN service.     
 Make sure both services are on the same network, this includes both being on the `host` network if using Docker.     
-FlareSolverr does not currently support Proxy use, see issue [#26](https://github.com/FlareSolverr/FlareSolverr/issues/26) for updates.      
+FlareSolverr does support Proxy use, but there needs to be further work for this to automatically work with Jackett, see issue [#23](https://github.com/FlareSolverr/FlareSolverrSharp/issues/23) for updates.      
 
 Ensure FlareSolverr and Jackett are on the same device, as the cookies may rely on the IP address, screen resolution, and other identifiers.     
 
