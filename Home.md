@@ -16,6 +16,7 @@ Installations:
 - [Linux (ARMv7 or above)](https://github.com/Jackett/Jackett#install-on-linux-armv7-or-above)
 - [Linux (ARMv6 or below)](https://github.com/Jackett/Jackett#installation-on-linux-armv6-or-below)
 - [macOS](https://github.com/Jackett/Jackett#installation-on-macos)
+
 3rd Party Installations:
 - [Docker](https://github.com/Jackett/Jackett#installation-using-docker)
 - [Alpine Linux](https://github.com/Jackett/Jackett/wiki/Installation-on-Alpine-Linux)
