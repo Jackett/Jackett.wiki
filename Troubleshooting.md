@@ -26,6 +26,7 @@ Here is a list of common error messages that Jackett can generate when Indexers 
 [[Resource temporarily unavailable.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#resource-temporarily-unavailable]]   
 [[The cookies provided by FlareSolverr are not valid.|https://github.com/Jackett/Jackett/wiki/Troubleshooting#the-cookies-provided-by-flaresolverr-are-not-valid]]    
 [[The operation was cancelled.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#the-operation-was-cancelled]]    
+[[The requested address is not valid in its context|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#the-requested-address-is-not-valid-in-its-context]]    
 [[What is the difference between the config's Search for Freeleech and Filter for Freeleech?|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#what-is-the-difference-between-the-configs-search-for-freeleech-and-filter-for-freeleech]]    
 [[Your cookie did not work.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#your-cookie-did-not-work]]   
 [[Your cookie did not work: The SSL connection could not be established.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#your-cookie-did-not-work-the-ssl-connection-could-not-be-established]]    
@@ -346,6 +347,16 @@ In the event you are stuck with Mono, then the following may be useful:
 and reboot after the imports are completed.       
 If you still have this issue afterwards, then the next thing to do is to provide an enhanced log so that the Jackett team can investigate.     
 See [How to provide a Jackett Enhanced log for a ticket](https://github.com/Jackett/Jackett/wiki/Troubleshooting/#how-to-provide-a-jackett-enhanced-log-for-a-ticket)
+
+[[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
+***
+## The requested address is not valid in its context
+This topics a WIP, TBC.     
+This error is usually found in connection to using a VPN, and most often specifically related to split tunnelling.    
+Often the VPN being used does not support split tunnelling, or has not been configured correctly for this option.    
+Or the wrong Jackett program module has been associated with the split tunnelling option.    
+TBD which is the correct Jackett module?     
+An alternative is to use a system level VPN.     
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
