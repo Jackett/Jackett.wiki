@@ -1225,7 +1225,8 @@ Note that these are only available during search queries.
 .Query.TVMazeID
 .Query.TraktID
 .Query.DoubanID
-.Query.Album 
+.Query.Genre
+.Query.Album
 .Query.Artist
 .Query.Label
 .Query.Track
