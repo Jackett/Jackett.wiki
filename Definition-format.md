@@ -470,9 +470,9 @@ search:
       selector: a[href^="download.php?torrent="]
       attribute: href
     # [OPTIONAL] magnet link
-      magnet:
-        selector: a[href^="magnet:"]
-        attribute: href
+    magnet:
+      selector: a[href^="magnet:"]
+      attribute: href
     # [OPTIONAL] Loads the infohash, and for Pubic or Semi-Private Indexers auto-generates a magnet URI
     # When neither the .torrent link or a magnet URI is available, use the infohash statement to auto-generate a
     # magnet URI from an infohash. The magnet's &dn= will be loaded from the .Result.title, and a set of ten of
