@@ -332,6 +332,31 @@ to your Docker compose file, or:
 ```
 to the Docker run command (depending on which you're using), see if that makes a difference. 
 
+On Linux you can check your installed version of OpenSSL with the command `openssl version -a`, and compare this against the [latest available versions here](https://www.openssl.org/source/).
+
+Update with apt:
+```bash
+sudo apt update
+sudo apt install --only-upgrade openssl
+```
+
+Update with yum:
+```bash
+sudo yum update openssl
+```
+
+Manually compile:
+```bash
+wget https://www.openssl.org/source/openssl-3.2.0.tar.gz
+tar xzvf openssl-1.1.0g.tar.gz
+cd openssl-1.1.0g
+./config
+make
+sudo make install
+```
+
+You can also update your certificates with the command `sudo update-ca-certificates`, or for RHEL 6 and later follow the [instructions here](https://access.redhat.com/solutions/1549003).
+
 For Mono users, we recommend that if at all possible, you consider upgrading to one of the Jackett **.Net Core** versions.     
 For Linux check [supported OS](https://github.com/dotnet/core/blob/master/release-notes/3.1/3.1-supported-os.md#linux)     
 Then see the installation instructions for [amdx64](https://github.com/Jackett/Jackett#install-on-linux-amdx64),
