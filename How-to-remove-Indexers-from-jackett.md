@@ -1,4 +1,4 @@
-These are the steps you should complete when you are going to remove an Indexer from Jackett
+This documents the steps you should complete when you are going to remove an Indexer from Jackett
 
 1. Edit the readme.md at https://github.com/Jackett/Jackett/blob/master/README.md to delete the indexer name from the list of public/semi/private indexers
 2. for C#
