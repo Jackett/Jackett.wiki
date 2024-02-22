@@ -247,7 +247,7 @@ This is commonly due to the Web Site having changed the layout HTML of their tor
 - access your Jackett Dashboard, scroll to the bottom for the Jackett version and compare it to the version [here](https://github.com/Jackett/Jackett/releases/latest)
 - if you are out of date then upgrade
 
-If you still have this issue afterwards, then it will be useful to us if you could upload the HTML source code so that the Jackett team can update the indexer.    
+If you still have this issue afterwards, then it will be useful to us if you could upload the HTML source code of the WEB Site Torrent Search page, so that the Jackett team can update the indexer.    
 See [[How to Provide HTML source|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#how-to-provide-html-source]]    
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
