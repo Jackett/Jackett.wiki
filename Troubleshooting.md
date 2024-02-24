@@ -113,8 +113,9 @@ Usually caused by one of the following:
     - Try using any of the **Alternate Site Links** in the indexer config and see if they work for you.    
     - Another possible solution you can try is to stop using the DNS provided by your ISP and switch to one of the public ones from [Cloudflare](https://developers.cloudflare.com/1.1.1.1/setting-up-1.1.1.1) (1.1.1.1 and 1.0.0.1) or [Google](https://developers.google.com/speed/public-dns/docs/using) (8.8.8.8 and 8.8.4.4) or [Quad9](https://www.quad9.net/) (9.9.9.9 and 149.112.112.112).
 - If your ISP is still able to trap your DNS lookups when using a public DNS then     
-    - try https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Installation or DNS over TLS https://fedoramagazine.org/use-dns-over-tls/.     
-    - An alternate approach is to use a VPN service or a proxy server.     
+    - Use a VPN service or a proxy server.    
+    - or try https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Installation     
+    - or DNS over TLS https://fedoramagazine.org/use-dns-over-tls/.     
 - One of the following: Firewall, anti-malware, Ad-blocker, Accountability app.     
     - Review your security app and add the required rule to allow Jackett access to the WAN, and/or the port and/or the site's address, whichever is relevant.
 - The site is broken, their server is terminating the connection due to some internal error.     
