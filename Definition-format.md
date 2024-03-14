@@ -1197,7 +1197,7 @@ Note that these are always available.
 ```yaml
 .True contains "True" (which represents a non-empty variable)
 .False contains null (which represents an empty variable)
-.Today.Year contains "2022" (or whatever the current year is)
+.Today.Year contains "2024" (or whatever the current year is)
 ```
 
 ## Search Query Variables
@@ -1256,7 +1256,7 @@ the following a boolean-like variables in that they return either the string "Tr
 .Query.IsTvmazeQuery
 ```
 
-Note: There are several variables that are not supported are provided by Cardigann for compatibility with the Torznab specifications. These variables will always return null.
+Note: There are several variables that are not supported and are provided by Cardigann for compatibility with the Torznab specifications. These variables will always return null.
 
 All field results are available to the following fields via the `.Result.$FieldName` variables too.
 For example:
