@@ -1239,17 +1239,17 @@ Note that these are only available during search queries.
 ```
 the following a boolean-like variables in that they return either the string "True" or are null. Can be used in if-else-end statements.
 ```
-.Query.IsBookSearch
+.Query.IsBookSearch       t=book
 .Query.IsDoubanQuery
 .Query.IsGenreQuery
-.Query.IsIdSearch
+.Query.IsIdSearch         Episode.IsNotNullOrWhiteSpace() || Season > 0 || IsImdbQuery || IsTvdbQuery || IsTVRageQuery || IsTraktQuery || IsTvmazeQuery || IsTmdbQuery || IsDoubanQuery || Album.IsNotNullOrWhiteSpace() || Artist.IsNotNullOrWhiteSpace() || Label.IsNotNullOrWhiteSpace() || Genre.IsNotNullOrWhiteSpace() || Track.IsNotNullOrWhiteSpace() || Author.IsNotNullOrWhiteSpace() || Title.IsNotNullOrWhiteSpace() || Publisher.IsNotNullOrWhiteSpace() || Year.HasValue
 .Query.IsImdbQuery
-.Query.IsMovieSearch
-.Query.IsMusicSearch
-.Query.IsRssSearch
-.Query.IsSearch
+.Query.IsMovieSearch      t=movie
+.Query.IsMusicSearch      t-music
+.Query.IsRssSearch        SearchTerm.IsNullOrWhiteSpace() && !IsIdSearch
+.Query.IsSearch           t=search
 .Query.IsTVRageQuery
-.Query.IsTVSearch
+.Query.IsTVSearch         t=tvsearch
 .Query.IsTmdbQuery
 .Query.IsTraktQuery
 .Query.IsTvdbQuery
