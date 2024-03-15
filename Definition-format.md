@@ -1496,10 +1496,10 @@ selector: div.tags
 filters:
   - name: re_replace
     args: ["(?i)(Science Fiction)", "Science_Fiction"]
-  # input: crime, x264, 1080p, (music), pack, comedy, Science_Fiction, dd5.1, Hip/Hop
+  # input: crime, x264, 1080p, (music), pack, comedy, Science Fiction, dd5.1, Hip/Hop
   - name: validate
     args: "Action, Adventure, Crime, Comedy, Science_Fiction, War"
-  # result: crime, comedy, scence fiction
+  # result: crime, comedy, science fiction
 ```
 
 ## dateparse
