@@ -1238,7 +1238,7 @@ Note that these are only available during search queries.
 .Query.Keywords    # original keywords
 .Keywords          # keywords after applying the keywordsfilters
 ```
-the following a boolean-like variables in that they return either the string "True" or are null. Can be used in if-else-end statements.
+the following are boolean-like variables in that they return either the string "True" or are null. Can be used in if-else-end statements.
 ```
 .Query.IsBookSearch   # t=book
 .Query.IsDoubanQuery
