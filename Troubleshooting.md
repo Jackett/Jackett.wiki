@@ -470,6 +470,8 @@ To protect yourself you should set an Admin password to prevent unauthorised acc
 
 Add the admin password, sign in once, you won't be asked again unless you delete cookies or use a different browser/device.      
 
+Or if you are using a reverse proxy that requies authorisation and thus this warning does not apply to use, click the dismiss button to hide the message forever on this browser.     
+
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
 ## The requested address is not valid in its context
