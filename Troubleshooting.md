@@ -64,7 +64,7 @@ Possible reasons:
 - The site is being blocked by an ISP provider. 
     - Use a Browser on the same machine that is running Jackett, access the Site using the same address as the Indexer's config **SiteLink** and confirm that this is the case. Just be aware that if your browser has an inbuilt VPN like Opera for instance, then Jackett will not be seeing the same WAN paths that your browser does).    
     - Try using any of the **Alternate** Site Links in the indexer config and see if they work for you.     
-    - Another possible solution you can try is to stop using the DNS provided by your ISP and switch to one of the public ones from [Cloudflare](https://developers.cloudflare.com/1.1.1.1/setting-up-1.1.1.1) (1.1.1.1 and 1.0.0.1) or [Google](https://developers.google.com/speed/public-dns/docs/using) (8.8.8.8 and 8.8.4.4) or [Quad9](https://www.quad9.net/) (9.9.9.9 and 149.112.112.112).
+    - Another possible solution you can try is to stop using the DNS provided by your ISP and switch to one of the public ones from [Cloudflare](https://developers.cloudflare.com/1.1.1.1/setting-up-1.1.1.1) (1.1.1.1 and 1.0.0.1) or [Google](https://developers.google.com/speed/public-dns/docs/using) (8.8.8.8 and 8.8.4.4) or [Quad9](https://www.quad9.net/) (9.9.9.9 and 149.112.112.112) or [OpenDNS](https://www.opendns.com/setupguide/) (208.67.222.222 and 208.67.220.220).
 - If your ISP is still able to trap your DNS lookups when using a public DNS then    
     - Use a VPN service or a proxy server.  
     - or try https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Installation     
@@ -112,7 +112,7 @@ Usually caused by one of the following:
 - The site is being blocked by an ISP provider.     
     - Use a Browser on the same machine that is running Jackett, access the Site using the same address as the Indexer's config **SiteLink** and confirm that this is the case. Just be aware that if your browser has an inbuilt VPN like Opera for instance, then Jackett will not be seeing the same WAN paths that your browser does).     
     - Try using any of the **Alternate Site Links** in the indexer config and see if they work for you.    
-    - Another possible solution you can try is to stop using the DNS provided by your ISP and switch to one of the public ones from [Cloudflare](https://developers.cloudflare.com/1.1.1.1/setting-up-1.1.1.1) (1.1.1.1 and 1.0.0.1) or [Google](https://developers.google.com/speed/public-dns/docs/using) (8.8.8.8 and 8.8.4.4) or [Quad9](https://www.quad9.net/) (9.9.9.9 and 149.112.112.112).
+    - Another possible solution you can try is to stop using the DNS provided by your ISP and switch to one of the public ones from [Cloudflare](https://developers.cloudflare.com/1.1.1.1/setting-up-1.1.1.1) (1.1.1.1 and 1.0.0.1) or [Google](https://developers.google.com/speed/public-dns/docs/using) (8.8.8.8 and 8.8.4.4) or [Quad9](https://www.quad9.net/) (9.9.9.9 and 149.112.112.112) or [OpenDNS](https://www.opendns.com/setupguide/) (208.67.222.222 and 208.67.220.220).
 - If your ISP is still able to trap your DNS lookups when using a public DNS then     
     - Use a VPN service or a proxy server.    
     - or try https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Installation     
@@ -168,7 +168,7 @@ Possible reasons:
 - The site is being blocked by an ISP provider.    
     -  Use a Browser on the same machine that is running Jackett, access the Site using the same address as the Indexer's config **SiteLink** and confirm that this is the case. Just be aware that if your browser has an inbuilt VPN like Opera for instance, then Jackett will not be seeing the same WAN paths that your browser does).     
     - Try using any of the **Alternate** Site Links in the indexer config and see if they work for you.     
-    - Another possible solution you can try is to stop using the DNS provided by your ISP and switch to one of the public ones from [Cloudflare](https://developers.cloudflare.com/1.1.1.1/setting-up-1.1.1.1) (1.1.1.1 and 1.0.0.1) or [Google](https://developers.google.com/speed/public-dns/docs/using) (8.8.8.8 and 8.8.4.4) or [Quad9](https://www.quad9.net/) (9.9.9.9 and 149.112.112.112).
+    - Another possible solution you can try is to stop using the DNS provided by your ISP and switch to one of the public ones from [Cloudflare](https://developers.cloudflare.com/1.1.1.1/setting-up-1.1.1.1) (1.1.1.1 and 1.0.0.1) or [Google](https://developers.google.com/speed/public-dns/docs/using) (8.8.8.8 and 8.8.4.4) or [Quad9](https://www.quad9.net/) (9.9.9.9 and 149.112.112.112) or [OpenDNS](https://www.opendns.com/setupguide/) (208.67.222.222 and 208.67.220.220).
 - If your ISP is still able to trap your DNS lookups when using a public DNS then     
     - Use a VPN service or a proxy server.    
     - or try https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Installation     
@@ -215,7 +215,7 @@ Check this by using the [Uptime](https://www.uptrends.com/tools/uptime) web site
 
 If however, more than one indexer is reporting this error, then the next most likely explanation is that you are having some kind of issue with reaching your DNS provider, or perhaps your ISP provider is blocking your access to these sites.
 - Use a Browser on the same machine that is running Jackett, access the Site using the same address as the Indexer's config **SiteLink** and confirm that this is the case. Just be aware that if your browser has an inbuilt VPN like Opera for instance, then Jackett will not be seeing the same WAN paths that your browser does). 
-    - A possible solution you can try is to stop using the DNS provided by your ISP and switch to one of the public ones from [Cloudflare](https://developers.cloudflare.com/1.1.1.1/setting-up-1.1.1.1) (1.1.1.1 and 1.0.0.1) or [Google](https://developers.google.com/speed/public-dns/docs/using) (8.8.8.8 and 8.8.4.4) or [Quad9](https://www.quad9.net/) (9.9.9.9 and 149.112.112.112). 
+    - A possible solution you can try is to stop using the DNS provided by your ISP and switch to one of the public ones from [Cloudflare](https://developers.cloudflare.com/1.1.1.1/setting-up-1.1.1.1) (1.1.1.1 and 1.0.0.1) or [Google](https://developers.google.com/speed/public-dns/docs/using) (8.8.8.8 and 8.8.4.4) or [Quad9](https://www.quad9.net/) (9.9.9.9 and 149.112.112.112) or [OpenDNS](https://www.opendns.com/setupguide/) (208.67.222.222 and 208.67.220.220). 
 - If your ISP is still able to trap your DNS lookups when using a public DNS then     
     - Use a VPN service or a proxy server.   
     - or try https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Installation     
@@ -322,7 +322,7 @@ If none of the above has helped, then its time to look at some of these possible
 - The site is being blocked by an ISP provider.     
     - Use a Browser on the same machine that is running Jackett, access the Site using the same address as the Indexer's config **SiteLink** and confirm that this is the case. Just be aware that if your browser has an inbuilt VPN like Opera for instance, then Jackett will not be seeing the same WAN paths that your browser does).     
     - Try using any of the **Alternate** Site Links in the indexer config and see if they work for you.     
-    - Another possible solution you can try is to stop using the DNS provided by your ISP and switch to one of the public ones from [Cloudflare](https://developers.cloudflare.com/1.1.1.1/setting-up-1.1.1.1) (1.1.1.1 and 1.0.0.1) or [Google](https://developers.google.com/speed/public-dns/docs/using) (8.8.8.8 and 8.8.4.4) or [Quad9](https://www.quad9.net/) (9.9.9.9 and 149.112.112.112).
+    - Another possible solution you can try is to stop using the DNS provided by your ISP and switch to one of the public ones from [Cloudflare](https://developers.cloudflare.com/1.1.1.1/setting-up-1.1.1.1) (1.1.1.1 and 1.0.0.1) or [Google](https://developers.google.com/speed/public-dns/docs/using) (8.8.8.8 and 8.8.4.4) or [Quad9](https://www.quad9.net/) (9.9.9.9 and 149.112.112.112) or [OpenDNS](https://www.opendns.com/setupguide/) (208.67.222.222 and 208.67.220.220).
 - If your ISP is still able to trap your DNS lookups when using a public DNS then     
     - Use a VPN service or a proxy server.     
     - try https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Installation 
