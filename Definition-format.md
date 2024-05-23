@@ -152,6 +152,7 @@ settings:
     label: Username
 
   - name: password
+    # the input box will mask the content from view replacing characters with asterisks
     type: password
     label: Password
 
