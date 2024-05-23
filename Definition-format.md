@@ -199,7 +199,7 @@ settings:
 
   # this special type generates an info box in the indexer config to warn that the flaresolverr app may be required
   - name: info_flaresolverr
-    type: Info_flarecolverr
+    type: Info_flaresolverr
 
   # this special type generates an info box in the indexer config that gives instructions on how to fetch a useragent
   - name: info_useragent
