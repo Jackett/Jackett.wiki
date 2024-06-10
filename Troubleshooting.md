@@ -312,11 +312,11 @@ For all other cases, access the Web Site with your browser and check that:
 - If you have changed your password recently, make sure to logout of the Site. (Some sites do not save the password until you logout).
      
 If you cannot find issues with your account at the Web site, then 
-- Access your Jackett dashboard, use the trashbin icon to remove your indexer config, add a fresh one from the add-indexer page, and re-enter any credentials (even if they appear pre-filled) and click OKAY.
-
-If that does not get it working, then
 - access your Jackett Dashboard, scroll to the bottom for the Jackett version and compare it to the version [here](https://github.com/Jackett/Jackett/releases/latest)
 - if you are out of date then upgrade
+
+If that does not get it working, then
+- Access your Jackett dashboard, use the trashbin icon to remove your indexer config, add a fresh one from the add-indexer page, and re-enter any credentials (even if they appear pre-filled) and click OKAY.
 
 If none of the above has helped, then its time to look at some of these possible reasons:
 - The site is being blocked by an ISP provider.     
