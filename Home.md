@@ -12,8 +12,8 @@ Welcome to the Jackett wiki!
 
 Installations:
 - [Windows](https://github.com/Jackett/Jackett#installation-on-windows)
-- [Linux (AMDx64)](https://github.com/Jackett/Jackett#install-on-linux-amdx64)
-- [Linux (ARMv7 or above)](https://github.com/Jackett/Jackett#install-on-linux-armv7-or-above)
+- [Linux (AMDx64)](https://github.com/Jackett/Jackett#installation-on-linux-amdx64)
+- [Linux (ARMv7 or above)](https://github.com/Jackett/Jackett#installation-on-linux-armv7-or-above)
 - [Linux (ARMv6 or below)](https://github.com/Jackett/Jackett#installation-on-linux-armv6-or-below)
 - [macOS](https://github.com/Jackett/Jackett#installation-on-macos)
 
