@@ -40,14 +40,14 @@ Each definition must start with a header like this:
 # web site, in lower case, stripped of any special characters and space
 id: thepiratebay
   
-# [REQUIRED] Display name (The full name of the tracker)
-name: The Pirate Bay
-
 # [OPTIONAL] This is an administrative function which should not be used by the end user.
 # It is used to maintain backward compatibility when renaming the id of an indexer
 # (the id is used in the torznab/download/search urls and in the indexer configuration file)
 replaces:
   - tpb-original
+
+# [REQUIRED] Display name (The full name of the tracker)
+name: The Pirate Bay
 
 # [REQUIRED] displayed in the tooltip on the add-indexer page and in the config panel
 description: "Pirate Bay (TPB) is the galaxy’s most resilient Public BitTorrent site"
