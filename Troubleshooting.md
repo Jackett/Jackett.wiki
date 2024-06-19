@@ -220,6 +220,7 @@ If however, more than one indexer is reporting this error, then the next most li
     - Use a VPN service or a proxy server.   
     - or try https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Installation     
     - or DNS over TLS https://fedoramagazine.org/use-dns-over-tls/.     
+
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
 ## FlareSolverr was able to process the request, but a captcha was detected. Captcha detected but no automatic solver is configured.
