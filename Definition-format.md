@@ -201,8 +201,8 @@ settings:
       - 720p
 
   # this special type generates an info box in the indexer config that gives info on the sites' category 8000 dependence
-  - name: info_8000
-    type: Info_8000
+  - name: info_category_8000
+    type: info_category_8000
 
   # this special type generates an info box in the indexer config that gives instructions on how to fetch a cookie
   - name: info_cookie
