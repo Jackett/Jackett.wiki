@@ -121,8 +121,8 @@ Next, you've to specify the capabilities of the indexer.
 caps:
   categorymappings:
     - {id: 101, cat: Audio, desc: "Music", default: false}
-    - {id: 201, cat: Movies, desc: "Movies", default: false}
-    - {id: 299, cat: Movies/Other, desc: "Video Other", default: false}
+    - {id: 201, cat: Movies, desc: "Movies", default: true}
+    - {id: 299, cat: Movies/Other, desc: "Video Other", default: true}
     - {id: 302, cat: PC/Mac, desc: "Mac", default: false}
     - {id: 901, cat: XXX, desc: "Porn SD", default: false}
     - {id: 902, cat: XXX, desc: "Porn HD", default: false}
