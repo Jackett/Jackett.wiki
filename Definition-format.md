@@ -78,7 +78,7 @@ followredirect: false
 testlinktorrent: false
 
 # [OPTIONAL] The number of seconds in between requests to a site
-# Mainly used for JSON API that limit the number of requests per period.
+# Mainly used for sites that limit the number of requests per period with a temporary block.
 requestDelay: 2.5
 
 # [REQUIRED] List of known domains
