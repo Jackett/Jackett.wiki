@@ -200,7 +200,7 @@ settings:
       - 1080p
       - 720p
 
-  # this special type generates an info box in the indexer config that gives info on the sites' category 8000 dependence
+  # this special type generates an info box in the indexer config that gives details on the sites' category 8000 dependence
   - name: info_category_8000
     type: info_category_8000
 
