@@ -97,7 +97,7 @@ legacylinks:
 # you can specify a list of SHA-1 Fingerprint (thumbprint) hashes which should be accepted
 #  as valid anyway. This shouldn't be needed in most cases.
 certificates:
-  - D40789207A75EA36B02E255BF7162C8DF9637751
+  - D40789207A75EA36B02E255BF7162C8DF9637751 # Expired 24 June 2020
 ```
 
 ## Caps
