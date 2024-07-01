@@ -18,7 +18,7 @@ name: NewName
         public override string[] Replaces => new[] { "oldidname" };
         public override string Name => "NewName";
 ``` 
-3. Optional: you can rename the yaml / c# too
+3. Optional: you can rename the yaml / c# filename too
    * yaml: rename the file and add the `old file name` into `src/Jackett.Updater/Program.cs` to be removed by the updater
    * c#: rename the file and the class name (there is no need to change `src/Jackett.Updater/Program.cs`)
 4. Optional: The tracker name / description is not related to the id and it can be changed anytime
