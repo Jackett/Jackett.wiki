@@ -10,13 +10,13 @@ Note that changing the id must be justified.
 id: newidname
 replaces:
   - oldidname
-name: newname
+name: NewName
 ```
   * for C#
 ```C#
         public override string Id => "newidname";
         public override string[] Replaces => new[] { "oldidname" };
-        public override string Name => "newname";
+        public override string Name => "NewName";
 ``` 
 3. Optional: you can rename the yaml / c# too
    * yaml: rename the file and add the `old file name` into `src/Jackett.Updater/Program.cs` to be removed by the updater
