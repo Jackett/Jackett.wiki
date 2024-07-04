@@ -14,6 +14,7 @@ So please, get an invite and be ready to invite the staff member who will implem
 
 #### What makes a Site suitable (or not suitable) for Indexing:
 - At the very minimum, a site should be able to search for a movie or TV series episode by name, and also return recent releases.
+- Ideally, to meet the minimum Torznab specifications, a result should contain title, category, size, seeders and a download or magnet link, but if necessary we can provide a default category (8000 Other), a size (512MB) and a seed (1), and fetch the DL/Magnet from the details page if we have to.
 - Sites that only provide direct downloads (DDL) to browser, or direct play/view, or redirection links to file storage sites or paywall services, are not suitable for use with a Jackett indexer.
 - On the site's search results page:
   - If there are titles (or posters) for each torrent/magnet, then we can usually code an indexer in yaml using the Cardigann processor.
