@@ -558,7 +558,7 @@ Since this filtering occurs after results are fetched, it is always possible tha
 ***
 ## How to provide HTML source
      
-1. Access the Web Site with your browser and go to the torrent search page
+1. Access the Web Site with your browser and go to the torrent search page (or which ever page a team member asked you to provide)
 2. Right click, and select **save page as HTML**, (use txt extension)
 3. Remove personal information (username, password, passkey, hashes, IP address etc) from the HTML file (without breaking the code)
 4. Drag/drop the txt file into the body of the ticket so we can use it to update the indexer.   
