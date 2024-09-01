@@ -8,6 +8,8 @@ Welcome to the Jackett wiki!
 
 [Notes on what makes a site suitable (or not suitable) for indexing](https://github.com/Jackett/Jackett/wiki/How-to-request-a-new-tracker#what-makes-a-site-suitable-or-not-suitable-for-indexing)
 
+[Supported Trackers](https://github.com/Jackett/Jackett#supported-trackers)
+
 [Troubleshooting help based on common error messages](https://github.com/Jackett/Jackett/wiki/Troubleshooting)
 
 Installations:
