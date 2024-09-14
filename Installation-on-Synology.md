@@ -1,8 +1,6 @@
-:warning: This page is maintained by the community. If this page contains incorrect or outdated information you can edit it.
+The recommended way to install Jackett on a Synology NAS is through Docker.
 
-The recommended way to install Jackett in Synology NAS in Docker.
-
-If Docker is not supported in your model you can try to install the Mono version.
+If Docker is not supported in your model you can try to install the Mono version, or the package from [SynoCommunity](https://synocommunity.com/package/jackett).
 
 ### OPENSSL_internal:CERTIFICATE_VERIFY_FAILED
 
