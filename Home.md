@@ -23,7 +23,7 @@ Installations:
 - [Docker](https://github.com/Jackett/Jackett#installation-using-docker)
 - [Alpine Linux](https://github.com/Jackett/Jackett/wiki/Installation-on-Alpine-Linux)
 - [FreeBSD](https://github.com/Jackett/Jackett/wiki/Installation-on-FreeBSD)
-- [Synology](https://github.com/Jackett/Jackett#installation-on-synology)
+- [Synology](https://github.com/Jackett/Jackett/wiki/Installation-on-Synology)
 - [OpenWrt](https://github.com/Jackett/Jackett/wiki/Installation-on-OpenWrt)
 
 
