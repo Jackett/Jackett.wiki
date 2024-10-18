@@ -10,6 +10,8 @@ Welcome to the Jackett wiki!
 
 [Supported Trackers](https://github.com/Jackett/Jackett#supported-trackers)
 
+[Jackett API info](https://github.com/Jackett/Jackett/wiki/Jackett-API)
+
 [Troubleshooting help based on common error messages](https://github.com/Jackett/Jackett/wiki/Troubleshooting)
 
 Installations:
