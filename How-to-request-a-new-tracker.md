@@ -10,7 +10,7 @@ If you want to request a new Indexer for a web site just use the indexer-request
 So please, get an invite and be ready to invite the staff member who will implement it.
 - If the Private site is currently open for registration, then include this info in the ticket.
 - The site must have a search page.
-- The site must provide a .torrent URL and/or a magnet URI.
+- The site must provide a .torrent URL and/or a magnet URI. NZB (UseNET) sites are not supported.
 
 #### What makes a Site suitable (or not suitable) for Indexing:
 - At the very minimum, a site should be able to search for a movie or TV series episode by name, and also return recent releases.
