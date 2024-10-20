@@ -556,6 +556,11 @@ Since this filtering occurs after results are fetched, it is always possible tha
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
+## How to provide Environment details
+     
+The best way to do this is to restart Jackett, access the dashboard, view the log, and copy/paste the last 10 Info lines at the bottom of the log into the environment section of the ticket.
+
+[[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]***
 ## How to provide HTML source
      
 1. Access the Web Site with your browser and go to the torrent search page (or which ever page a team member asked you to provide)
