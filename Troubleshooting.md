@@ -231,6 +231,15 @@ This error occurs because in most cases FlareSolverr cannot solve these kinds of
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
+## Found no results while trying to browse this tracker.
+
+Firstly, if the indexer you are using is for a Semi-Private or Private site, then check the config and turn off the Search/Filter Freeleech checkbox, in case the site happens to not provide any freeleech torrents today.   
+
+If the problem persists, then turn on enhanced logging to see if the added Debug and HTML dumps yield a clue to what is going on.
+See https://github.com/Jackett/Jackett/wiki/Troubleshooting#how-to-provide-a-jackett-enhanced-log-for-a-ticket    
+
+[[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
+***
 ## Got redirected to another domain.
 This is caused by the Web Site changing their address, due to any number or reasons, such as:
 - they have let their domain registration expire
