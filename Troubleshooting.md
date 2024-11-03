@@ -14,6 +14,7 @@ Here is a list of common error messages that Jackett can generate when Indexers 
 [[Exception (indexer): Connection refused|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#exception-indexer-connection-refused]]    
 [[Exception (indexer): No such host is known.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#exception-indexer-no-such-host-is-known]]    
 [[Exception (indexer): Ssl error:number:SSL routines:OPENSSL_internal:WRONG_VERSION_NUMBER|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#exception--ssl-errorssl-routinesopenssl_internalwrong_version_number]]    
+[[Found no results while trying to browse this tracker.|https://github.com/Jackett/Jackett/wiki/Troubleshooting#found-no-results-while-trying-to-browse-this-tracker]]    
 [[FlareSolverr was able to process the request, but a captcha was detected. Captcha detected but no automatic solver is configured.|https://github.com/Jackett/Jackett/wiki/Troubleshooting#flaresolverr-was-able-to-process-the-request-but-a-captcha-was-detected-captcha-detected-but-no-automatic-solver-is-configured]]    
 [[Got redirected to another domain.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#got-redirected-to-another-domain]]    
 [[Jackett is running with root privileges. You should run Jackett as an unprivileged user.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#jackett-is-running-with-root-privileges-you-should-run-jackett-as-an-unprivileged-user]]    
@@ -233,9 +234,9 @@ This error occurs because in most cases FlareSolverr cannot solve these kinds of
 ***
 ## Found no results while trying to browse this tracker.
 
-Firstly, if the indexer you are using is for a Semi-Private or Private site, then check the config and turn off the Search/Filter Freeleech checkbox, in case the site happens to not provide any freeleech torrents today.   
+Firstly, if the indexer you are using is for a **Semi-Private** or **Private** site, then check the config and turn off the **Search/Filter Freeleech** checkbox, in case the site happens to not provide any freeleech torrents today.   
 
-If the problem persists, then turn on enhanced logging to see if the added Debug and HTML dumps yield a clue to what is going on.
+Secondly, if the problem persists, then turn on **enhanced logging** to see if the added Debug and HTML dumps yield a clue to what is going on.    
 See https://github.com/Jackett/Jackett/wiki/Troubleshooting#how-to-provide-a-jackett-enhanced-log-for-a-ticket    
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
