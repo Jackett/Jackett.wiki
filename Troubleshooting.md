@@ -236,9 +236,10 @@ This error occurs because in most cases FlareSolverr cannot solve these kinds of
 
 Firstly, if the indexer you are using is for a **Semi-Private** or **Private** site, then check the config and turn off the **Search/Filter Freeleech** checkbox, in case the site happens to not provide any freeleech torrents today.   
 
-Secondly, if the problem persists, then turn on **enhanced logging** to see if the added Debug and HTML dumps yield a clue to what is going on.    
+Secondly, if the problem persists, use your browser to check if the site is returning results. For instance, a typical cause is that a public site may be experiencing a 500 Internal Server Error, and retuning an empty response. 
+
+Lastly, if the site appears to be working on a browser, then turn on JAckett's **enhanced logging** to see if the added Debug and HTML dumps yield a clue to what is going on.    
 See https://github.com/Jackett/Jackett/wiki/Troubleshooting#how-to-provide-a-jackett-enhanced-log-for-a-ticket    
-For instance, a typical example is that a public site may be experiencing a 500 Internal Server Error by retuning an empty response. 
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
