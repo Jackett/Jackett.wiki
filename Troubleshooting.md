@@ -407,6 +407,7 @@ Almost always a DNS issue.
 This seems to occur mostly to users of the Docker image of Jackett from [linuxserver.io](https://linuxserver.io/).     
 Often, simply rebooting your computer will resolve the problem.    
 Most times the issue resolves after a docker upgrade to the next release.      
+If the problem persists on Docker, then usually it turns out to be an improperly configured Docker container, review your config.    
 For when it does not go away, then usually following [Fix Docker's networking DNS config](https://development.robinwinslow.uk/2016/06/23/fix-docker-networking-dns/) helps to resolve.    
 Usually adding a Secondary DNS helps.     
 
