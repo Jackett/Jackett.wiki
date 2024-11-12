@@ -1,4 +1,6 @@
-If you want to request a new Indexer for a web site just use the indexer-request issue template [here](https://github.com/Jackett/Jackett/issues/new?template=indexer-request.yml) and fill in the requested details on the form.
+If you want to request a new Indexer for a web site use the indexer-request issue template [here](https://github.com/Jackett/Jackett/issues/new?template=indexer-request.yml) and fill in the requested details on the form.    
+One request for each web site please. Do not load different web sites onto one request, we want to track each indexer's status separately.    
+(This does not apply to a web site that has multiple domains, if domains all point to one web site service).
 
 #### Definitions:
 - **Public:** a web site where you can download torrents without registering (signup) an account
