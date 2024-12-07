@@ -31,7 +31,7 @@ Here is a list of common error messages that Jackett can generate when Indexers 
 [[The cookies provided by FlareSolverr are not valid.|https://github.com/Jackett/Jackett/wiki/Troubleshooting#the-cookies-provided-by-flaresolverr-are-not-valid]]    
 [[The operation was cancelled.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#the-operation-was-cancelled]]    
 [[The requested address is not valid in its context|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#the-requested-address-is-not-valid-in-its-context]]    
-[[The requested name is valid, but no data of the requested type was found|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#the-requested-name-is valid-but-no-data-of-the-requested-type-was-found]]    
+[[The requested name is valid, but no data of the requested type was found|[https://github.com/Jackett/Jackett/wiki/Troubleshooting/#the-requested-name-is valid-but-no-data-of-the-requested-type-was-found]]    
 [[What is the difference between the config's Search for Freeleech and Filter for Freeleech?|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#what-is-the-difference-between-the-configs-search-for-freeleech-and-filter-for-freeleech]]    
 [[Your cookie did not work.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#your-cookie-did-not-work]]   
 [[Your cookie did not work: The SSL connection could not be established.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#your-cookie-did-not-work-the-ssl-connection-could-not-be-established]]    
