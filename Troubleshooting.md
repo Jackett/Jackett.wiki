@@ -31,6 +31,7 @@ Here is a list of common error messages that Jackett can generate when Indexers 
 [[The cookies provided by FlareSolverr are not valid.|https://github.com/Jackett/Jackett/wiki/Troubleshooting#the-cookies-provided-by-flaresolverr-are-not-valid]]    
 [[The operation was cancelled.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#the-operation-was-cancelled]]    
 [[The requested address is not valid in its context|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#the-requested-address-is-not-valid-in-its-context]]    
+[[The requested name is valid, but no data of the requested type was found|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#the-requested-name-is valid-but-no-data-of-the-requested-type-was-found]]    
 [[What is the difference between the config's Search for Freeleech and Filter for Freeleech?|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#what-is-the-difference-between-the-configs-search-for-freeleech-and-filter-for-freeleech]]    
 [[Your cookie did not work.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#your-cookie-did-not-work]]   
 [[Your cookie did not work: The SSL connection could not be established.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#your-cookie-did-not-work-the-ssl-connection-could-not-be-established]]    
@@ -512,6 +513,11 @@ This error is usually found in connection to using a VPN, and usually specifical
 Often the VPN being used does not support split tunnelling, or has not been configured correctly for this option.    
 The correct configuration with regards to Jackett is to change from `use VPN with only these programs`, where the Jackett executables are selected, to `use VPN with everything but these programs`, where the Jackett executables are not selected.      
 An alternative is to disable split tunnelling and just use a system wide VPN.     
+
+[[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
+***
+## The requested name is valid, but no data of the requested type was found
+This error is usually caused by a website that uses an IPv6 address exclusively, and your computer WAN settings have not enabled IPv6 support. Usually enabling IPv6 resolves the issue, but often this may cause issues with other sites that use IPv4 exclusively so its a catch22 PITA.  
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
