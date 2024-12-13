@@ -7,7 +7,6 @@ musebootlegs
 ## todo for 2025:    
 krazyzone    
 mazepa    
-pornolab    
 rgfootball    
 riperam    
 rutracker-ru    
