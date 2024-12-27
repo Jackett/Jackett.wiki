@@ -524,17 +524,18 @@ This error is usually caused by a website that uses an IPv6 address exclusively,
 ## Your cookie did not work.
 Try following these instructions (using a Chrome Browser) for getting the cookie, just to be sure you are fetching the correct string.
 1. Login to the Web Site with your browser using the **Site Link** address you have chosen to use from the Jackett indexer config
-2. Open the **DevTools** panel by pressing **F12**
-3. Select the **Network** tab
-4. Click on the **Doc** button (Chrome Browser) or **HTML** button (Firefox Browser)
-5. Refresh the page by pressing **F5**
-6. Click on the first row entry
-7. Select the **Headers** tab on the right panel
-8. Find 'cookie:' in the **Request Headers** section
-9. Select and Copy the whole cookie string (everything after the `cookie: `)
-10. In the Jackett indexer config cookie box Delete anything already there
-11. Paste your copied cookie string from (9)
-12. click **OKAY**
+2. Navigate to the web site's torrent search page to view the list of available torrent titles for download
+3. Open the **DevTools** panel by pressing **F12**
+4. Select the **Network** tab
+5. Click on the **Doc** button (Chrome Browser) or **HTML** button (Firefox Browser)
+6. Refresh the page by pressing **F5**
+7. Click on the first row entry
+8. Select the **Headers** tab on the right panel
+9. Find 'cookie:' in the **Request Headers** section
+10. Select and Copy the whole cookie string (everything after the `cookie: `)
+11. In the Jackett indexer config cookie box Delete anything already there
+12. Paste your copied cookie string from (9)
+13. click **OKAY**
 
 Notes: 
 - Be sure to use the Browser from the same machine that is running Jackett, as cookies will rarely work from other platforms.   
