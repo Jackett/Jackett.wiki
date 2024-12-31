@@ -10,4 +10,4 @@ https://github.com/Jackett/Jackett/blob/0c1e3bec442832fb0985d180f26cdf59baed6e36
 ```C#
             var refDate = new DateTime(2024, 03, 12, 12, 00, 00, DateTimeKind.Local);
 ```
-- [ ] to do for 2025 (31 Dec 2024)
+- [ ] to do for 2025 (01 Jan 2025)
