@@ -1,6 +1,4 @@
 # Sites that may update cats after a new year
-## todo for 2024:    
-- [ ] musebootlegs    
     
 ## todo for 2025:    
 - [ ] mazepa    
