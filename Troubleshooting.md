@@ -541,14 +541,12 @@ Try following these instructions (using a Chrome Browser) for getting the cookie
 Notes: 
 - Be sure to use the Browser from the same machine that is running Jackett, as cookies will rarely work from other platforms.   
 - On the login page for the Web site do not tick any options that restrict your session to one IP address, or logout after a short time. If there is a Remember me option, use it.
-- Make sure that before fetching the cookie you can access the Site's torrent search page, as anything the site does to prevent this (alerts, unread notices or unread PM, or a low ratio warning) will stop Jackett from having a successful test when using the cookie.     
-- if you are using a Docker container, some users appear to have success using the cookie from a Firefox browser !?!     
-- Another Docker user had success by setting up chrome as a service container, see https://hub.docker.com/r/browserless/chrome     
-  or a firefox container,see https://registry.hub.docker.com/r/linuxserver/firefox/ 
-- If you are running Jackett on a headless server (such as a SeedBox) then if you have SSH access to the SeedBox you can try to configure a SSH tunnel.   
-**This is tricky to configure** but in simple words, it will open a port in the SeedBox and you can use that port as a proxy server. Take a look at [this (English)](https://www.systutorials.com/proxy-using-ssh-tunnel/) or [this (Spanish)](https://www.redeszone.net/tutoriales/servidores/ssh-tunneling/) 
-- Some web sites generate cookies that are IP locked to the users' current IP address. If you are using a VPN service then make sure that the VPN is allocating the same server for your Browser as it does for Jackett, otherwise your cookie will not work.     
-If you are using a Docker container you may need to disable IPv6 in your run command with:     
+- Make sure that before fetching the cookie you can access the Site's torrent search page, as anything the site does to prevent this (alerts, unread notices or unread PM, or a low ratio warning) will stop Jackett from having a successful test when using the cookie.
+- If you are using a Docker container, some users appear to have had success using the cookie from a Firefox browser instead of a Chromium-based browser
+- Other Docker users have had success by setting up Chrome as a container on the same device as Jackett, see https://hub.docker.com/r/browserless/chrome, or a Firefox container, see https://registry.hub.docker.com/r/linuxserver/firefox/ - this may be necessary if you are using a remote server or seedbox 
+- If you are running Jackett on a remote server or seedbox, then if you have SSH access you can try to configure an SSH tunnel. In simple terms, it will open a port that you can use as a proxy server. Take a look at [this (English)](https://www.systutorials.com/proxy-using-ssh-tunnel/) or [this (Spanish)](https://www.redeszone.net/tutoriales/servidores/ssh-tunneling/).
+- Some websites generate cookies that are IP-locked to the users' current IP address. If you are using a VPN service then make sure that the VPN is allocating the same server for your browser as it does for Jackett, otherwise your cookie will not work.
+- If you are using a Docker container you may need to disable IPv6 in your run command with:
 ```
 --sysctl net.ipv6.conf.all.disable_ipv6=1
 ```     
