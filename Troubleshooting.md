@@ -540,7 +540,6 @@ Try following these instructions (using a Chrome Browser) for getting the cookie
 
 Notes: 
 - Be sure to use the Browser from the same machine that is running Jackett, as cookies will rarely work from other platforms.   
-- Be sure to fetch the cookie from the same IP address that Jackett is using, some sites cross check the session IP address.     
 - On the login page for the Web site do not tick any options that restrict your session to one IP address, or logout after a short time. If there is a Remember me option, use it.
 - Make sure that before fetching the cookie you can access the Site's torrent search page, as anything the site does to prevent this (alerts, unread notices or unread PM, or a low ratio warning) will stop Jackett from having a successful test when using the cookie.
 - If you are using a Docker container, some users appear to have had success using the cookie from a Firefox browser instead of a Chromium-based browser.
