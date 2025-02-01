@@ -6,7 +6,8 @@ Here is a list of common error messages that Jackett can generate when Indexers 
 [[A task was cancelled.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#a-task-was-cancelled]]    
 [[An error occurred while sending the request: Error: TrustFailure (Ssl error:number:SSL routines:OPENSSL_internal:CERTIFICATE_VERIFY_FAILED)|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#an-error-occurred-while-sending-the-request-error-trustfailure-ssl-errorssl-routinesopenssl_internalcertificate_verify_failed]]    
 [[An existing connection was forcibly closed by the remote host.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#an-existing-connection-was-forcibly-closed-by-the-remote-host]]    
-[[Authentication failed because the remote party has closed the transport stream.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#authentication-failed-because-the-remote-party-has-closed-the-transport-stream]]    
+[[Authentication failed because the remote party has closed the transport stream.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#authentication-failed-because-the-remote-party-has-closed-the-transport-stream]]  
+[[Blackhole directory does not exist.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#blackhole-directory-does-not-exist]]    
 [[Challenge detected but FlareSolverr is not configured.|https://github.com/Jackett/Jackett/wiki/Troubleshooting#challenge-detected-but-flaresolverr-is-not-configured]]    
 [[Could not find releases from this URL|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#could-not-find-releases-from-this-url]]  
 [[Connection reset by peer: The SSL connection could not be established.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#connection-reset-by-peer-the-ssl-connection-could-not-be-established]]  
@@ -128,6 +129,16 @@ Usually caused by one of the following:
 
 In the rare event none of the above applies, then the next thing to do is to provide an **enhanced** log so that the Jackett team can investigate.    
 See [[How to provide a Jackett Enhanced log for a ticket|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#how-to-provide-a-jackett-enhanced-log-for-a-ticket]]
+
+[[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
+***
+## Blackhole directory does not exist
+
+For Windows:
+- access the UNC path in **Windows Explorer** if you haven't already (e.g. `\\ServerName\Jackett\Download`), entering the required credentials, and ticking the option to remember them
+- these will now be saved to the **Windows Credentials Manager** for your Windows account
+- open **Services**, double-click the Jackett service, stop the service if running, click the **Log On** tab, click the **This account** option, select your Windows account, enter and confirm your account password, apply, restart the service
+- access/refresh the Jackett webUI in browser, enter the UNC path as the **Blackhole directory**, and apply server settings
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
