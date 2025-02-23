@@ -6,6 +6,7 @@ Here is a list of common error messages that Jackett can generate when Indexers 
 [[A task was cancelled.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#a-task-was-cancelled]]    
 [[An error occurred while sending the request: Error: TrustFailure (Ssl error:number:SSL routines:OPENSSL_internal:CERTIFICATE_VERIFY_FAILED)|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#an-error-occurred-while-sending-the-request-error-trustfailure-ssl-errorssl-routinesopenssl_internalcertificate_verify_failed]]    
 [[An existing connection was forcibly closed by the remote host.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#an-existing-connection-was-forcibly-closed-by-the-remote-host]]    
+[[An item with the same key has already been added. Key: xxxxxxxx|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#an-item-with-the-same-key-has-already-been-added-Key-xxxxxxxx]]   
 [[Authentication failed because the remote party has closed the transport stream.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#authentication-failed-because-the-remote-party-has-closed-the-transport-stream]]  
 [[Blackhole directory does not exist.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#blackhole-directory-does-not-exist]]    
 [[Challenge detected but FlareSolverr is not configured.|https://github.com/Jackett/Jackett/wiki/Troubleshooting#challenge-detected-but-flaresolverr-is-not-configured]]    
@@ -130,6 +131,16 @@ Usually caused by one of the following:
 In the rare event none of the above applies, then the next thing to do is to provide an **enhanced** log so that the Jackett team can investigate.    
 See [[How to provide a Jackett Enhanced log for a ticket|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#how-to-provide-a-jackett-enhanced-log-for-a-ticket]]
 
+[[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
+***
+## An item with the same key has already been added. Key: xxxxxxxx
+
+This issue will usually apply to users that use Windows WinGet to update Jackett, and users of QNAP using .qpkg packages to update Jackett.    
+Jackett service can fail to start up after an new install performed over an older version of Jackett.    
+This is because these users are not using (or are unable to use) the Jackett updater to bring their Jackett up to date.     
+The updater does a clean up of old indexers when some indexers get renamed to match their counterpart web sites name change.    
+In general the fix is to manually delete the old indexer causing the issue from the Definitions folder and restarting the Jackett Service.    
+Users unable to determine which indexer is causing the issue should raise a problem ticket to get assistance.     
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
 ## Blackhole directory does not exist
