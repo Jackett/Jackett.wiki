@@ -137,9 +137,9 @@ See [[How to provide a Jackett Enhanced log for a ticket|https://github.com/Jack
 
 This issue usually applies to users that use Windows WinGet to update Jackett, or users of QNAP using .qpkg packages to update Jackett.    
 The Jackett service can fail to start up after a new install performed over the top of an older version of Jackett.    
-This is because these users are not using (or are unable to use) the Jackett updater to bring their Jackett up to date.     
-The updater does a clean up of old indexers when an indexer get renamed to match their counterpart web site's name change.    
-In general the fix is to manually delete the old indexer causing the issue from the Definitions folder and restarting the Jackett Service.    
+This is because these users are not using (or are unable to use) the Jackett **Updater service** to bring their Jackett up to date.     
+The Updater Service does a clean up of old indexers when an indexer gets renamed to match their counterpart web site's name change.    
+In general the fix is to manually delete the old indexer.yml causing the issue from the Definitions folder and restarting the Jackett Service.    
 Users unable to determine which indexer is causing the issue should raise a problem Ticket [here](https://github.com/Jackett/Jackett/issues/new/choose) to get assistance.     
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
