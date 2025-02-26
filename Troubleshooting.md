@@ -455,7 +455,7 @@ If none of the above applies, then please open a new issue in FlareSolverr [here
 ## An error occurred while sending the request: Error: TrustFailure (Ssl error:<number>:SSL routines:OPENSSL_internal:CERTIFICATE_VERIFY_FAILED)
 [[Click here|https://github.com/Jackett/Jackett/wiki/Troubleshooting#your-cookie-did-not-work-the-ssl-connection-could-not-be-established]]
 ## Connection reset by peer: The SSL connection could not be established.
-[[Click here|https://github.com/Jackett/Jackett/wiki/Troubleshooting#your-cookie-did-not-work-the-ssl-connection-could-not-be-established]]
+[[Click here|https://github.com/Jackett/Jackett/wiki/Troubleshooting#a-connection-attempt-failed]]
 ## Exception (<indexer>): Ssl error:<number>:SSL routines:OPENSSL_internal:CERTIFICATE_VERIFY_FAILED
 [[Click here|https://github.com/Jackett/Jackett/wiki/Troubleshooting#your-cookie-did-not-work-the-ssl-connection-could-not-be-established]]
 ## Exception (<indexer>): Ssl error:<number>:SSL routines:OPENSSL_internal:WRONG_VERSION_NUMBER
