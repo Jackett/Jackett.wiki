@@ -36,7 +36,7 @@ Here is a list of common error messages that Jackett can generate when Indexers 
 [[The requested name is valid, but no data of the requested type was found|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#the-requested-name-is-valid-but-no-data-of-the-requested-type-was-found]]    
 [[What is the difference between the config's Search for Freeleech and Filter for Freeleech?|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#what-is-the-difference-between-the-configs-search-for-freeleech-and-filter-for-freeleech]]    
 [[Your cookie did not work.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#your-cookie-did-not-work]]   
-[[Your cookie did not work: The SSL connection could not be established.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#your-cookie-did-not-work-the-ssl-connection-could-not-be-established]]    
+[[Your cookie did not work: The SSL connection could not be established.|https://github.com/Jackett/Jackett/wiki/Troubleshooting#authentication-failed-because-the-remote-party-has-closed-the-transport-stream]]    
 ***
 ## 401 Unauthorized, check your credentials.
 Use your browser to logon to the Web site directly and check:
