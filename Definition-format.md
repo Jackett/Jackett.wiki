@@ -556,13 +556,15 @@ search:
       attribute: href
     # [REQUIRED] publish date (if the site does not provide a date for all results, then a default of "now" should be used)
     # if the site can only provide a rows: dateheaders: selector then you can omit the date field.
+    # The relevant time zone abbreviation (e.g. CST, CET, GMT, MSK, etc.) should also be added as a comment,
+    # or the comment "auto adjusted by site account profile" used if appropriate
     date:
       selector: td:nth-child(4) > span[title]
       attribute: title
       filters:
         # append the timezone used by the tracker
         - name: append
-          args: " +08:00"
+          args: " +08:00" # CST
         - name: dateparse 
           args: "yyyy-MM-ss HH:mm:ss zzz"
     # [REQUIRED] size of the torrent (units are handled automatically). if the site does not provide a size for all
