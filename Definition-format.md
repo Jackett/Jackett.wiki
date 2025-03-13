@@ -231,7 +231,7 @@ If the tracker requires a login, you've to include a login block. First, you've 
 
 After sending the actual login request the resulting HTML document is checked for error messages (`error` section). If one of the specified selectors matches the login is considered as failed and the matching text is returned as error message.
 
-After checking for error messages, a login test is performed (`test` section). The specified path will be requested. If a redirect is returned the login is considered as failed. You should also specify a selector which must match for a successful login. Typically, the `path` is set to the homepage or same path as the torrent search path. Most trackers will redirect users to the login page if a login is required. If a tracker will just show the login form (no redirect) you'll have to specify a selector too.
+After checking for error messages, a login test is performed (`test` section). The specified path will be requested. If a redirect is returned the login is considered as failed. You should also specify a selector which must match for a successful login. This is also used to check you are still logged in during searches, and if not then an attempt will be made to re-login. Typically, the `path` is set to the homepage or same path as the torrent search path. Most trackers will redirect users to the login page if a login is required. If a tracker will just show the login form (no redirect) you'll have to specify a selector too.
 
 ### Example for a simple POST login
 
