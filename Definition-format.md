@@ -50,6 +50,7 @@ replaces:
 name: The Pirate Bay
 
 # [REQUIRED] displayed in the tooltip on the add-indexer page and in the config panel
+# Usually sourced from https://opentrackers.org/ when available
 description: "Pirate Bay (TPB) is the galaxy’s most resilient Public BitTorrent site"
 
 # [REQUIRED] Language code of the main language used on the tracker
