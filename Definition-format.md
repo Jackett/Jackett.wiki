@@ -117,7 +117,7 @@ Next, you've to specify the capabilities of the indexer.
 #            If provided it will be used for a 1:1 mapping between
 #            tracker and newznab categories.
 # - default: [OPTIONAL] default flag, can be true or false (default is false)
-#            Specify if this category should be used as default (if the search query doesn't
+#            Specify if this category should be used as default (when the search query doesn't
 #            contain any categories).
 caps:
   categorymappings:
