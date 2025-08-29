@@ -61,7 +61,7 @@ language: en-US
 # [REQUIRED] Indexer type:
 # public (no registration required)
 # semi-private (registration required, but always open)
-# private (registration required. Invite/application needed)
+# private (registration required. Invite/Application needed)
 type: public
 
 # [REQUIRED] Website encoding used by the tracker
