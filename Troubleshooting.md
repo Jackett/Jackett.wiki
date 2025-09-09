@@ -428,7 +428,8 @@ You can:
 ## Resource temporarily unavailable.
 Almost always a DNS issue.    
 This seems to occur mostly to users of the Docker image of Jackett.     
-Often, simply rebooting your computer will resolve the problem.    
+For most users this is a temporary issue and retrying the indexer again soon afterwards will work.
+Alternatively, rebooting your docker service or your computer will resolve the problem.    
 Most times the issue resolves after a docker upgrade to the next release.      
 If the problem persists on Docker, then usually it turns out to be an improperly configured Docker container, review your config.    
 For when it does not go away, then usually following [Fix Docker's networking DNS config](https://robinwinslow.uk/fix-docker-networking-dns) helps to resolve.    
