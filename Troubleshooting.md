@@ -433,7 +433,7 @@ Alternatively, rebooting your docker service or your computer will resolve the p
 Most times the issue resolves after a docker upgrade to the next release.      
 If the problem persists on Docker, then usually it turns out to be an improperly configured Docker container, review your config.    
 For when it does not go away, then usually following [Fix Docker's networking DNS config](https://robinwinslow.uk/fix-docker-networking-dns) helps to resolve.    
-(For desktop docker the daemon.json file is  usually located at `%userprofile%\.docker\daemon.json`.     
+(For desktop docker the daemon.json file is  usually located at `%userprofile%\.docker\daemon.json`).     
 Usually adding a Secondary DNS helps.     
 
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
