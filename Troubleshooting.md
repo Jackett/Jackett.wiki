@@ -429,10 +429,10 @@ You can:
 Almost always a DNS issue.    
 This seems to occur mostly to users of the Docker image of Jackett.     
 For most users this is a temporary issue and retrying the indexer again soon afterwards will work.     
-Alternatively, rebooting your docker service or your computer will resolve the problem.    
-Most times the issue resolves after a docker upgrade to the next release.      
-If the problem persists on Docker, then usually it turns out to be an improperly configured Docker container, review your config.    
-For when it does not go away, then usually following [Fix Docker's networking DNS config](https://robinwinslow.uk/fix-docker-networking-dns) helps to resolve.    
+Alternatively, rebooting your docker service or your computer may resolve the problem.    
+Some times the issue resolves after a docker upgrade to the next release.      
+If the problem persists on Docker, then it may be an improperly configured Docker container, so review your config.    
+For when it does not go away, then following [Fix Docker's networking DNS config](https://robinwinslow.uk/fix-docker-networking-dns) should helps to resolve.    
 (For desktop Docker edit the daemon.json file via the **settings/Docker Engine** page, or you will loose your direct edits to the file when you next restart Docker).     
 Usually adding a Secondary DNS helps.     
 
