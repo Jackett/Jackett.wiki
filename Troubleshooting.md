@@ -546,7 +546,7 @@ This error is usually caused by a website that uses an IPv6 address exclusively,
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
 ## Your cookie did not work.
-Try following these instructions (using a Chrome Browser) for getting the cookie, just to be sure you are fetching the correct string.
+Try following these instructions (using a Chrome or FireFox Browser) for getting the cookie, just to be sure you are fetching the correct string.
 1. Login to the Web Site with your browser using the **Site Link** address you have chosen to use from the Jackett indexer config
 2. If present in the login page, ensure you have the **Remember me** ticked and the **Log Me Out if IP Changes** unticked when you login
 3. Navigate to the web site's torrent search page to view the list of available torrent titles for download
