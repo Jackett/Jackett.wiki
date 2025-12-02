@@ -90,7 +90,7 @@ links:
   - https://tproxy.pro/
 
 # [OPTIONAL] List of old domains which no longer work
-# If one of these URLs is configured it will be automatically replaced with the default one
+# If one of these URLs is configured it will be automatically replaced with the first domain from links:
 legacylinks:
   - https://thepiratebay.sw/
 
