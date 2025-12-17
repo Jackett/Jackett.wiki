@@ -3,7 +3,7 @@
 ## todo for 2026:    
 - [ ] arabp2p (for Ramadan around March-April)    
 - [ ] pornolab
-- [ ] krazyzone    
+- [x] krazyzone    
 - [ ] rutracker-ru    
 - [ ] pier720 (NBA Playoffs start around April)   
 - [ ] pier720 (NHL Playoffs start around October)   
