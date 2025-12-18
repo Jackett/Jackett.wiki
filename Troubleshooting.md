@@ -68,6 +68,9 @@ Possible reasons:
 - The site is being blocked by an ISP provider. 
     - Use a Browser on the same machine that is running Jackett, access the Site using the same address as the Indexer's config **SiteLink** and confirm that this is the case. Just be aware that if your browser has an inbuilt VPN like Opera for instance, then Jackett will not be seeing the same WAN paths that your browser does).    
     - Try using any of the **Alternate** Site Links in the indexer config and see if they work for you.     
+    - The site is using an Anti-DDoS protection challenge that Jackett cannot solve    
+    - Usually you can check this with your browser, and if you see a challenge then take a look [here](https://github.com/Jackett/Jackett/wiki/Troubleshooting#error-connecting-to-flaresolverr-server) and see if a FlareSolverr server can help.
+    - Have you set up Flaresolverr correctly, and did it succeed to solve the challenge in a timely manner, within the flaresolverr max timeout time you set on the Jackett Dashboard? Check the Flaresolverr log. If the challenge was not solved, are you on the latest version of Flaresolver?    
     - Another possible solution you can try is to stop using the DNS provided by your ISP and switch to one of the public ones from [Cloudflare](https://developers.cloudflare.com/1.1.1.1/setting-up-1.1.1.1) (1.1.1.1 and 1.0.0.1) or [Google](https://developers.google.com/speed/public-dns/docs/using) (8.8.8.8 and 8.8.4.4) or [Quad9](https://www.quad9.net/) (9.9.9.9 and 149.112.112.112) or [OpenDNS](https://www.opendns.com/setupguide/) (208.67.222.222 and 208.67.220.220).
 - If your ISP is still able to trap your DNS lookups when using a public DNS then    
     - Use a VPN service or a proxy server.  
@@ -75,8 +78,6 @@ Possible reasons:
     - or DNS over TLS https://fedoramagazine.org/use-dns-over-tls/.     
 - Your computer's firewall or Anti-Malware software or Router is blocking Jacket from accessing the WAN or the Port    
     - Access your security app, check the logs and add the required exception rule to allow access.
-- The site is using an Anti-DDoS protection challenge that Jackett cannot solve    
-    - Usually you can check this with your browser, and if you see a challenge then take a look [here](https://github.com/Jackett/Jackett/wiki/Troubleshooting#error-connecting-to-flaresolverr-server) and see if a FlareSolverr server can help.
 - Your VPN or Proxy is broken or disconnected your session 
     - Access the site via a Browser on the same machine that is running Jackett, and through the same VPN or proxy as Jackett, and if it does not work then sort out your VPN / proxy problem. 
 - The Web Site is not responding, or is going too slow (perhaps due to a current DDoS attack) and is taking too long to respond within the default allocated wait time     
