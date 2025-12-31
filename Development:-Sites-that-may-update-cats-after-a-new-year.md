@@ -12,3 +12,4 @@
 - [x] krazyzone    
 - [x] pornolab
 - [x] rgfootball    
+- [x] uztracker
