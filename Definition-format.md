@@ -140,6 +140,10 @@ caps:
     movie-search: [q, imdbid, tmdbid, traktid, doubanid, year, genre]
     music-search: [q, album, artist, label, track, year, genre]
     book-search: [q, author, title, publisher, year, genre]
+# [OPTIONAL] If required enables raw search https://github.com/Jackett/Jackett/issues/8246
+  allowrawsearch: true
+# [OPTIONAL] If required enables using imdbid on tv-search https://github.com/Jackett/Jackett/issues/16412
+  allowtvsearchimdb: true
 ```
 
 A list of the categories that Jackett can define are available [here](https://github.com/Jackett/Jackett/wiki/Jackett-Categories)
