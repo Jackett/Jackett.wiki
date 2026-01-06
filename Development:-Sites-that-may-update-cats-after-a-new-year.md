@@ -13,3 +13,4 @@
 - [x] pornolab
 - [x] rgfootball    
 - [x] uztracker
+- [x] musebootlegs
