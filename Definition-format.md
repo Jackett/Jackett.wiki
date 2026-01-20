@@ -136,7 +136,7 @@ caps:
   # tvmaze, traktid, doubanid, album, artist, label, track, author, title, publisher, year & genre.
   modes:
     search: [q]
-    tv-search: [q, season, ep, imdbid, tvdbid, rid, tvmaze, traktid, doubanid, year, genre]
+    tv-search: [q, season, ep, imdbid, tvdbid, rid, tmdbid, tvmaze, traktid, doubanid, year, genre]
     movie-search: [q, imdbid, tmdbid, traktid, doubanid, year, genre]
     music-search: [q, album, artist, label, track, year, genre]
     book-search: [q, author, title, publisher, year, genre]
