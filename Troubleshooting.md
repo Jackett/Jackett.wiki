@@ -27,6 +27,7 @@ Here is a list of common error messages that Jackett can generate when Indexers 
 [[No connection could be made because the target machine actively refused it.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#no-connection-could-be-made-because-the-target-machine-actively-refused-it]]    
 [[Object reference not set to an instance of an object: Parse error.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#object-reference-not-set-to-an-instance-of-an-object-parse-error]]   
 [[Relogin failed: Parse error.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#relogin-failed-parse-error]]   
+[[Request headers must contain only ASCII characters.|https://github.com/Jackett/Jackett/wiki/Troubleshooting#request-headers-must-contain-only-ascii-characters]]    
 [[Request to url failed (Error 522) - The tracker seems to be down.|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#request-to-url-failed-error-522---the-tracker-seems-to-be-down]]   
 [[Resource temporarily unavailable.|https://github.com/Jackett/Jackett/wiki/Troubleshooting/#resource-temporarily-unavailable]]   
 [[Security Risk: Your instance has external access enabled without using an admin password. |https://github.com/Jackett/Jackett/wiki/Troubleshooting/#security-risk-your-instance-has-external-access-enabled-without-using-an-admin-password]]    
