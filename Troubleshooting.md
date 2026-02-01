@@ -405,8 +405,10 @@ See [[How to provide a Jackett Enhanced log for a ticket|https://github.com/Jack
 [[Return to Index|https://github.com/Jackett/Jackett/wiki/TroubleShooting/#index]]
 ***
 ## Request headers must contain only ASCII characters.
-This usually only affects Linux or MacOS platforms.    
-Some sites occasionally try to save a cookie containing non-ASCII characters.    
+This most often happens when you are copy/pasting a cookie from a Firefox browser website to your corresponding indexer's config cookie field.    
+And usually if you switch to using a Chrome browser for this indexer you'll find the cookie is accepted.    
+      
+Second most common usually only affects Linux or MacOS platforms when some sites occasionally try to save a cookie containing non-ASCII characters.    
 The first thing to try is:    
 - use your Jackett dashboard to trashbin your current indexer config
 - add a fresh config from the add-indexer page using the wrench icon
