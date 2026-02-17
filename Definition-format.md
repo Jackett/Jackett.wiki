@@ -1167,7 +1167,7 @@ Example:
 ```yaml
 # build a query string by concatenating all the categories with a comma
 # input: [101,201,301]
-"{{join .Categories \",\"}}"
+"{{ join .Categories \",\" }}"
 # output: "101,201,301"
 ```
 
