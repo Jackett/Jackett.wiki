@@ -84,16 +84,16 @@ Possible reasons:
 - The Web Site is not responding, or is going too slow (perhaps due to a current DDoS attack) and is taking too long to respond within the default allocated wait time     
     - Use your browser to access the site and time how long it takes to do a torrent search; if it exceeds 30 seconds then Jackett will most likely not be able to use the site.
 - For Docker users, there can be clashes between docker containers using different IP4/IP6 defaults.
-    - To ensure all your docker images use the same IPv you could try disabling IP6 on all by adding:
+    - To ensure all your docker images use the same IPv you could try disabling IP6 on all by adding to your Docker compose file:
 ```
 sysctls:
   - net.ipv6.conf.all.disable_ipv6=1
 ```
-to your Docker compose file, or:
+or to the Docker run command:
 ```
 --sysctl net.ipv6.conf.all.disable_ipv6=1 \
 ```
-to the Docker run command (depending on which you're using), see if that makes a difference. 
+(depending on which you're using), see if that makes a difference. 
 - The Docker version of Jackett is unable to access your Network. Do all the other Jackett Indexer fail with the same problem?    
     - Sometimes fetching the latest docker image will resolve this issue
     - or shutting down the docker image and starting up a fresh one.
@@ -208,16 +208,16 @@ Possible reasons:
 - The Web Site is not responding, or is going too slow (perhaps due to a current DDoS attack) and is taking too long to respond within the default allocated wait time   
     - Use your browser to access the site and time how long it takes to do a torrent search; if it exceeds 30 seconds then Jackett will most likely not be able to use the site.
 - For Docker users, there can be clashes between docker containers using different IP4/IP6 defaults.
-To ensure all your docker images use the same IPv you could try disabling IP6 on all by adding:
+To ensure all your docker images use the same IPv you could try disabling IP6 on all by adding to your Docker compose file:
 ```
 sysctls:
   - net.ipv6.conf.all.disable_ipv6=1
 ```
-to your Docker compose file, or:
+or to the Docker run command:
 ```
 --sysctl net.ipv6.conf.all.disable_ipv6=1 \
 ```
-to the Docker run command (depending on which you're using), see if that makes a difference. 
+(depending on which you're using), see if that makes a difference. 
 - The Docker version of Jackett is unable to access your Network. Do all the other Jackett Indexer fail with the same problem?    
     - Sometimes fetching the latest docker image will resolve this issue, 
     - or shutting down the docker image and starting up a fresh one.
@@ -468,16 +468,16 @@ If none of the above applies, then please open a new issue in FlareSolverr [here
 [[Click here|https://github.com/Jackett/Jackett/wiki/Troubleshooting#your-cookie-did-not-work-the-ssl-connection-could-not-be-established]]
 ## Your cookie did not work: The SSL connection could not be established.
 For Docker users, there can be clashes between docker containers using different IP4/IP6 defaults.
-To ensure all your docker images use the same IPv you could try disabling IP6 on all by adding:
+To ensure all your docker images use the same IPv you could try disabling IP6 on all by adding to your Docker compose file:
 ```
 sysctls:
   - net.ipv6.conf.all.disable_ipv6=1
 ```
-to your Docker compose file, or:
+or to the Docker run command:
 ```
 --sysctl net.ipv6.conf.all.disable_ipv6=1 \
 ```
-to the Docker run command (depending on which you're using), see if that makes a difference. 
+(depending on which you're using), see if that makes a difference. 
 
 On Linux you can check your installed version of OpenSSL with the command `openssl version -a`, and compare this against the [latest available versions here](https://www.openssl.org/source/).
 
