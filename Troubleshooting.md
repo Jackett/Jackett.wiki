@@ -345,10 +345,10 @@ If the indexer is using the **Cookie** method to access the Web Site (this is wh
 For all other cases, access the Web Site with your browser and check that:    
 - The Web Site is online (if it is not presenting a login page or a home page then there is your problem).
 - That the site is not blocking you because you got too many failed logins in a row and access is restricted for a time period. You would need to be on a browser from the same machine that is running Jackett and using the same IP address to be able to see this. Alternatively, turn on Jackett full enhanced logging and edit the config and save then view the log to look at the login page for a blocked message.
-- That your credentials are correct (prove it by logging into your account at the site)
-- That you have a good ratio (some site prevent you accessing the torrents search page, or just disable the download links)
-- That there are no outstanding alerts, notices or unread PM (some site prevent access to the torrent search page until you have cleared these events)
-- If you have changed your password recently, make sure to logout of the Site. (Some sites do not save the password until you logout).
+- That your credentials are correct (prove it by logging into your account at the site), and fill in your indexer config afresh.
+- That you have a good ratio (some site prevent you accessing the torrents search page, or just disable the download links).
+- That there are no outstanding alerts, notices or unread PM (some site prevent access to the torrent search page until you have cleared these events).
+- If you have changed your password recently, make sure to logout of the Site. (Some sites do not update their cache until you logout so your indexer during login may not match passwords).
      
 If you cannot find issues with your account at the Web site, then 
 - access your Jackett Dashboard, scroll to the bottom for the Jackett version and compare it to the version [here](https://github.com/Jackett/Jackett/releases/latest)
