@@ -1,5 +1,7 @@
 Here you'll find details on the yaml indexer definition format. It's very incomplete at this time (work in progress).
 
+You can also use the [Cardigann Indexer Definition Schema](https://github.com/Jackett/Jackett/blob/master/docs/README.md) documentation.
+
 # General
 
 Using definitions files, it's possible to support most trackers without having to write native C# code.
