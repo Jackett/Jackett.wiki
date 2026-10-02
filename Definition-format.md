@@ -1664,6 +1664,37 @@ filters:
   # result: Anne Rice's Mayfair Witches S01E01 1080p WEB-DL DD+ 5.1 H.264-GGEZ
 ```
 
+## base64decode
+
+Converts a *string* that has been encoded with base64 back into a decoded *string*.
+
+Example:
+
+```yaml
+# decode the url
+selector: button#magnet-button
+attribute: data-link
+filters:
+  # input: bWFnbmV0Oj94dD11cm46YnRpaDowMTIzNDU2Nzg5YWJjZGVmMDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3JmRuPWJpZytidWNrK2J1bm55JnRyPXVkcDovL3RyYWNrZXIub3BlbnRyYWNrci5vcmc6MTMzNy9hbm5vdW5jZQ
+  - name: base64decode
+  # result: magnet:?xt=urn:btih:0123456789abcdef0123456789abcdef01234567&dn=big+buck+bunny&tr=udp://tracker.opentrackr.org:1337/announce
+```
+
+## base64encode
+
+Encode a *string* into a base64 *string*.
+
+Example:
+
+```yaml
+# encode the url
+text: "magnet:?xt=urn:btih:0123456789abcdef0123456789abcdef01234567&dn=big+buck+bunny&tr=udp://tracker.opentrackr.org:1337/announce"
+filters:
+  # input: magnet:?xt=urn:btih:0123456789abcdef0123456789abcdef01234567&dn=big+buck+bunny&tr=udp://tracker.opentrackr.org:1337/announce
+  - name: base64encode
+  # result: bWFnbmV0Oj94dD11cm46YnRpaDowMTIzNDU2Nzg5YWJjZGVmMDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3JmRuPWJpZytidWNrK2J1bm55JnRyPXVkcDovL3RyYWNrZXIub3BlbnRyYWNrci5vcmc6MTMzNy9hbm5vdW5jZQ
+```
+
 ## urldecode
 
 Converts a *string* that has been encoded for transmission in a URL into a decoded *string*.
