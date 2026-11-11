@@ -1099,7 +1099,7 @@ search:
 
 The implementation is based on: [go hdr functions](https://golang.org/pkg/text/template/#hdr-Functions)
 These are not true logical OR and AND operators in that they operate on variables that contain a value or are empty.
-Note that the use of round brackets is entirely optional.
+Note that the use of round brackets is entirely optional.  
 
 Example of: if or ... else ... end
 
