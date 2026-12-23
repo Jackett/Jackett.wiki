@@ -984,7 +984,7 @@ search:
     title:
       selector: title
     details:
-      text: "{{ .Config.sitelink }}"
+      selector: comments
     download:
       selector: enclosure
       attribute: url
