@@ -951,7 +951,6 @@ The use of `:has()`, `:not()` and `:contains()` are supported by the rows select
 
 Example of a search block for xml (for inspiration ;-) :
 ```yaml
----
 search:
   paths:
     - path: api/torznab
