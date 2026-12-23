@@ -949,11 +949,99 @@ The use of `:has()`, `:not()` and `:contains()` are supported by the rows select
 ```
 ### Search XML
 
-This is similar to the JSON method except you code type xml:
-```
+Example of a search block for xml (for inspiration ;-) :
+```yaml
+---
+search:
+  paths:
+    - path: api/torznab
       response:
-        # [REQUIRED] indicates that an XML response is expected
         type: xml
+
+  inputs:
+    apikey: "{{ .Config.apikey }}"
+    t: "{{ if .Query.Year }}movie{{ else }}{{ end }}{{ if or .Query.Season .Query.Ep }}tvsearch{{ else }}{{ end }}{{ if or .Query.Year .Query.Season .Query.Ep }}{{ else }}search{{ end }}"
+    q: "{{ .Keywords }}"
+    cat: "{{ join .Categories \",\" }}"
+    season: "{{ .Query.Season }}"
+    ep: "{{ .Query.Ep }}"
+    year: "{{ .Query.Year }}"
+    limit: 100
+
+  rows:
+    selector: rss > channel > item
+
+  fields:
+    category_parent:
+      selector: "[name=category]"
+      attribute: value
+    category_sub:
+      # the second category attr, when present, is the more specific one (e.g. 5040 after 5000)
+      selector: "[name=category]:nth-of-type(2)"
+      attribute: value
+      optional: true
+    category:
+      text: "{{ if .Result.category_sub }}{{ .Result.category_sub }}{{ else }}{{ .Result.category_parent }}{{ end }}"
+    title:
+      selector: title
+    details:
+      text: "{{ .Config.sitelink }}"
+    download:
+      selector: enclosure
+      attribute: url
+    infohash:
+      selector: "[name=infohash]"
+      attribute: value
+      optional: true
+    poster:
+      selector: "[name=coverurl]"
+      attribute: value
+      filters:
+        - name: urldecode
+        - name: regexp
+          args: i=(.+?)$
+    imdbid:
+      selector: "[name=imdbid]"
+      attribute: value
+    tmdbid:
+      selector: "[name=tmdbid]"
+      attribute: value
+    tvdbid:
+      selector: "[name=tvdbid]"
+      attribute: value
+    date:
+      # Thu, 15 Jan 2026 16:24:34 +0000
+      selector: pubDate
+      filters:
+        - name: dateparse
+          args: "ddd, dd MMM yyyy HH:mm:ss zzz"
+    size:
+      selector: "[name=size]"
+      attribute: value
+    files:
+      selector: "[name=files]"
+      attribute: value
+    grabs:
+      selector: "[name=grabs]"
+      attribute: value
+    seeders:
+      selector: "[name=seeders]"
+      attribute: value
+    leechers:
+      selector: "[name=leechers]"
+      attribute: value
+    downloadvolumefactor:
+      selector: "[name=downloadvolumefactor]"
+      attribute: value
+    uploadvolumefactor:
+      selector: "[name=uploadvolumefactor]"
+      attribute: value
+    minimumseedtime:
+      selector: "[name=minimumseedtime]"
+      attribute: value
+    minimumratio:
+      selector: "[name=minimumratio]"
+      attribute: value
 ```
 
 ## Download
